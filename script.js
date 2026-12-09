@@ -523,4 +523,144 @@
       ensureGisLoaded();
     }
   })();
+
+// 11. Homepage Interactive 360° Cards (Clean Fullscreen Square-Cut Button Only)
+  (() => {
+    const cards = document.querySelectorAll(".work-card");
+    if (!cards.length || typeof pannellum === "undefined") return;
+
+    const SPACE_PANOS = [
+      {
+        match: ["garden", "tour.html"],
+        panorama: "images/tour/garden.jpg",
+        sceneId: "garden",
+        yaw: 0,
+        pitch: -2
+      },
+      {
+        match: ["ground floor", "ground-floor.html"],
+        panorama: "images/tour/ground.jpg",
+        sceneId: "ground",
+        yaw: 0,
+        pitch: -2
+      },
+      {
+        match: ["first floor", "first-floor.html"],
+        panorama: "images/tour/first-floor.jpg",
+        sceneId: "first",
+        yaw: 0,
+        pitch: -2
+      },
+      {
+        match: ["second floor", "2nd floor", "second-floor.html"],
+        panorama: "images/tour/second-floor.jpg",
+        sceneId: "second",
+        yaw: 0,
+        pitch: -2
+      },
+      {
+        match: ["third floor", "3rd floor", "third-floor.html"],
+        panorama: "images/tour/third.jpg",
+        sceneId: "third",
+        yaw: 0,
+        pitch: -2
+      },
+      {
+        match: ["terrace", "terrace.html"],
+        panorama: "images/tour/terrace.jpg",
+        sceneId: "terrace",
+        yaw: 0,
+        pitch: -2
+      }
+    ];
+
+    const FULLSCREEN_SVG = `
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M4 9V5a1 1 0 0 1 1-1h4" />
+        <path d="M20 9V5a1 1 0 0 0-1-1h-4" />
+        <path d="M4 15v4a1 1 0 0 0 1 1h4" />
+        <path d="M20 15v4a1 1 0 0 1-1 1h-4" />
+      </svg>
+    `;
+
+    cards.forEach((card, idx) => {
+      const media = card.querySelector(".work-card__media");
+      if (!media) return;
+
+      const href = (card.getAttribute("href") || "").toLowerCase();
+      const titleText = (card.querySelector("h3")?.textContent || "").toLowerCase();
+
+      const config = SPACE_PANOS.find((item) =>
+        item.match.some((key) => href.includes(key) || titleText.includes(key))
+      );
+      if (!config) return;
+
+      const shape = media.querySelector(".media-shape");
+      if (shape) shape.remove();
+
+      const panoId = `card-pano-${config.sceneId}-${idx}`;
+      const panoDiv = document.createElement("div");
+      panoDiv.id = panoId;
+      panoDiv.className = "card-pano-wrap";
+      media.appendChild(panoDiv);
+
+      // Disable Pannellum's built-in +/- and sprite buttons
+      pannellum.viewer(panoId, {
+        type: "equirectangular",
+        panorama: config.panorama,
+        autoLoad: true,
+        showControls: false,
+        compass: false,
+        mouseZoom: false,
+        draggable: true,
+        yaw: config.yaw,
+        pitch: config.pitch,
+        hfov: 100
+      });
+
+      // Add custom frosted fullscreen square-corner button
+      const fsBtn = document.createElement("button");
+      fsBtn.type = "button";
+      fsBtn.className = "card-pano-fs-btn";
+      fsBtn.setAttribute("aria-label", `Open ${card.querySelector("h3")?.textContent || "space"} in 360° fullscreen tour`);
+      fsBtn.title = "Open 360° Fullscreen Tour";
+      fsBtn.innerHTML = FULLSCREEN_SVG;
+      media.appendChild(fsBtn);
+
+      fsBtn.addEventListener("click", (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        window.location.href = `tour.html?scene=${encodeURIComponent(config.sceneId)}`;
+      });
+
+      // Distinguish drag-to-pan from a regular click on the card
+      let startX = 0;
+      let startY = 0;
+      let wasDragged = false;
+
+      panoDiv.addEventListener("pointerdown", (e) => {
+        startX = e.clientX;
+        startY = e.clientY;
+        wasDragged = false;
+      });
+
+      panoDiv.addEventListener("pointermove", (e) => {
+        if (Math.hypot(e.clientX - startX, e.clientY - startY) > 6) {
+          wasDragged = true;
+        }
+      });
+
+      panoDiv.addEventListener(
+        "click",
+        (e) => {
+          if (wasDragged) {
+            e.preventDefault();
+            e.stopPropagation();
+          }
+        },
+        true
+      );
+    });
+  })();
+
 })();
