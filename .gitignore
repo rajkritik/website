@@ -1,0 +1,5 @@
+git --version
+@"
+node_modules/
+.env
+"@ | Out-File -FilePath .gitignore -Encoding utf8

@@ -1,0 +1,798 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>360° Full House Tour — Kunal Prasad</title>
+  <meta name="description" content="Interactive 360-degree walkthrough starting from the Garden and Godown up through the Ground Floor to the Terrace." />
+
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23f7f6f2'/%3E%3Ccircle cx='16' cy='16' r='7' fill='%231e3f35'/%3E%3C/svg%3E" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- Pannellum 360° Viewer -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pannellum@2.5.6/build/pannellum.css" />
+  <script src="https://cdn.jsdelivr.net/npm/pannellum@2.5.6/build/pannellum.js"></script>
+
+  <style>
+    :root {
+      --bg: #121210;
+      --surface: rgba(247, 246, 242, 0.9);
+      --surface-solid: #f7f6f2;
+      --ink: #151513;
+      --ink-muted: #5e5d56;
+      --accent: #1e3f35;
+      --hairline: rgba(21, 21, 19, 0.12);
+      --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --font-serif: "Instrument Serif", Georgia, serif;
+      --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: var(--bg);
+      font-family: var(--font-sans);
+      color: var(--ink);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    #panorama {
+      width: 100vw;
+      height: 100vh;
+      height: 100dvh;
+    }
+
+    .pnlm-controls-container {
+      top: auto !important;
+      bottom: 92px !important;
+      left: 20px !important;
+    }
+
+    .tour-topbar {
+      position: fixed;
+      top: 18px;
+      left: 20px;
+      right: 20px;
+      z-index: 20;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      pointer-events: none;
+    }
+
+    .tour-topbar > * {
+      pointer-events: auto;
+    }
+
+    .pill-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border-radius: 999px;
+      background: var(--surface);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid var(--hairline);
+      color: var(--ink);
+      text-decoration: none;
+      font-size: 0.86rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: transform 0.25s var(--ease-out), background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .pill-btn:hover {
+      background: var(--surface-solid);
+      transform: translateY(-1px);
+    }
+
+    .pill-btn--accent {
+      background: var(--accent);
+      color: #ffffff;
+      border-color: transparent;
+    }
+
+    .pill-btn--accent:hover {
+      background: #152e26;
+      color: #ffffff;
+    }
+
+    .scene-badge {
+      background: var(--surface);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid var(--hairline);
+      border-radius: 999px;
+      padding: 8px 20px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.85rem;
+    }
+
+    .scene-badge__dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+
+    .scene-badge__level {
+      color: var(--ink-muted);
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .scene-badge__title {
+      font-weight: 600;
+    }
+
+    .floor-dock {
+      position: fixed;
+      bottom: 22px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 20;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      padding: 6px;
+      border-radius: 999px;
+      background: var(--surface);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--hairline);
+      max-width: calc(100vw - 24px);
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    .floor-dock::-webkit-scrollbar {
+      display: none;
+    }
+
+    .floor-btn {
+      border: 0;
+      background: transparent;
+      color: var(--ink-muted);
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 500;
+      padding: 9px 15px;
+      border-radius: 999px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color 0.25s var(--ease-out), color 0.2s ease;
+    }
+
+    .floor-btn:hover {
+      color: var(--ink);
+    }
+
+    .floor-btn.is-active {
+      background: var(--ink);
+      color: #f7f6f2;
+    }
+
+    .custom-hotspot {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: rgba(247, 246, 242, 0.92);
+      border: 2px solid var(--accent);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: transform 0.25s var(--ease-out), background-color 0.2s ease;
+    }
+
+    .custom-hotspot:hover {
+      transform: scale(1.14);
+      background: var(--accent);
+    }
+
+    .custom-hotspot svg {
+      width: 20px;
+      height: 20px;
+      stroke: var(--accent);
+      transition: stroke 0.2s ease;
+    }
+
+    .custom-hotspot:hover svg {
+      stroke: #ffffff;
+    }
+
+    .custom-hotspot span.hotspot-tooltip {
+      position: absolute;
+      bottom: 54px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--ink);
+      color: #f7f6f2;
+      font-size: 0.78rem;
+      font-weight: 500;
+      padding: 6px 12px;
+      border-radius: 999px;
+      white-space: nowrap;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+    }
+
+    .custom-hotspot:hover span.hotspot-tooltip {
+      opacity: 1;
+    }
+
+    @media (max-width: 760px) {
+      .scene-badge {
+        display: none;
+      }
+
+      .tour-topbar {
+        top: 14px;
+        left: 14px;
+        right: 14px;
+      }
+
+      .floor-dock {
+        bottom: 16px;
+        padding: 5px;
+      }
+
+      .floor-btn {
+        padding: 8px 11px;
+        font-size: 0.78rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="tour-topbar">
+    <a href="index.html" class="pill-btn" aria-label="Back to property overview">
+      &larr; Overview
+    </a>
+
+    <div class="scene-badge" aria-live="polite">
+      <span class="scene-badge__dot" aria-hidden="true"></span>
+      <span class="scene-badge__level" id="sceneLevel">Exterior</span>
+      <span class="scene-badge__title" id="sceneTitle">Garden</span>
+    </div>
+
+    <a
+      id="whatsappEnquiry"
+      href="https://wa.me/919835160611?text=Hi%20Kunal%20Prasad%2C%20I%27m%20viewing%20the%20360%20tour%20and%20would%20like%20to%20enquire%20about%20the%20property."
+      class="pill-btn pill-btn--accent"
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      Enquire
+    </a>
+  </div>
+
+  <div id="panorama" aria-label="360 degree interactive house tour"></div>
+
+  <nav class="floor-dock" aria-label="Select area">
+    <button type="button" class="floor-btn is-active" data-floor-group="garden" data-scene="garden">Garden</button>
+    <button type="button" class="floor-btn" data-floor-group="ground" data-scene="ground">Ground Floor</button>
+    <button type="button" class="floor-btn" data-floor-group="first" data-scene="first-floor">First Floor</button>
+    <button type="button" class="floor-btn" data-floor-group="second" data-scene="second-floor">2nd Floor</button>
+    <button type="button" class="floor-btn" data-floor-group="third" data-scene="third">3rd Floor</button>
+    <button type="button" class="floor-btn" data-floor-group="terrace" data-scene="terrace">Terrace</button>
+  </nav>
+
+  <script>
+    (() => {
+      const FALLBACK_PANORAMA = "images/tour/to be updated.jpg";
+
+      function createArrowHotspot(hotSpotDiv, args) {
+        hotSpotDiv.classList.add("custom-hotspot");
+        hotSpotDiv.setAttribute("role", "button");
+        hotSpotDiv.setAttribute("tabindex", "0");
+        hotSpotDiv.setAttribute("aria-label", args.label);
+
+        const rotation = args.rotate || 0;
+        hotSpotDiv.innerHTML = `
+          <span class="hotspot-tooltip">${args.label}</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="transform: rotate(${rotation}deg)">
+            <line x1="12" y1="19" x2="12" y2="5"></line>
+            <polyline points="5 12 12 5 19 12"></polyline>
+          </svg>
+        `;
+      }
+
+      const sceneMeta = {
+        "garden":        { title: "Garden Exterior",                     level: "Exterior", group: "garden"  },
+        "godown":        { title: "Godown (Garden Storage)",             level: "Storage",  group: "garden"  },
+        "ground":        { title: "Ground Floor — Bike & Cycle Parking", level: "Level 00", group: "ground"  },
+        "first":         { title: "First Floor — Overview Lobby",        level: "Level 01", group: "first"   },
+        "first-floor":   { title: "First Floor — Overview Lobby",        level: "Level 01", group: "first"   },
+        "first-room-a":  { title: "First Floor — Single Room A",         level: "Level 01", group: "first"   },
+        "first-bath":    { title: "First Floor — Shared Bathroom",       level: "Level 01", group: "first"   },
+        "first-room-b":  { title: "First Floor — Single Room B",         level: "Level 01", group: "first"   },
+        "first-1bhk":    { title: "First Floor — 1BHK Flat",             level: "Level 01", group: "first"   },
+        "second":        { title: "2nd Floor — Overview Lobby",          level: "Level 02", group: "second"  },
+        "second-floor":  { title: "2nd Floor — Overview Lobby",          level: "Level 02", group: "second"  },
+        "second-room-a": { title: "2nd Floor — Single Room A",           level: "Level 02", group: "second"  },
+        "second-bath":   { title: "2nd Floor — Shared Bathroom",         level: "Level 02", group: "second"  },
+        "second-room-b": { title: "2nd Floor — Single Room B",           level: "Level 02", group: "second"  },
+        "second-1bhk":   { title: "2nd Floor — 1BHK Flat",               level: "Level 02", group: "second"  },
+        "third":         { title: "3rd Floor — Owner Residence",         level: "Level 03", group: "third"   },
+        "terrace":       { title: "Terrace",                             level: "Rooftop",  group: "terrace" }
+      };
+
+      const tourConfig = {
+        default: {
+          firstScene: "garden",
+          autoLoad: true,
+          sceneFadeDuration: 800,
+          showControls: true,
+          compass: false,
+          hotSpotDebug: true,
+          hfov: 105
+        },
+        scenes: {
+          garden: {
+            title: "Garden Exterior",
+            type: "equirectangular",
+            panorama: "images/tour/garden.jpg",
+            pitch: 0,
+            yaw: 0,
+            hotSpots: [
+              {
+                pitch: -21.601894612246177,
+                yaw: -24.033779181964917,
+                type: "scene",
+                sceneId: "godown",
+                createTooltipFunc: createArrowHotspot,
+                createTooltipArgs: { label: "Enter Godown", rotate: 0 }
+              },
+              {
+                pitch: -16.94820276896159,
+                yaw: 25.225232442220054,
+                type: "scene",
+                sceneId: "ground",
+                createTooltipFunc: createArrowHotspot,
+                createTooltipArgs: { label: "Enter Ground Floor", rotate: 0 }
+              }
+            ]
+          },
+          godown: {
+            title: "Godown",
+            type: "equirectangular",
+            panorama: "images/tour/godown.jpg",
+            pitch: 0,
+            yaw: 180,
+            hotSpots: [
+              {
+                pitch: -4.940910208176939,
+                yaw: 10.880093423767308,
+                type: "scene",
+                sceneId: "garden",
+                createTooltipFunc: createArrowHotspot,
+                createTooltipArgs: { label: "Back to Garden", rotate: 180 }
+              }
+            ]
+          },
+          ground: {
+            title: "Ground Floor — Bike & Cycle Parking",
+            type: "equirectangular",
+            panorama: "images/tour/ground.jpg",
+            pitch: -2,
+            yaw: 0,
+            hotSpots: [
+              {
+                pitch: -7.786853160466109,
+                yaw: 354.8397411854086,
+                type: "scene",
+                sceneId: "garden",
+                createTooltipFunc: createArrowHotspot,
+                createTooltipArgs: { label: "Step out to Garden", rotate: 180 }
+              },
+              {
+                pitch: 10.160664009018513,
+                yaw: 81.57856814668095,
+                type: "scene",
+                sceneId: "first-floor",
+                createTooltipFunc: createArrowHotspot,
+                createTooltipArgs: { label: "Go up to First Floor", rotate: 0 }
+              }
+            ]
+          },
+
+          /* ================= FIRST FLOOR (HUB + 4 UNITS) ================= */
+          "first-floor": {
+            title: "First Floor — Overview Lobby",
+            type: "equirectangular",
+            panorama: "images/tour/first-floor.jpg",
+            pitch: 0,
+            yaw: 0,
+            hotSpots: [
+              {
+                pitch: -42.40899675328058,
+                yaw: 185.64434623349678,
+                type: "scene",
+                sceneId: "ground",
+                createTooltipFunc: createArrowHotspot,
+                createTooltipArgs: { label: "Down to Ground Floor", rotate: 180 }
+              },
+              {
+                pitch: -4.369976099225525,
+                yaw: -27.994960531892758,
+                type: "scene",
+                sceneId: "first-room-a",
+                createTooltipFunc: createArrowHotspot,
+                createTooltipArgs: { label: "Enter Single Room A", rotate: 315 }
+              },
+              {
+                pitch: -2.87072056176054,
+                yaw: 30.611366660731694,
+                type: "scene",
+                sceneId: "first-bath",
+                createTooltipFunc: createArrowHotspot,
+                createTooltipArgs: { label: "Enter Shared Bathroom", rotate: 320 }
+              },
+              {
+                pitch: -7.71910920937388,
+                yaw: 64.7434516918857,
+                type: "scene",
+                sceneId: "first-room-b",
+                createTooltipFunc: createArrowHotspot,
+                createTooltipArgs: { label: "Enter Single Room B", rotate: 45 }
+              },
+              {
+                pitch: -5.912160237630208,
+                yaw: 91.92729504079354,
+                type: "scene",
+                sceneId: "first-1bhk",
+                createTooltipFunc: createArrowHotspot,
+                createTooltipArgs: { label: "Enter Independent 1BHK Flat", rotate: 0 }
+              },
+              {
+                pitch: 14.189189910888672,
+                yaw: 222.69280025473913,
+                type: "scene",
+                sceneId: "second-floor",
+                createTooltipFunc: createArrowHotspot,
+                createTooltipArgs: { label: "Go up to 2nd Floor", rotate: 0 }
+              }
+            ]
+          },
+          "first-room-a": {
+            title: "First Floor — Single Room A",
+            type: "equirectangular",
+            panorama: "images/tour/first-room-a.jpg",
+            pitch: 0,
+            yaw: 0,
+            hotSpots: [
+              {
+                pitch: -8.196487601445106,
+                yaw: 0.9670338903392484,
+                type: "scene",
+                sceneId: "first-floor",
+                createTooltipFunc: createArrowHotspot,
+                createTooltipArgs: { label: "Back to First Floor Lobby", rotate: 90 }
+              }
+            ]
+          },
+          "first-bath": {
+            title: "First Floor — Shared Bathroom",
+            type: "equirectangular",
+            panorama: "images/tour/first-bath.jpg",
+            pitch: 0,
+            yaw: 0,
+            hotSpots: [
+              {
+                pitch: -4,
+                yaw: 180,
+                type: "scene",
+                sceneId: "first-floor",
+                createTooltipFunc: createArrowHotspot,
+                createTooltipArgs: { label: "Back to First Floor Lobby", rotate: 180 }
+              }
+            ]
+          },
+          "first-room-b": {
+            title: "First Floor — Single Room B",
+            type: "equirectangular",
+            panorama: "images/tour/first-room-b.jpg",
+            pitch: 0,
+            yaw: 0,
+            hotSpots: [
+              {
+                pitch: -5.345246760710255,
+                yaw: 109.54324318890548,
+                type: "scene",
+                sceneId: "first-floor",
+                createTooltipFunc: createArrowHotspot,
+                createTooltipArgs: { label: "Back to First Floor Lobby", rotate: 180 }
+              }
+            ]
+          },
+          "first-1bhk": {
+            title: "First Floor — 1BHK Flat",
+            type: "equirectangular",
+            panorama: "images/tour/first-1bhk.jpg",
+            pitch: 0,
+            yaw: 0,
+            hotSpots: [
+              {
+                pitch: -8,
+                yaw: 62.42131580145193,
+                type: "scene",
+                sceneId: "first-floor",
+                createTooltipFunc: createArrowHotspot,
+                createTooltipArgs: { label: "Back to First Floor Lobby", rotate: 180 }
+              }
+            ]
+          },
+
+/* ================= 2ND FLOOR (HUB + 4 UNITS) ================= */
+          "second-floor": {
+            title: "2nd Floor — Overview Lobby",
+            type: "equirectangular",
+            panorama: "images/tour/second-floor.jpg",
+            pitch: 0,
+            yaw: 0,
+            hotSpots: [
+              {
+                pitch: -42.40899675328058,
+                yaw: 185.64434623349678,
+                type: "scene",
+                sceneId: "first-floor",
+                createTooltipFunc: createArrowHotspot,
+                createTooltipArgs: { label: "Down to First Floor", rotate: 180 }
+              },
+              {
+                pitch: -4.369976099225525,
+                yaw: -27.994960531892758,
+                type: "scene",
+                sceneId: "second-room-a",
+                createTooltipFunc: createArrowHotspot,
+                createTooltipArgs: { label: "Enter Single Room A", rotate: 315 }
+              },
+              {
+                pitch: -2.87072056176054,
+                yaw: 30.611366660731694,
+                type: "scene",
+                sceneId: "second-bath",
+                createTooltipFunc: createArrowHotspot,
+                createTooltipArgs: { label: "Enter Shared Bathroom", rotate: 320 }
+              },
+              {
+                pitch: -7.71910920937388,
+                yaw: 64.7434516918857,
+                type: "scene",
+                sceneId: "second-room-b",
+                createTooltipFunc: createArrowHotspot,
+                createTooltipArgs: { label: "Enter Single Room B", rotate: 45 }
+              },
+              {
+                pitch: -5.912160237630208,
+                yaw: 91.92729504079354,
+                type: "scene",
+                sceneId: "second-1bhk",
+                createTooltipFunc: createArrowHotspot,
+                createTooltipArgs: { label: "Enter Independent 1BHK Flat", rotate: 0 }
+              },
+              {
+                pitch: 14.189189910888672,
+                yaw: 222.69280025473913,
+                type: "scene",
+                sceneId: "third",
+                createTooltipFunc: createArrowHotspot,
+                createTooltipArgs: { label: "Go up to 3rd Floor", rotate: 0 }
+              }
+            ]
+          },
+          "second-room-a": {
+            title: "2nd Floor — Single Room A",
+            type: "equirectangular",
+            panorama: "images/tour/second-room-a.jpg",
+            pitch: 0,
+            yaw: 0,
+            hotSpots: [
+              {
+                pitch: -8.196487601445106,
+                yaw: 0.9670338903392484,
+                type: "scene",
+                sceneId: "second-floor",
+                createTooltipFunc: createArrowHotspot,
+                createTooltipArgs: { label: "Back to 2nd Floor Lobby", rotate: 90 }
+              }
+            ]
+          },
+          "second-bath": {
+            title: "2nd Floor — Shared Bathroom",
+            type: "equirectangular",
+            panorama: "images/tour/second-bath.jpg",
+            pitch: 0,
+            yaw: 0,
+            hotSpots: [
+              {
+                pitch: -4,
+                yaw: 180,
+                type: "scene",
+                sceneId: "second-floor",
+                createTooltipFunc: createArrowHotspot,
+                createTooltipArgs: { label: "Back to 2nd Floor Lobby", rotate: 180 }
+              }
+            ]
+          },
+          "second-room-b": {
+            title: "2nd Floor — Single Room B",
+            type: "equirectangular",
+            panorama: "images/tour/second-room-b.jpg",
+            pitch: 0,
+            yaw: 0,
+            hotSpots: [
+              {
+                pitch: -5.345246760710255,
+                yaw: 109.54324318890548,
+                type: "scene",
+                sceneId: "second-floor",
+                createTooltipFunc: createArrowHotspot,
+                createTooltipArgs: { label: "Back to 2nd Floor Lobby", rotate: 180 }
+              }
+            ]
+          },
+          "second-1bhk": {
+            title: "2nd Floor — 1BHK Flat",
+            type: "equirectangular",
+            panorama: "images/tour/second-1bhk.jpg",
+            pitch: 0,
+            yaw: 0,
+            hotSpots: [
+              {
+                pitch: -8,
+                yaw: 62.42131580145193,
+                type: "scene",
+                sceneId: "second-floor",
+                createTooltipFunc: createArrowHotspot,
+                createTooltipArgs: { label: "Back to 2nd Floor Lobby", rotate: 180 }
+              }
+            ]
+          },
+
+          /* ================= 3RD FLOOR & TERRACE ================= */
+          third: {
+            title: "3rd Floor — Owner Residence",
+            type: "equirectangular",
+            panorama: "images/tour/third.jpg",
+            pitch: 0,
+            yaw: 180,
+            hotSpots: [
+              {
+                pitch: -41.04035339335302,
+                yaw: 186.25701617994474,
+                type: "scene",
+                sceneId: "second-floor",
+                createTooltipFunc: createArrowHotspot,
+                createTooltipArgs: { label: "Down to 2nd Floor", rotate: 180 }
+              },
+              {
+                pitch: 11.322574439728426,
+                yaw: 221.39689895198578,
+                type: "scene",
+                sceneId: "terrace",
+                createTooltipFunc: createArrowHotspot,
+                createTooltipArgs: { label: "Exit to Terrace", rotate: 0 }
+              }
+            ]
+          },
+terrace: {
+            title: "Terrace",
+            type: "equirectangular",
+            panorama: "images/tour/terrace.jpg",
+            pitch: 2,
+            yaw: 0,
+            hotSpots: [
+              {
+                pitch: -14.316699165599879,
+                yaw: -46.16900262606413,
+                type: "scene",
+                sceneId: "third",
+                createTooltipFunc: createArrowHotspot,
+                createTooltipArgs: { label: "Down to 3rd Floor", rotate: 180 }
+              },
+              {
+                pitch: -35.237377888637845,
+                yaw: -173.03250643776323,
+                type: "scene",
+                sceneId: "garden",
+                createTooltipFunc: createArrowHotspot,
+                createTooltipArgs: { label: "Go to Garden", rotate: 180 }
+              }
+            ]
+          }
+        }
+      };
+
+      const params = new URLSearchParams(window.location.search);
+      let requestedFloor = params.get("floor");
+      if (requestedFloor === "first") requestedFloor = "first-floor";
+      if (requestedFloor === "second") requestedFloor = "second-floor";
+      if (requestedFloor && tourConfig.scenes[requestedFloor]) {
+        tourConfig.default.firstScene = requestedFloor;
+      }
+
+      // Check each scene image; if missing, fall back to "images/tour/to be updated.jpg"
+      const resolveScenePanoramas = () => {
+        const checks = Object.values(tourConfig.scenes).map(
+          (scene) =>
+            new Promise((resolve) => {
+              const probe = new Image();
+              probe.onload = () => resolve();
+              probe.onerror = () => {
+                scene.panorama = encodeURI(FALLBACK_PANORAMA);
+                resolve();
+              };
+              probe.src = encodeURI(scene.panorama);
+            })
+        );
+        return Promise.all(checks);
+      };
+
+      resolveScenePanoramas().then(() => {
+        const viewer = pannellum.viewer("panorama", tourConfig);
+
+        const floorButtons = document.querySelectorAll(".floor-btn");
+        const sceneLevelEl = document.getElementById("sceneLevel");
+        const sceneTitleEl = document.getElementById("sceneTitle");
+        const whatsappLink = document.getElementById("whatsappEnquiry");
+
+        const syncUI = (sceneId) => {
+          const meta = sceneMeta[sceneId];
+          if (!meta) return;
+
+          floorButtons.forEach((btn) => {
+            btn.classList.toggle("is-active", btn.dataset.floorGroup === meta.group);
+          });
+
+          if (sceneLevelEl) sceneLevelEl.textContent = meta.level;
+          if (sceneTitleEl) sceneTitleEl.textContent = meta.title;
+
+          if (whatsappLink) {
+            const msg = encodeURIComponent(
+              `Hi Kunal Prasad, I'm viewing the 360° tour and would like to enquire about ${meta.title}.`
+            );
+            whatsappLink.href = `https://wa.me/919835160611?text=${msg}`;
+          }
+        };
+
+        syncUI(tourConfig.default.firstScene);
+
+        viewer.on("scenechange", (sceneId) => {
+          syncUI(sceneId);
+        });
+
+        floorButtons.forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const targetScene = btn.dataset.scene;
+            if (targetScene && viewer.getScene() !== targetScene) {
+              viewer.loadScene(targetScene);
+            }
+          });
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

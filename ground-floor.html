@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ground Floor Parking (Level 00) — Kunal Prasad Property Rentals</title>
+  <meta name="description" content="Ground Floor covered bike and cycle parking area with direct street-level entry and secure gated access." />
+
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23f7f6f2'/%3E%3Ccircle cx='16' cy='16' r='7' fill='%231e3f35'/%3E%3C/svg%3E" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+
+  <style>
+    .floor-hero { padding: 136px 0 72px; }
+    .breadcrumb { display: inline-flex; align-items: center; gap: 8px; font-size: 0.85rem; color: var(--ink-muted); margin-bottom: 24px; transition: color 0.2s ease; }
+    .breadcrumb:hover { color: var(--ink); }
+    .floor-hero__grid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 56px; align-items: center; }
+    .floor-hero__media { aspect-ratio: 4 / 3; border-radius: var(--radius); border: 1px solid var(--hairline); background: #e8e5dc; display: flex; align-items: center; justify-content: center; position: relative; overflow: hidden; }
+    .floor-hero__badge { position: absolute; bottom: 16px; left: 18px; right: 18px; display: flex; justify-content: space-between; font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.08em; color: #5a574e; }
+    .specs-strip { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--hairline); border-bottom: 1px solid var(--hairline); margin-top: 56px; }
+    .spec-item { padding: 26px 20px 26px 0; }
+    .spec-item + .spec-item { padding-left: 24px; border-left: 1px solid var(--hairline); }
+    .spec-label { display: block; font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--ink-muted); margin-bottom: 6px; }
+    .spec-value { font-family: var(--font-serif); font-size: 1.5rem; line-height: 1.15; }
+    .zones-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
+    .zone-card { background: var(--surface); border: 1px solid var(--hairline); border-radius: var(--radius); padding: 28px; }
+    .zone-card__num { display: inline-block; font-size: 0.75rem; font-weight: 600; letter-spacing: 0.12em; color: var(--accent); margin-bottom: 12px; }
+    .zone-card h3 { margin: 0 0 8px; font-family: var(--font-serif); font-size: 1.6rem; font-weight: 400; }
+    .zone-card p { margin: 0; font-size: 0.92rem; color: var(--ink-muted); }
+    .amenities-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: start; }
+    .amenity-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--hairline); }
+    .amenity-list li { padding: 16px 0; border-bottom: 1px solid var(--hairline); display: flex; justify-content: space-between; align-items: center; font-size: 0.95rem; }
+    .amenity-list li span:last-child { color: var(--ink-muted); font-size: 0.86rem; }
+    .floor-nav-bar { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 36px 0; border-top: 1px solid var(--hairline); flex-wrap: wrap; }
+    @media (max-width: 900px) {
+      .floor-hero__grid, .amenities-grid, .zones-grid { grid-template-columns: 1fr; gap: 36px; }
+      .specs-strip { grid-template-columns: repeat(2, 1fr); }
+      .spec-item:nth-child(3) { padding-left: 0; border-left: 0; }
+      .spec-item:nth-child(n + 3) { border-top: 1px solid var(--hairline); }
+    }
+  </style>
+</head>
+<body>
+  <a href="#mainContent" class="skip-link">Skip to content</a>
+
+  <div class="scroll-progress" aria-hidden="true">
+    <div class="scroll-progress__bar" id="scrollProgress"></div>
+  </div>
+
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <a href="index.html" class="brand" aria-label="Kunal Prasad Home">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span class="brand-name">Kunal Prasad</span>
+      </a>
+
+      <nav class="nav" aria-label="Primary">
+        <a href="index.html#work" class="nav-link is-active">All Floors</a>
+        <a href="tour.html?floor=ground" class="nav-link">360° Tour</a>
+        <a href="#zones" class="nav-link">Layout</a>
+        <button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle color theme" title="Toggle theme">
+          <span class="theme-toggle__dot" aria-hidden="true"></span>
+        </button>
+      </nav>
+
+      <div class="header-mobile-actions">
+        <button class="theme-toggle theme-toggle--mobile" id="themeToggleMobile" type="button" aria-label="Toggle color theme">
+          <span class="theme-toggle__dot" aria-hidden="true"></span>
+        </button>
+        <button class="menu-toggle" id="menuToggle" type="button" aria-label="Toggle menu" aria-expanded="false" aria-controls="mobileNav">
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="mobile-nav" id="mobileNav" aria-hidden="true">
+    <a href="index.html" class="mobile-nav__link">Home</a>
+    <a href="tour.html?floor=ground" class="mobile-nav__link">360° Tour</a>
+    <a href="#zones" class="mobile-nav__link">Layout</a>
+  </div>
+
+  <main id="mainContent">
+    <section class="floor-hero">
+      <div class="container">
+        <a href="index.html#work" class="breadcrumb reveal">&larr; Back to all floors</a>
+
+        <div class="floor-hero__grid">
+          <div>
+            <p class="eyebrow reveal" style="--delay: 40ms">Level 00 &middot; Resident Parking &amp; Entry</p>
+            <h1 class="hero-title reveal" style="--delay: 90ms">
+              Ground Floor — dedicated <em>bike &amp; cycle</em> parking area.
+            </h1>
+            <p class="hero-subtitle reveal" style="--delay: 150ms">
+              A covered, weather-protected ground-level bay reserved for residents to park motorcycles, scooters, and bicycles safely inside the gated compound.
+            </p>
+            <div class="hero-actions reveal" style="--delay: 210ms">
+              <a href="tour.html?floor=ground" class="btn btn-primary">Launch 360° View &rarr;</a>
+              <a href="first-floor.html" class="btn btn-ghost">Explore First Floor Rentals &rarr;</a>
+            </div>
+          </div>
+
+          <div class="floor-hero__media reveal" style="--delay: 160ms">
+            <div class="media-shape shape-arch"></div>
+            <div class="floor-hero__badge">
+              <span>Level 00 / Ground</span>
+              <span>Bike &amp; Cycle Parking</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="specs-strip reveal" style="--delay: 240ms">
+          <div class="spec-item">
+            <span class="spec-label">Purpose</span>
+            <span class="spec-value">Bike &amp; Cycle Parking</span>
+          </div>
+          <div class="spec-item">
+            <span class="spec-label">Access</span>
+            <span class="spec-value">Step-Free Ramp Entry</span>
+          </div>
+          <div class="spec-item">
+            <span class="spec-label">Protection</span>
+            <span class="spec-value">Covered &amp; Gated</span>
+          </div>
+          <div class="spec-item">
+            <span class="spec-label">Availability</span>
+            <span class="spec-value">Included for Tenants</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="zones" class="section section--tinted">
+      <div class="container">
+        <div class="section-header reveal">
+          <p class="eyebrow">Ground Level Organization</p>
+          <h2 class="section-title">How the Ground Floor is arranged.</h2>
+        </div>
+
+        <div class="zones-grid">
+          <article class="zone-card reveal" style="--delay: 0ms">
+            <span class="zone-card__num">01 / TWO-WHEELER BAY</span>
+            <h3>Covered Bike &amp; Scooter Parking</h3>
+            <p>Shaded, level flooring protected from sun and monsoon rain with easy turning clearance for daily commuters.</p>
+          </article>
+
+          <article class="zone-card reveal" style="--delay: 80ms">
+            <span class="zone-card__num">02 / CYCLE STAND</span>
+            <h3>Dedicated Bicycle Zone</h3>
+            <p>Organized side bay keeping bicycles neatly parked and easily accessible for students and morning riders.</p>
+          </article>
+
+          <article class="zone-card reveal" style="--delay: 160ms">
+            <span class="zone-card__num">03 / STAIRCASE LOBBY</span>
+            <h3>Direct Stairway to Upper Floors</h3>
+            <p>Well-lit internal entrance hall connecting the parking area directly to the 1st Floor, 2nd Floor, and Terrace.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="amenities-grid">
+          <div class="reveal">
+            <p class="eyebrow">Highlights</p>
+            <h2 class="section-title" style="margin-bottom: 18px;">Safe, dry parking right downstairs.</h2>
+            <p class="contact-copy">
+              No need to leave your bike or cycle exposed on the street overnight—every tenant enjoys convenient ground-level parking inside the building.
+            </p>
+            <a href="tour.html?floor=ground" class="btn btn-primary">View Parking Bay in 360°</a>
+          </div>
+
+          <ul class="amenity-list reveal" style="--delay: 100ms">
+            <li><span>Covered Shelter</span><span>Protected from rain &amp; harsh sun</span></li>
+            <li><span>Gated Entry</span><span>Secure overnight compound</span></li>
+            <li><span>Evening Lighting</span><span>Well-lit entrance &amp; staircase</span></li>
+            <li><span>Smooth Ramp Access</span><span>Easy roll-in and roll-out</span></li>
+            <li><span>Separate from Godown</span><span>Commercial storage has exterior access</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <div class="container">
+      <div class="floor-nav-bar">
+        <a href="index.html#work" class="btn btn-ghost">&larr; All Floors</a>
+        <a href="tour.html?floor=ground" class="btn btn-primary">Explore Ground Floor in 360°</a>
+        <a href="first-floor.html" class="btn btn-ghost">First Floor &rarr;</a>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>&copy; 2026 Kunal Prasad</span>
+      <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="index.html#work">Spaces</a>
+        <a href="tour.html?floor=ground">360° Tour</a>
+        <a
+          href="https://wa.me/919835160611?text=Hi%20Kunal%20Prasad%2C%20I%27d%20like%20to%20enquire%20about%20the%20property%20rental."
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          WhatsApp
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Always-Visible Floating Enquiry Button -->
+  <a
+    href="https://wa.me/919835160611?text=Hi%20Kunal%20Prasad%2C%20I%27d%20like%20to%20enquire%20about%20the%20property%20rental."
+    class="wa-float"
+    target="_blank"
+    rel="noopener noreferrer"
+    aria-label="Enquire on WhatsApp"
+  >
+    Enquiry
+  </a>
+
+  <script src="script.js"></script>
+</body>
+</html>

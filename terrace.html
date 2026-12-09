@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Terrace (Rooftop) — Kunal Prasad Property Rentals</title>
+  <meta name="description" content="Open-air rooftop terrace with panoramic neighborhood views, morning sunlight, and utility drying space." />
+
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23f7f6f2'/%3E%3Ccircle cx='16' cy='16' r='7' fill='%231e3f35'/%3E%3C/svg%3E" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+
+  <style>
+    .floor-hero { padding: 136px 0 72px; }
+    .breadcrumb { display: inline-flex; align-items: center; gap: 8px; font-size: 0.85rem; color: var(--ink-muted); margin-bottom: 24px; transition: color 0.2s ease; }
+    .breadcrumb:hover { color: var(--ink); }
+    .floor-hero__grid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 56px; align-items: center; }
+    .floor-hero__media { aspect-ratio: 4 / 3; border-radius: var(--radius); border: 1px solid var(--hairline); background: #e3e7e4; display: flex; align-items: center; justify-content: center; position: relative; overflow: hidden; }
+    .floor-hero__badge { position: absolute; bottom: 16px; left: 18px; right: 18px; display: flex; justify-content: space-between; font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.08em; color: #48544d; }
+    .specs-strip { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--hairline); border-bottom: 1px solid var(--hairline); margin-top: 56px; }
+    .spec-item { padding: 26px 20px 26px 0; }
+    .spec-item + .spec-item { padding-left: 24px; border-left: 1px solid var(--hairline); }
+    .spec-label { display: block; font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--ink-muted); margin-bottom: 6px; }
+    .spec-value { font-family: var(--font-serif); font-size: 1.5rem; line-height: 1.15; }
+    .zones-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
+    .zone-card { background: var(--surface); border: 1px solid var(--hairline); border-radius: var(--radius); padding: 28px; }
+    .zone-card__num { display: inline-block; font-size: 0.75rem; font-weight: 600; letter-spacing: 0.12em; color: var(--accent); margin-bottom: 12px; }
+    .zone-card h3 { margin: 0 0 8px; font-family: var(--font-serif); font-size: 1.6rem; font-weight: 400; }
+    .zone-card p { margin: 0; font-size: 0.92rem; color: var(--ink-muted); }
+    .amenities-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: start; }
+    .amenity-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--hairline); }
+    .amenity-list li { padding: 16px 0; border-bottom: 1px solid var(--hairline); display: flex; justify-content: space-between; align-items: center; font-size: 0.95rem; }
+    .amenity-list li span:last-child { color: var(--ink-muted); font-size: 0.86rem; }
+    .floor-nav-bar { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 36px 0; border-top: 1px solid var(--hairline); flex-wrap: wrap; }
+    @media (max-width: 900px) {
+      .floor-hero__grid, .amenities-grid, .zones-grid { grid-template-columns: 1fr; gap: 36px; }
+      .specs-strip { grid-template-columns: repeat(2, 1fr); }
+      .spec-item:nth-child(3) { padding-left: 0; border-left: 0; }
+      .spec-item:nth-child(n + 3) { border-top: 1px solid var(--hairline); }
+    }
+  </style>
+</head>
+<body>
+  <a href="#mainContent" class="skip-link">Skip to content</a>
+
+  <div class="scroll-progress" aria-hidden="true">
+    <div class="scroll-progress__bar" id="scrollProgress"></div>
+  </div>
+
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <a href="index.html" class="brand" aria-label="Kunal Prasad Home">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span class="brand-name">Kunal Prasad</span>
+      </a>
+
+      <nav class="nav" aria-label="Primary">
+        <a href="index.html#work" class="nav-link is-active">All Floors</a>
+        <a href="tour.html?floor=terrace" class="nav-link">360° Tour</a>
+        <a href="#zones" class="nav-link">Features</a>
+        <button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle color theme" title="Toggle theme">
+          <span class="theme-toggle__dot" aria-hidden="true"></span>
+        </button>
+      </nav>
+
+      <div class="header-mobile-actions">
+        <button class="theme-toggle theme-toggle--mobile" id="themeToggleMobile" type="button" aria-label="Toggle color theme">
+          <span class="theme-toggle__dot" aria-hidden="true"></span>
+        </button>
+        <button class="menu-toggle" id="menuToggle" type="button" aria-label="Toggle menu" aria-expanded="false" aria-controls="mobileNav">
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="mobile-nav" id="mobileNav" aria-hidden="true">
+    <a href="index.html" class="mobile-nav__link">Home</a>
+    <a href="tour.html?floor=terrace" class="mobile-nav__link">360° Tour</a>
+    <a href="#zones" class="mobile-nav__link">Features</a>
+  </div>
+
+  <main id="mainContent">
+    <section class="floor-hero">
+      <div class="container">
+        <a href="index.html#work" class="breadcrumb reveal">&larr; Back to all floors</a>
+
+        <div class="floor-hero__grid">
+          <div>
+            <p class="eyebrow reveal" style="--delay: 40ms">Rooftop &middot; Open-Air Deck</p>
+            <h1 class="hero-title reveal" style="--delay: 90ms">
+              Terrace — open sky, morning sun &amp; <em>evening</em> breeze.
+            </h1>
+            <p class="hero-subtitle reveal" style="--delay: 150ms">
+              A clean, expansive rooftop level crowning the building—ideal for morning walks, evening relaxation, container gardening, and sunlit utility drying.
+            </p>
+            <div class="hero-actions reveal" style="--delay: 210ms">
+              <a
+                href="https://wa.me/919835160611?text=Hi%20Kunal%20Prasad%2C%20I%27d%20like%20to%20book%20a%20visit%20to%20see%20the%20property%20and%20Terrace."
+                class="btn btn-primary"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Book a visit on WhatsApp
+              </a>
+              <a href="tour.html?floor=terrace" class="btn btn-ghost">Launch 360° View &rarr;</a>
+            </div>
+          </div>
+
+          <div class="floor-hero__media reveal" style="--delay: 160ms">
+            <div class="media-shape shape-capsule"></div>
+            <div class="floor-hero__badge">
+              <span>Rooftop / Terrace</span>
+              <span>360° Views</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="specs-strip reveal" style="--delay: 240ms">
+          <div class="spec-item">
+            <span class="spec-label">Setting</span>
+            <span class="spec-value">Open-Air Rooftop</span>
+          </div>
+          <div class="spec-item">
+            <span class="spec-label">Safety</span>
+            <span class="spec-value">Full Parapet Wall</span>
+          </div>
+          <div class="spec-item">
+            <span class="spec-label">Lighting</span>
+            <span class="spec-value">Evening Perimeter</span>
+          </div>
+          <div class="spec-item">
+            <span class="spec-label">Access</span>
+            <span class="spec-value">Resident Access</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="zones" class="section section--tinted">
+      <div class="container">
+        <div class="section-header reveal">
+          <p class="eyebrow">Rooftop Zones</p>
+          <h2 class="section-title">How the Terrace is laid out.</h2>
+        </div>
+
+        <div class="zones-grid">
+          <article class="zone-card reveal" style="--delay: 0ms">
+            <span class="zone-card__num">01 / LOUNGE DECK</span>
+            <h3>Open Sitting &amp; Walk Area</h3>
+            <p>Unobstructed tiled deck space ideal for evening seating, morning yoga, or enjoying cool rooftop breezes.</p>
+          </article>
+
+          <article class="zone-card reveal" style="--delay: 80ms">
+            <span class="zone-card__num">02 / SUNLIGHT ZONE</span>
+            <h3>Clothes Drying &amp; Utility</h3>
+            <p>Dedicated sun-drenched section equipped with drying lines and an outdoor water tap for easy maintenance.</p>
+          </article>
+
+          <article class="zone-card reveal" style="--delay: 160ms">
+            <span class="zone-card__num">03 / INFRASTRUCTURE</span>
+            <h3>Overhead Tanks &amp; Solar Ready</h3>
+            <p>Neatly enclosed overhead water storage and clean roof geometry designed for uninterrupted household supply.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="amenities-grid">
+          <div class="reveal">
+            <p class="eyebrow">Highlights</p>
+            <h2 class="section-title" style="margin-bottom: 18px;">Fresh air above the city.</h2>
+            <p class="contact-copy">
+              Explore the complete 360° panorama from the Terrace, or step back down the virtual staircase to revisit any floor in the building.
+            </p>
+            <a href="tour.html?floor=terrace" class="btn btn-primary">Explore Terrace in 360°</a>
+          </div>
+
+          <ul class="amenity-list reveal" style="--delay: 100ms">
+            <li><span>360° Panoramic Horizon</span><span>Open views on all sides</span></li>
+            <li><span>High Parapet Perimeter</span><span>Safe for families &amp; children</span></li>
+            <li><span>Outdoor Water Point</span><span>Dedicated terrace tap</span></li>
+            <li><span>Weatherproof Flooring</span><span>Sloped for quick monsoon drainage</span></li>
+            <li><span>Evening Lighting</span><span>Well-lit staircase &amp; deck</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <div class="container">
+      <div class="floor-nav-bar">
+        <a href="third-floor.html" class="btn btn-ghost">&larr; 3rd Floor</a>
+        <a href="tour.html" class="btn btn-primary">Restart Full House Tour &rarr;</a>
+        <a href="index.html#work" class="btn btn-ghost">All Floors</a>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>&copy; 2026 Kunal Prasad</span>
+      <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="index.html#work">Spaces</a>
+        <a href="tour.html?floor=terrace">360° Tour</a>
+        <a
+          href="https://wa.me/919835160611?text=Hi%20Kunal%20Prasad%2C%20I%27d%20like%20to%20enquire%20about%20the%20property."
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          WhatsApp
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Always-Visible Floating Enquiry Button -->
+  <a
+    href="https://wa.me/919835160611?text=Hi%20Kunal%20Prasad%2C%20I%27d%20like%20to%20enquire%20about%20the%20property."
+    class="wa-float"
+    target="_blank"
+    rel="noopener noreferrer"
+    aria-label="Enquire on WhatsApp"
+  >
+    Enquiry
+  </a>
+
+  <script src="script.js"></script>
+</body>
+</html>
