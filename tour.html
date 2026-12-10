@@ -749,14 +749,46 @@ terrace: {
         );
         return Promise.all(checks);
       };
-
-      resolveScenePanoramas().then(() => {
-        const viewer = pannellum.viewer("panorama", tourConfig);
-
+resolveScenePanoramas().then(() => {
         const floorButtons = document.querySelectorAll(".floor-btn");
         const sceneLevelEl = document.getElementById("sceneLevel");
         const sceneTitleEl = document.getElementById("sceneTitle");
         const whatsappLink = document.getElementById("whatsappEnquiry");
+
+        // Resolve ?scene= or ?floor= from URL to the exact scene ID in tourConfig.scenes
+        const params = new URLSearchParams(window.location.search);
+        const requested = (params.get("scene") || params.get("floor") || "").trim().toLowerCase();
+
+        if (requested && tourConfig && tourConfig.scenes) {
+          let resolvedScene = null;
+
+          // 1. Direct match against tourConfig.scenes keys (e.g., "garden", "ground", "first", "second", "third", "terrace")
+          if (tourConfig.scenes[requested]) {
+            resolvedScene = requested;
+          } else {
+            // 2. Match against floor dock button's data-floor-group or data-scene (e.g., data-floor-group="first" -> data-scene="first-floor")
+            const matchingBtn = Array.from(floorButtons).find((btn) => {
+              const group = (btn.dataset.floorGroup || "").toLowerCase();
+              const scene = (btn.dataset.scene || "").toLowerCase();
+              return group === requested || scene === requested || scene.startsWith(requested + "-");
+            });
+            if (matchingBtn && matchingBtn.dataset.scene && tourConfig.scenes[matchingBtn.dataset.scene]) {
+              resolvedScene = matchingBtn.dataset.scene;
+            } else {
+              // 3. Fallback prefix match in tourConfig.scenes (e.g., "first" -> "first-floor")
+              const prefixKey = Object.keys(tourConfig.scenes).find((k) =>
+                k.toLowerCase().startsWith(requested)
+              );
+              if (prefixKey) resolvedScene = prefixKey;
+            }
+          }
+
+          if (resolvedScene) {
+            tourConfig.default.firstScene = resolvedScene;
+          }
+        }
+
+        const viewer = pannellum.viewer("panorama", tourConfig);
 
         const syncUI = (sceneId) => {
           const meta = sceneMeta[sceneId];
