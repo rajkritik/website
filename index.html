@@ -4,7 +4,16 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Kunal Prasad — Direct Owner Property Rentals in Bari Pahari, Patna</title>
-  <meta name="description" content="Rent directly from the owner with zero brokerage in Bari Pahari, Patna — 1BHK independent flats, single rooms, and ground-level godown storage." />
+  <meta name="description" content="Direct owner residential spaces, single rooms, 1BHK flats, terrace, and garden godown available for rent in Bari Pahari, Patna (800007)—explore every level with a 360° virtual walkthrough." />
+
+  <!-- Open Graph / Social -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Kunal Prasad — Direct Owner Property Rentals" />
+  <meta property="og:description" content="Explore Garden, Ground Floor Parking, First Floor, 2nd Floor, 3rd Floor, Terrace, Godown, and take a 360° Full House Tour." />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <!-- Minimal Inline SVG Favicon -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23f7f6f2'/%3E%3Ccircle cx='16' cy='16' r='7' fill='%231e3f35'/%3E%3C/svg%3E" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -16,35 +25,36 @@
 
   <link rel="stylesheet" href="styles.css" />
 </head>
-<body id="top">
-  <a href="#main-content" class="skip-link">Skip to content</a>
+<body>
+  <a href="#top" class="skip-link">Skip to content</a>
 
+  <!-- Scroll progress hairline -->
   <div class="scroll-progress" aria-hidden="true">
     <div class="scroll-progress__bar" id="scrollProgress"></div>
   </div>
 
-  <!-- Header -->
+  <!-- Minimal Header -->
   <header class="site-header" id="siteHeader">
     <div class="container header-inner">
       <a href="#top" class="brand" aria-label="Kunal Prasad Home">
-        <span class="brand-mark"></span>
-        <span>Kunal Prasad</span>
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span class="brand-name">Kunal Prasad</span>
       </a>
 
-      <nav class="nav" aria-label="Primary Navigation">
-        <a href="#spaces" class="nav-link">Spaces</a>
-        <a href="#highlights" class="nav-link">Highlights</a>
-        <a href="#location" class="nav-link">Location</a>
-        <button type="button" class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode" title="Toggle theme">
-          <span class="theme-toggle__dot"></span>
+      <nav class="nav" aria-label="Primary">
+        <a href="#work" class="nav-link" data-nav="work">Spaces</a>
+        <a href="#approach" class="nav-link" data-nav="approach">Highlights</a>
+        <a href="#location" class="nav-link" data-nav="location">Location</a>
+        <button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle color theme" title="Toggle theme">
+          <span class="theme-toggle__dot" aria-hidden="true"></span>
         </button>
       </nav>
 
       <div class="header-mobile-actions">
-        <button type="button" class="theme-toggle" id="themeToggleMobile" aria-label="Toggle dark mode" title="Toggle theme">
-          <span class="theme-toggle__dot"></span>
+        <button class="theme-toggle theme-toggle--mobile" id="themeToggleMobile" type="button" aria-label="Toggle color theme">
+          <span class="theme-toggle__dot" aria-hidden="true"></span>
         </button>
-        <button type="button" class="menu-toggle" id="menuToggle" aria-label="Open Menu" aria-expanded="false">
+        <button class="menu-toggle" id="menuToggle" type="button" aria-label="Toggle menu" aria-expanded="false" aria-controls="mobileNav">
           <span></span>
           <span></span>
         </button>
@@ -52,37 +62,36 @@
     </div>
   </header>
 
-  <!-- Mobile Nav -->
+  <!-- Mobile Drawer -->
   <div class="mobile-nav" id="mobileNav" aria-hidden="true">
-    <a href="#spaces" class="mobile-nav__link">Spaces</a>
-    <a href="#highlights" class="mobile-nav__link">Highlights</a>
+    <a href="#work" class="mobile-nav__link">Spaces</a>
+    <a href="#approach" class="mobile-nav__link">Highlights</a>
     <a href="#location" class="mobile-nav__link">Location</a>
-    <a href="#contact" class="mobile-nav__link">Enquire</a>
   </div>
 
-  <main id="main-content">
-    <!-- Hero -->
+  <main id="top">
+    <!-- Hero Section -->
     <section class="hero">
       <div class="container hero-grid">
-        <div class="hero-copy reveal">
-          <p class="eyebrow">Direct Owner &middot; Bari Pahari, Patna &mdash; 800007</p>
-          <h1 class="hero-title">
+        <div class="hero-copy" data-parallax="0.08">
+          <p class="eyebrow reveal">Direct Owner &middot; Bari Pahari, Patna — 800007</p>
+          <h1 class="hero-title reveal" style="--delay: 80ms">
             Calm, well-kept spaces built for <em>comfortable</em> living.
           </h1>
-          <p class="hero-subtitle">
-            Rent directly from the owner with zero brokerage&mdash;choose from independent 1BHK flats, single rooms, or ground-level godown storage.
+          <p class="hero-subtitle reveal" style="--delay: 160ms">
+            Rent directly from the owner with zero brokerage—choose from independent 1BHK flats, single rooms, or ground-level godown storage.
           </p>
-          <div class="hero-actions">
-            <a href="#spaces" class="btn btn-primary">Explore Spaces</a>
-            <a href="tour.html" class="btn btn-ghost">360&deg; Walkthrough &rarr;</a>
+          <div class="hero-actions reveal" style="--delay: 240ms">
+            <a href="#work" class="btn btn-primary">Explore available spaces</a>
+            <a href="godown.html" class="btn btn-ghost">Godown &rarr;</a>
           </div>
         </div>
 
-        <div class="hero-visual reveal" style="--delay: 120ms;">
-          <a href="tour.html" class="visual-frame" aria-label="Open 360° Interactive Walkthrough">
+        <a href="tour.html" class="hero-visual reveal" style="--delay: 180ms; display: block;" data-parallax="-0.06" aria-label="Launch 360° Full House Tour">
+          <div class="visual-frame">
             <span class="visual-badge">
-              <span class="visual-badge__dot"></span>
-              360&deg; Interactive Walkthrough
+              <span class="visual-badge__dot" aria-hidden="true"></span>
+              360° Interactive Walkthrough
             </span>
             <div class="visual-orb"></div>
             <div class="visual-grid-lines" aria-hidden="true">
@@ -91,57 +100,55 @@
             <div class="visual-caption">
               <div>
                 <span class="visual-caption__title">Full House Tour</span>
-                <span class="visual-caption__sub">Pan, zoom &amp; step floor by floor</span>
+                <span class="visual-caption__sub">Garden to Terrace &middot; All 5 Levels</span>
               </div>
-              <span class="visual-caption__cta">Start Tour &rarr;</span>
+              <span class="visual-caption__cta">Explore 360° &rarr;</span>
             </div>
-          </a>
-        </div>
+          </div>
+        </a>
       </div>
 
-      <a href="#contact" class="scroll-cue" aria-label="Jump to Schedule a Visit">
-        <span>Schedule a Visit</span>
+      <a href="#contact" class="scroll-cue" aria-label="Jump to Schedule a Visit form">
+        <span class="scroll-cue__text">Schedule a Visit</span>
         <span class="scroll-cue__circle" aria-hidden="true">
-          <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
-            <path d="M7 2.5v9M3.25 7.75L7 11.5l3.75-3.75" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 5v14M19 12l-7 7-7-7" />
           </svg>
         </span>
       </a>
     </section>
 
-<!-- Spaces -->
-    <section class="section" id="spaces">
+    <!-- Selected Spaces / Floors -->
+    <section id="work" class="section" data-section="work">
       <div class="container">
         <div class="section-header reveal">
-          <p class="eyebrow">Available &amp; Occupied Units</p>
-          <h2 class="section-title">Explore every level in 360&deg;.</h2>
+          <p class="eyebrow">Property Levels</p>
+          <h2 class="section-title">Explore every level of the property.</h2>
         </div>
 
         <div class="work-grid">
-          <!-- Garden -->
-          <a href="tour.html?scene=garden" class="work-card reveal" data-space="garden">
+          <a href="tour.html?floor=garden" class="work-card reveal" style="--delay: 0ms" aria-label="View Garden in 360 degrees">
             <div class="work-card__media media-garden">
-              <span class="status-pill" data-status="open">
-                <span class="status-pill__dot"></span>
-                <span class="status-pill__text">Open Access</span>
+              <span class="status-pill" data-status="available">
+                <span class="status-pill__dot" aria-hidden="true"></span>
+                <span>Open Access</span>
               </span>
               <div class="media-shape shape-orb"></div>
             </div>
             <div class="work-card__meta">
               <div>
                 <h3>Garden</h3>
-                <p>360&deg; courtyard, parking &amp; godown access</p>
+                <p>360° courtyard, parking &amp; godown access</p>
               </div>
-              <span class="work-year">Exterior &middot; 360&deg;</span>
+              <span class="work-year">Exterior &middot; 360°</span>
             </div>
           </a>
 
-          <!-- Ground Floor -->
-          <a href="ground-floor.html" class="work-card reveal" style="--delay: 80ms;" data-space="ground">
+          <a href="ground-floor.html" class="work-card reveal" style="--delay: 100ms" aria-label="View Ground Floor details">
             <div class="work-card__media media-solstice">
               <span class="status-pill" data-status="available">
-                <span class="status-pill__dot"></span>
-                <span class="status-pill__text">Bike &amp; Cycle Parking</span>
+                <span class="status-pill__dot" aria-hidden="true"></span>
+                <span>Bike &amp; Cycle Parking</span>
               </span>
               <div class="media-shape shape-arch"></div>
             </div>
@@ -154,73 +161,69 @@
             </div>
           </a>
 
-          <!-- First Floor -->
-          <a href="first-floor.html" class="work-card reveal" data-space="first">
+          <a href="first-floor.html" class="work-card reveal" style="--delay: 0ms" aria-label="View First Floor details">
             <div class="work-card__media media-vernal">
-              <span class="status-pill" data-availability="first" data-status="limited">
-                <span class="status-pill__dot"></span>
-                <span class="status-pill__text">Checking...</span>
+              <span class="status-pill" data-availability="first" data-status="available">
+                <span class="status-pill__dot" aria-hidden="true"></span>
+                <span class="status-pill__text">All Units Available</span>
               </span>
               <div class="media-shape shape-rings"></div>
             </div>
             <div class="work-card__meta">
               <div>
                 <h3>First Floor</h3>
-                <p>Independent 1BHK flat &amp; single rooms</p>
+                <p>2 Single Rooms &amp; 1 Independent 1BHK</p>
               </div>
               <span class="work-year">Level 01</span>
             </div>
           </a>
 
-          <!-- Second Floor -->
-          <a href="second-floor.html" class="work-card reveal" style="--delay: 80ms;" data-space="second">
+          <a href="second-floor.html" class="work-card reveal" style="--delay: 100ms" aria-label="View 2nd Floor details">
             <div class="work-card__media media-meridian">
-              <span class="status-pill" data-availability="second" data-status="limited">
-                <span class="status-pill__dot"></span>
-                <span class="status-pill__text">Checking...</span>
+              <span class="status-pill" data-availability="second" data-status="available">
+                <span class="status-pill__dot" aria-hidden="true"></span>
+                <span class="status-pill__text">All Units Available</span>
               </span>
               <div class="media-shape shape-monolith"></div>
             </div>
             <div class="work-card__meta">
               <div>
-                <h3>Second Floor</h3>
-                <p>Bright 1BHK flat &amp; ventilated rooms</p>
+                <h3>2nd Floor</h3>
+                <p>2 Single Rooms &amp; 1 Independent 1BHK</p>
               </div>
               <span class="work-year">Level 02</span>
             </div>
           </a>
 
-          <!-- Third Floor -->
-          <a href="third-floor.html" class="work-card reveal" data-space="third">
+          <a href="third-floor.html" class="work-card reveal" style="--delay: 0ms" aria-label="View 3rd Floor details">
             <div class="work-card__media media-atelier">
               <span class="status-pill" data-status="private">
-                <span class="status-pill__dot"></span>
-                <span class="status-pill__text">Owner Residence</span>
+                <span class="status-pill__dot" aria-hidden="true"></span>
+                <span>Owner Residence</span>
               </span>
               <div class="media-shape shape-split"></div>
             </div>
             <div class="work-card__meta">
               <div>
-                <h3>Third Floor</h3>
-                <p>Private owner residence</p>
+                <h3>3rd Floor</h3>
+                <p>Private owner residence (not for rent)</p>
               </div>
               <span class="work-year">Level 03</span>
             </div>
           </a>
 
-          <!-- Terrace -->
-          <a href="terrace.html" class="work-card reveal" style="--delay: 80ms;" data-space="terrace">
+          <a href="terrace.html" class="work-card reveal" style="--delay: 100ms" aria-label="View Terrace details">
             <div class="work-card__media media-koto">
-              <span class="status-pill" data-status="open">
-                <span class="status-pill__dot"></span>
-                <span class="status-pill__text">Shared Terrace</span>
+              <span class="status-pill" data-status="available">
+                <span class="status-pill__dot" aria-hidden="true"></span>
+                <span>Resident Rooftop</span>
               </span>
               <div class="media-shape shape-capsule"></div>
             </div>
             <div class="work-card__meta">
               <div>
                 <h3>Terrace</h3>
-                <p>Open-air rooftop for residents</p>
+                <p>Open-air rooftop &amp; lounging space</p>
               </div>
               <span class="work-year">Rooftop</span>
             </div>
@@ -229,133 +232,188 @@
       </div>
     </section>
 
-    <!-- Highlights (Sticky Scrollytelling) -->
-    <section class="section section--tinted" id="highlights">
-      <div class="container scrolly-layout">
-        <div class="scrolly-steps">
-          <div class="section-header">
-            <p class="eyebrow">Why Rent Here</p>
-            <h2 class="section-title">Thoughtful essentials, zero middlemen.</h2>
-          </div>
-
-          <article class="scrolly-step is-active" data-step="0">
-            <span class="step-num">01</span>
-            <h3>Direct Owner Deal</h3>
-            <p>Speak directly with the property owner for transparent monthly rent, clear terms, and zero brokerage fees.</p>
-          </article>
-
-          <article class="scrolly-step" data-step="1">
-            <span class="step-num">02</span>
-            <h3>24/7 Water &amp; Power Backup</h3>
-            <p>Reliable borewell and municipal water supply alongside dedicated inverter support for uninterrupted daily routines.</p>
-          </article>
-
-          <article class="scrolly-step" data-step="2">
-            <span class="step-num">03</span>
-            <h3>Covered Parking &amp; Security</h3>
-            <p>Dedicated ground-floor parking for bikes and cycles inside a gated compound with CCTV coverage.</p>
-          </article>
-        </div>
-
-        <div class="scrolly-visual">
-          <div class="sticky-stage" id="stickyStage">
-            <div class="stage-panel is-active" data-panel="0">
-              <div class="stage-icon" aria-hidden="true">
-                <svg viewBox="0 0 64 64" fill="none">
-                  <path d="M12 30L32 14l20 16v22H12V30z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
-                  <path d="M26 52V36h12v16" stroke="currentColor" stroke-width="2"/>
-                </svg>
-              </div>
-              <span class="stage-label">01 &middot; Zero Brokerage</span>
-            </div>
-
-            <div class="stage-panel" data-panel="1">
-              <div class="stage-icon" aria-hidden="true">
-                <svg viewBox="0 0 64 64" fill="none">
-                  <circle cx="32" cy="32" r="18" stroke="currentColor" stroke-width="2"/>
-                  <path d="M32 20v12l8 6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-                </svg>
-              </div>
-              <span class="stage-label">02 &middot; Uninterrupted Utilities</span>
-            </div>
-
-            <div class="stage-panel" data-panel="2">
-              <div class="stage-icon" aria-hidden="true">
-                <svg viewBox="0 0 64 64" fill="none">
-                  <rect x="16" y="28" width="32" height="22" rx="4" stroke="currentColor" stroke-width="2"/>
-                  <path d="M22 28v-6a10 10 0 0120 0v6" stroke="currentColor" stroke-width="2"/>
-                </svg>
-              </div>
-              <span class="stage-label">03 &middot; Gated Compound</span>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Location -->
-    <section class="section" id="location">
+    <!-- Sticky Scrollytelling Highlights -->
+    <section id="approach" class="section section--tinted" data-section="approach">
       <div class="container">
         <div class="section-header reveal">
-          <p class="eyebrow">Neighbourhood &amp; Connectivity</p>
-          <h2 class="section-title">Well connected in Bari Pahari, Patna.</h2>
+          <p class="eyebrow">Why Rent Here</p>
+          <h2 class="section-title">Thoughtful living, transparent terms.</h2>
         </div>
 
-        <div class="location-grid reveal">
-          <ul class="landmark-list">
-            <li><span>Zero Mile / New ISBT Bus Stand</span><span>~5 mins</span></li>
-            <li><span>NH-30 / Patna&ndash;Bakhtiyarpur Highway</span><span>~3 mins</span></li>
-            <li><span>Agamkuan &amp; NMCH Hospital</span><span>~10 mins</span></li>
-          </ul>
-          <ul class="landmark-list">
-            <li><span>Rajendra Nagar Terminal</span><span>~15 mins</span></li>
-            <li><span>Local Markets, Pharmacies &amp; ATMs</span><span>Walking distance</span></li>
-            <li><span>Pin Code &amp; Locality</span><span>Bari Pahari, 800007</span></li>
-          </ul>
-        </div>
+        <div class="scrolly-layout">
+          <div class="scrolly-steps">
+            <div class="scrolly-step is-active" data-step="0" tabindex="0" role="button" aria-pressed="true">
+              <span class="step-num">01</span>
+              <h3>Direct owner listing, zero brokerage</h3>
+              <p>
+                Speak and visit directly with the property owner—no middlemen, no hidden agent commissions, and clear rental agreements from day one.
+              </p>
+            </div>
 
-        <div class="metrics-row reveal">
-          <div>
-            <span class="metric-value">0%</span>
-            <span class="metric-label">Brokerage or hidden commission</span>
+            <div class="scrolly-step" data-step="1" tabindex="0" role="button" aria-pressed="false">
+              <span class="step-num">02</span>
+              <h3>Flexible spaces for every need</h3>
+              <p>
+                Whether you are a student or working professional looking for a single room, a family needing an independent 1BHK, or a business needing godown storage, every level is purpose-built.
+              </p>
+            </div>
+
+            <div class="scrolly-step" data-step="2" tabindex="0" role="button" aria-pressed="false">
+              <span class="step-num">03</span>
+              <h3>Reliable utilities &amp; peaceful setting</h3>
+              <p>
+                Enjoy 24/7 water supply, power backup, independent sub-metering, dedicated parking, and a clean, well-maintained residential environment.
+              </p>
+            </div>
           </div>
-          <div>
-            <span class="metric-value">360&deg;</span>
-            <span class="metric-label">Interactive floor-by-floor preview</span>
-          </div>
-          <div>
-            <span class="metric-value">24/7</span>
-            <span class="metric-label">Water supply &amp; gated access</span>
+
+          <div class="scrolly-visual">
+            <div class="sticky-stage" id="stickyStage">
+              <!-- 01: Clean Handshake Icon -->
+              <div class="stage-panel is-active" data-panel="0">
+                <div class="stage-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="m11 17 2 2a1 1 0 1 0 3-3" />
+                    <path d="m14 14 2.5 2.5a1 1 0 1 0 3-3l-3.88-3.88a3 3 0 0 0-4.24 0l-.88.88a1 1 0 1 1-3-3l2.81-2.81a5.79 5.79 0 0 1 7.06-.87l.47.28a2 2 0 0 0 1.42.25L21 4" stroke="var(--accent)" />
+                    <path d="m21 3 1 11h-2" />
+                    <path d="M3 3 2 14l6.5 6.5a1 1 0 1 0 3-3" />
+                    <path d="M3 4h8" />
+                  </svg>
+                </div>
+                <span class="stage-label">01 — Direct Owner &middot; 0% Brokerage</span>
+              </div>
+
+              <!-- 02: Architectural House -->
+              <div class="stage-panel" data-panel="1">
+                <div class="stage-icon" aria-hidden="true">
+                  <svg viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M20 58L60 24l40 34" stroke="var(--accent)" stroke-width="2.8" />
+                    <path d="M82 36V26h9v17" />
+                    <path d="M31 50v42h58V50" />
+                    <path d="M52 92V70c0-4.4 3.6-8 8-8s8 3.6 8 8v22" fill="var(--accent-soft)" stroke="var(--accent)" />
+                    <circle cx="60" cy="46" r="5" stroke="var(--accent)" />
+                  </svg>
+                </div>
+                <span class="stage-label">02 — Rooms, 1BHKs &amp; Godown</span>
+              </div>
+
+              <!-- 03: Water Drop -->
+              <div class="stage-panel" data-panel="2">
+                <div class="stage-icon" aria-hidden="true">
+                  <svg viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                    <path
+                      d="M60 22C60 22 30 56.5 30 76c0 16.6 13.4 30 30 30s30-13.4 30-30C90 56.5 60 22 60 22Z"
+                      fill="var(--accent-soft)"
+                      stroke="var(--accent)"
+                      stroke-width="2.8"
+                    />
+                    <path d="M44 74c0 9.5 6.8 17.5 16 19.2" stroke="var(--accent)" stroke-width="2.6" />
+                  </svg>
+                </div>
+                <span class="stage-label">03 — 24/7 Water &amp; Power</span>
+              </div>
+            </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Contact -->
-    <section class="section section--contact" id="contact">
+    <!-- Location & Connectivity -->
+    <section id="location" class="section" data-section="location">
+      <div class="container">
+        <div class="location-grid">
+          <div class="reveal">
+            <p class="eyebrow">Location &amp; Connectivity &middot; PIN 800007</p>
+            <h2 class="section-title" style="margin-bottom: 18px;">Bari Pahari, Patna, Bihar — 800007.</h2>
+            <p class="contact-copy">
+              <strong>Address:</strong> Bari Pahari, Near Bari Pahari Post Office &amp; Maa Santoshi Computers Pvt. Ltd., Patna, Bihar — 800007. Steps from Zero Mile Metro Station (Blue Line), NH-30, and New ISBT while keeping a calm residential setting.
+            </p>
+            <div class="hero-actions">
+              <a
+                href="https://maps.app.goo.gl/4HaQ69djAQUE2w336?g_st=awb"
+                class="btn btn-primary"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Open in Google Maps &rarr;
+              </a>
+              <a
+                href="https://wa.me/919835160611?text=Hi%20Kunal%20Prasad%2C%20I%27d%20like%20to%20enquire%20about%20commercial%20space%20or%20the%20godown%20at%20Bari%20Pahari."
+                class="btn btn-ghost"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                WhatsApp for Commercial &rarr;
+              </a>
+            </div>
+          </div>
+
+          <ul class="landmark-list reveal" style="--delay: 100ms">
+            <li><span>Zero Mile Metro Station (Patna Metro Blue Line)</span><span>2–4 mins away</span></li>
+            <li><span>Bari Pahari Post Office &amp; Maa Santoshi Computers</span><span>Immediate landmark</span></li>
+            <li><span>Rajendra Nagar Terminal &amp; Patna Junction</span><span>Easy rail connectivity</span></li>
+            <li><span>NH-30 / New Bypass &amp; Zero Mile</span><span>2–5 mins drive</span></li>
+            <li><span>New ISBT (Patliputra Bus Terminal)</span><span>5–8 mins drive</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Property Overview & Key Numbers -->
+    <section id="studio" class="section section--tinted" data-section="studio">
+      <div class="container">
+        <div class="studio-statement reveal">
+          <p class="eyebrow">The Property</p>
+          <blockquote class="statement-quote">
+            “A well-maintained, sunlit home designed for peaceful living—from the garden courtyard to the open rooftop terrace.”
+          </blockquote>
+        </div>
+
+        <div class="metrics-row reveal" style="--delay: 120ms">
+          <div class="metric">
+            <span class="metric-value" data-count="5">0</span>
+            <span class="metric-label">Levels plus garden &amp; godown</span>
+          </div>
+          <div class="metric">
+            <span class="metric-value" data-count="0" data-suffix="%">0%</span>
+            <span class="metric-label">Brokerage or agent commission</span>
+          </div>
+          <div class="metric">
+            <span class="metric-value" data-count="360" data-suffix="°">0°</span>
+            <span class="metric-label">Interactive walkthrough available</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Rental Inquiry Section -->
+    <section id="contact" class="section section--contact" data-section="contact">
       <div class="container contact-inner reveal">
         <p class="eyebrow">Schedule a Visit</p>
-        <h2 class="contact-title">Interested in a flat, room, or godown?</h2>
-        <p class="contact-copy">Leave your details below or tap Enquiry to chat directly on WhatsApp.</p>
+        <h2 class="contact-title">Interested in viewing a room or floor?</h2>
+        <p class="contact-copy">
+          Select an available space below or message directly on WhatsApp to arrange a quick visit.
+        </p>
 
         <form class="contact-form" id="contactForm">
           <div class="form-row">
-            <input type="text" name="name" placeholder="Your full name" required />
-            <input type="tel" name="phone" placeholder="Phone / WhatsApp number" required />
+            <input type="text" name="name" placeholder="Your full name" required autocomplete="name" aria-label="Your full name" />
+            <input type="tel" name="phone" placeholder="Phone / WhatsApp number" required autocomplete="tel" aria-label="Phone or WhatsApp number" />
           </div>
           <div class="form-row">
-            <input type="email" name="email" placeholder="Email address (optional)" />
-            <select name="space" required>
-              <option value="" disabled selected>Select space of interest</option>
-              <option value="1BHK Flat">1BHK Independent Flat</option>
-              <option value="Single Room">Single Room</option>
-              <option value="Ground Godown">Ground-Level Godown Storage</option>
-              <option value="General Visit">General Property Visit</option>
+            <select name="space" id="spaceSelect" required aria-label="Select preferred space">
+              <option value="" disabled selected>Select space / floor...</option>
+            </select>
+            <select name="tenantType" required aria-label="Select occupant type">
+              <option value="" disabled selected>Looking for...</option>
+              <option value="Student / Working Professional">Student / Working Professional</option>
+              <option value="Couple / Family">Couple / Family</option>
+              <option value="Commercial / Storage">Commercial / Storage</option>
             </select>
           </div>
-          <textarea name="message" rows="3" placeholder="Preferred move-in date or any questions..."></textarea>
+          <textarea name="message" rows="3" placeholder="Preferred move-in date or any questions..." aria-label="Additional details"></textarea>
           <div class="form-footer">
-            <button type="submit" class="btn btn-primary">Send Visit Request</button>
+            <button type="submit" class="btn btn-primary" id="submitBtn">Send via WhatsApp &rarr;</button>
             <span class="form-status" id="formStatus" role="status" aria-live="polite"></span>
           </div>
         </form>
@@ -363,21 +421,28 @@
     </section>
   </main>
 
-  <!-- Footer -->
+  <!-- Minimal Footer -->
   <footer class="site-footer">
     <div class="container footer-inner">
-      <span>&copy; 2026 Kunal Prasad &middot; Bari Pahari, Patna</span>
+      <span>&copy; 2026 Kunal Prasad &middot; Bari Pahari, Patna — 800007</span>
       <div class="footer-links">
-        <a href="tour.html">360&deg; Tour</a>
-        <a href="privacy.html">Privacy Policy</a>
-        <a href="#top">Back to top &uarr;</a>
+        <a href="#work">Spaces</a>
+        <a href="godown.html">Godown</a>
+        <a href="tour.html">360° Tour</a>
+        <a
+          href="https://wa.me/919835160611?text=Hi%20Kunal%20Prasad%2C%20I%27d%20like%20to%20enquire%20about%20the%20property%20rental."
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          WhatsApp
+        </a>
       </div>
     </div>
   </footer>
 
-  <!-- Floating WhatsApp Enquiry Button -->
+  <!-- Always-Visible Floating Enquiry Button -->
   <a
-    href="https://wa.me/919334118678?text=Hi%2C%20I%20visited%20kritikraj.co.in%20and%20would%20like%20to%20enquire%20about%20a%20rental%20space."
+    href="https://wa.me/919835160611?text=Hi%20Kunal%20Prasad%2C%20I%27d%20like%20to%20enquire%20about%20the%20property%20rental."
     class="wa-float"
     target="_blank"
     rel="noopener noreferrer"
@@ -385,6 +450,34 @@
   >
     Enquiry
   </a>
+
+  <!-- Clean Space Preview Modal -->
+  <div class="modal-backdrop" id="projectModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-card">
+      <button class="modal-close" id="modalClose" type="button" aria-label="Close preview">&times;</button>
+      <div class="modal-banner" id="modalBanner" aria-hidden="true">
+        <div class="media-shape" id="modalShape"></div>
+      </div>
+      <div class="modal-body">
+        <p class="eyebrow" id="modalCategory"></p>
+        <h3 class="modal-title" id="modalTitle"></h3>
+        <p class="modal-desc" id="modalDesc"></p>
+        <div class="modal-meta">
+          <div>
+            <span class="meta-label">Highlights</span>
+            <span class="meta-value" id="modalDeliverables"></span>
+          </div>
+          <div>
+            <span class="meta-label">Level</span>
+            <span class="meta-value" id="modalYear"></span>
+          </div>
+        </div>
+        <div class="modal-actions">
+          <a href="#contact" class="btn btn-primary" id="modalCta">Enquire about this space</a>
+        </div>
+      </div>
+    </div>
+  </div>
 
   <script src="availability.js"></script>
   <script src="script.js"></script>
