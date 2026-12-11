@@ -1630,3 +1630,215 @@ a {
     transform: none;
   }
 }
+
+/* ==========================================================================
+   Automatic Multilingual Font Switching & Clean Translator Suppression
+   ========================================================================== */
+html[lang="hi"] {
+  --font-serif: "Tiro Devanagari Hindi", Georgia, serif;
+  --font-sans: "Noto Sans Devanagari", -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+html[lang="hi"] body {
+  line-height: 1.75;
+}
+
+html[lang="hi"] .hero-title,
+html[lang="hi"] .section-title,
+html[lang="hi"] .contact-title,
+html[lang="hi"] .statement-quote {
+  line-height: 1.24;
+  letter-spacing: 0;
+}
+
+html[lang="bho"],
+html[lang="bh"] {
+  --font-serif: "Rozha One", "Tiro Devanagari Hindi", serif;
+  --font-sans: "Hind", "Noto Sans Devanagari", sans-serif;
+}
+
+html[lang="bho"] body,
+html[lang="bh"] body {
+  line-height: 1.78;
+}
+
+html[lang="bho"] .hero-title,
+html[lang="bh"] .hero-title,
+html[lang="bho"] .section-title,
+html[lang="bh"] .section-title,
+html[lang="bho"] .contact-title,
+html[lang="bh"] .contact-title,
+html[lang="bho"] .statement-quote,
+html[lang="bh"] .statement-quote {
+  line-height: 1.26;
+  letter-spacing: 0;
+}
+
+/* Completely hide Google Translate's default top bar, widget & hover popups */
+body {
+  top: 0 !important;
+  position: static !important;
+}
+
+.goog-te-banner-frame.skiptranslate,
+.goog-te-gadget-icon,
+#goog-gt-tt,
+.goog-te-balloon-frame,
+.VIpgJd-ZVi9od-ORHb-OEVmcd,
+.VIpgJd-ZVi9od-aZ2wEe-wOHMyf,
+.VIpgJd-ZVi9od-xl07Ob-lTBxed,
+#google_translate_element {
+  display: none !important;
+  visibility: hidden !important;
+}
+
+.goog-text-highlight {
+  background-color: transparent !important;
+  box-shadow: none !important;
+}
+
+/* Header Language Pill Button */
+.lang-toggle-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 34px;
+  padding: 0 11px;
+  border-radius: 999px;
+  border: 1px solid var(--hairline);
+  background: var(--surface);
+  color: var(--ink);
+  font-family: "Noto Sans Devanagari", var(--font-sans);
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: border-color 0.2s ease, transform 0.2s var(--ease-out);
+}
+
+.lang-toggle-btn:hover {
+  border-color: var(--accent);
+  transform: translateY(-1px);
+}
+
+/* First-Visit Language Selector Modal */
+.lang-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 120;
+  background: rgba(15, 15, 14, 0.62);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.28s var(--ease-out);
+}
+
+.lang-modal-backdrop.is-open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.lang-modal-card {
+  width: min(440px, 100%);
+  padding: 30px 28px 26px;
+  border-radius: 20px;
+  background: var(--surface);
+  border: 1px solid var(--hairline);
+  box-shadow: 0 24px 54px rgba(0, 0, 0, 0.28);
+  text-align: center;
+  transform: translateY(14px) scale(0.97);
+  transition: transform 0.32s var(--ease-out);
+}
+
+.lang-modal-backdrop.is-open .lang-modal-card {
+  transform: translateY(0) scale(1);
+}
+
+.lang-modal-eyebrow {
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin: 0 0 8px;
+}
+
+.lang-modal-title {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: 1.85rem;
+  line-height: 1.2;
+  margin: 0 0 6px;
+  color: var(--ink);
+}
+
+.lang-modal-sub {
+  font-family: "Noto Sans Devanagari", sans-serif;
+  font-size: 0.88rem;
+  color: var(--ink-muted);
+  margin: 0 0 22px;
+}
+
+.lang-options {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.lang-option-btn {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 18px;
+  border-radius: 13px;
+  border: 1px solid var(--hairline);
+  background: var(--bg);
+  color: var(--ink);
+  cursor: pointer;
+  text-align: left;
+  transition: border-color 0.2s ease, background-color 0.2s ease, transform 0.2s var(--ease-out);
+}
+
+.lang-option-btn:hover,
+.lang-option-btn.is-selected {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  transform: translateY(-1px);
+}
+
+.lang-option-btn__main {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.lang-option-btn__native {
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.lang-option-btn__hint {
+  font-size: 0.78rem;
+  color: var(--ink-muted);
+}
+
+.lang-option-btn__arrow {
+  font-size: 1rem;
+  color: var(--accent);
+  font-weight: 600;
+}
+
+@media (max-width: 420px) {
+  .lang-toggle-btn {
+    padding: 0 8px;
+    font-size: 0.72rem;
+    height: 30px;
+  }
+}

@@ -278,7 +278,7 @@
     }
   }
 
-// 10. Compact Edge-Glowing "Sign in" Button -> Replaces With "Hi, Name" + Sign Out Menu
+  // 10. Compact Edge-Glowing "Sign in" Button -> Replaces With "Hi, Name" + Sign Out Menu
   (() => {
     if (window.location.pathname.endsWith("tour.html")) return;
 
@@ -524,7 +524,7 @@
     }
   })();
 
-// 11. Homepage Interactive 360° Cards (Clean Fullscreen Square-Cut Button Only)
+  // 11. Homepage Interactive 360° Cards (Clean Fullscreen Square-Cut Button Only)
   (() => {
     const cards = document.querySelectorAll(".work-card");
     if (!cards.length || typeof pannellum === "undefined") return;
@@ -663,4 +663,270 @@
     });
   })();
 
+  // 12. Automatic Whole-Site Multilingual Engine (English, Hindi, Bhojpuri/Magahi)
+  (() => {
+    const LANG_KEY = "kp_lang";
+    const SUPPORTED = ["en", "hi", "bho"];
+    const BADGE_LABELS = {
+      en: "EN",
+      hi: "हिन्दी",
+      bho: "भोजपुरी/मगही"
+    };
+
+    // Protect brand name & key codes from awkward literal translation
+    const markNoTranslate = () => {
+      document.querySelectorAll(".brand-name, .lang-modal-card, .lang-toggle-btn, .google-auth-slot, #tourLangBtn").forEach((el) => {
+        el.classList.add("notranslate");
+        el.setAttribute("translate", "no");
+      });
+
+      // Keep "1BHK", "CCTV", "800007", "WhatsApp", "Google Maps" crisp inside text nodes
+      const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null);
+      const targets = [];
+      let node;
+      while ((node = walker.nextNode())) {
+        if (!node.parentElement) continue;
+        if (node.parentElement.closest("script, style, .notranslate, [translate='no']")) continue;
+        if (/\b(Kunal Prasad|1BHK|CCTV|800007|WhatsApp|Google Maps)\b/.test(node.nodeValue)) {
+          targets.push(node);
+        }
+      }
+
+      targets.forEach((textNode) => {
+        const frag = document.createDocumentFragment();
+        const parts = textNode.nodeValue.split(/\b(Kunal Prasad|1BHK|CCTV|800007|WhatsApp|Google Maps)\b/g);
+        parts.forEach((part) => {
+          if (!part) return;
+          if (/^(Kunal Prasad|1BHK|CCTV|800007|WhatsApp|Google Maps)$/.test(part)) {
+            const span = document.createElement("span");
+            span.className = "notranslate";
+            span.setAttribute("translate", "no");
+            span.textContent = part;
+            frag.appendChild(span);
+          } else {
+            frag.appendChild(document.createTextNode(part));
+          }
+        });
+        textNode.parentNode.replaceChild(frag, textNode);
+      });
+    };
+
+    const setGoogTransCookie = (lang) => {
+      const value = lang === "en" ? "/en/en" : `/en/${lang}`;
+      document.cookie = `googtrans=${value}; path=/`;
+      const host = window.location.hostname;
+      if (host && host !== "localhost" && !/^\d+\.\d+\.\d+\.\d+$/.test(host)) {
+        document.cookie = `googtrans=${value}; domain=.${host}; path=/`;
+        document.cookie = `googtrans=${value}; domain=${host}; path=/`;
+      }
+    };
+
+    const triggerGoogleCombo = (lang, attempts = 0) => {
+      const combo = document.querySelector(".goog-te-combo");
+      if (combo) {
+        if (combo.value !== lang) {
+          combo.value = lang;
+          combo.dispatchEvent(new Event("change"));
+        }
+        return;
+      }
+      if (attempts < 35) {
+        setTimeout(() => triggerGoogleCombo(lang, attempts + 1), 150);
+      }
+    };
+
+    const ensureTranslateScript = () => {
+      if (!document.getElementById("google_translate_element")) {
+        const holder = document.createElement("div");
+        holder.id = "google_translate_element";
+        holder.style.display = "none";
+        document.body.appendChild(holder);
+      }
+
+      if (window.__kpTranslateLoaded) return;
+      window.__kpTranslateLoaded = true;
+
+      window.googleTranslateElementInit = () => {
+        if (!window.google || !google.translate) return;
+        new google.translate.TranslateElement(
+          {
+            pageLanguage: "en",
+            includedLanguages: "en,hi,bho",
+            autoDisplay: false
+          },
+          "google_translate_element"
+        );
+        const active = localStorage.getItem(LANG_KEY) || "en";
+        if (active !== "en") {
+          triggerGoogleCombo(active);
+        }
+      };
+
+      const s = document.createElement("script");
+      s.src = "https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit";
+      s.async = true;
+      document.head.appendChild(s);
+    };
+
+    const setupTourObserver = () => {
+      if (!window.location.pathname.endsWith("tour.html") || window.__kpTourObserver) return;
+      const targets = [
+        document.getElementById("sceneTitle"),
+        document.getElementById("sceneLevel"),
+        document.getElementById("panorama")
+      ].filter(Boolean);
+
+      if (!targets.length) return;
+
+      let debounceTimer = null;
+      window.__kpTourObserver = new MutationObserver(() => {
+        const activeLang = localStorage.getItem(LANG_KEY) || "en";
+        if (activeLang === "en") return;
+        clearTimeout(debounceTimer);
+        debounceTimer = setTimeout(() => {
+          markNoTranslate();
+          triggerGoogleCombo(activeLang);
+        }, 180);
+      });
+
+      targets.forEach((target) => {
+        window.__kpTourObserver.observe(target, {
+          childList: true,
+          characterData: true,
+          subtree: true
+        });
+      });
+    };
+
+    const applyLanguage = (lang, reloadForEnglish = false) => {
+      const code = SUPPORTED.includes(lang) ? lang : "en";
+      const prev = localStorage.getItem(LANG_KEY);
+      localStorage.setItem(LANG_KEY, code);
+      document.documentElement.setAttribute("lang", code);
+
+      document.querySelectorAll(".lang-toggle-btn__text").forEach((el) => {
+        el.textContent = BADGE_LABELS[code];
+      });
+
+      setGoogTransCookie(code);
+
+      if (code === "en") {
+        if (reloadForEnglish && prev && prev !== "en") {
+          window.location.reload();
+        }
+        return;
+      }
+
+      markNoTranslate();
+      ensureTranslateScript();
+      setupTourObserver();
+      triggerGoogleCombo(code);
+    };
+
+    const openLanguagePopup = () => {
+      let backdrop = document.getElementById("langModalBackdrop");
+      if (!backdrop) {
+        backdrop = document.createElement("div");
+        backdrop.id = "langModalBackdrop";
+        backdrop.className = "lang-modal-backdrop notranslate";
+        backdrop.setAttribute("translate", "no");
+        backdrop.setAttribute("role", "dialog");
+        backdrop.setAttribute("aria-modal", "true");
+        backdrop.setAttribute("aria-labelledby", "langModalTitle");
+        backdrop.innerHTML = `
+          <div class="lang-modal-card">
+            <p class="lang-modal-eyebrow">Kunal Prasad · Patna</p>
+            <h2 class="lang-modal-title" id="langModalTitle">Choose your language</h2>
+            <p class="lang-modal-sub">अपनी भाषा चुनें · अपन भाषा चुनीं</p>
+            <div class="lang-options">
+              <button type="button" class="lang-option-btn" data-choose-lang="en">
+                <span class="lang-option-btn__main">
+                  <span class="lang-option-btn__native" style="font-family: 'Plus Jakarta Sans', sans-serif;">English</span>
+                  <span class="lang-option-btn__hint">Continue in English</span>
+                </span>
+                <span class="lang-option-btn__arrow">→</span>
+              </button>
+              <button type="button" class="lang-option-btn" data-choose-lang="hi">
+                <span class="lang-option-btn__main">
+                  <span class="lang-option-btn__native" style="font-family: 'Noto Sans Devanagari', sans-serif;">हिन्दी (Hindi)</span>
+                  <span class="lang-option-btn__hint">हिन्दी में आगे बढ़ें</span>
+                </span>
+                <span class="lang-option-btn__arrow">→</span>
+              </button>
+              <button type="button" class="lang-option-btn" data-choose-lang="bho">
+                <span class="lang-option-btn__main">
+                  <span class="lang-option-btn__native" style="font-family: 'Hind', sans-serif;">भोजपुरी / मगही</span>
+                  <span class="lang-option-btn__hint">अपन भाषा में देखीं</span>
+                </span>
+                <span class="lang-option-btn__arrow">→</span>
+              </button>
+            </div>
+          </div>
+        `;
+        document.body.appendChild(backdrop);
+
+        backdrop.querySelectorAll("[data-choose-lang]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const chosen = btn.getAttribute("data-choose-lang");
+            backdrop.classList.remove("is-open");
+            applyLanguage(chosen, true);
+          });
+        });
+
+        backdrop.addEventListener("click", (e) => {
+          if (e.target === backdrop) {
+            if (!localStorage.getItem(LANG_KEY)) applyLanguage("en", false);
+            backdrop.classList.remove("is-open");
+          }
+        });
+      }
+
+      const current = localStorage.getItem(LANG_KEY) || "en";
+      backdrop.querySelectorAll("[data-choose-lang]").forEach((btn) => {
+        btn.classList.toggle("is-selected", btn.getAttribute("data-choose-lang") === current);
+      });
+
+      requestAnimationFrame(() => backdrop.classList.add("is-open"));
+    };
+
+    const mountLangSwitchers = () => {
+      const makeBtn = () => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "lang-toggle-btn notranslate";
+        btn.setAttribute("translate", "no");
+        btn.setAttribute("aria-label", "Change language");
+        btn.title = "Change language (English / हिन्दी / भोजपुरी-मगही)";
+        btn.innerHTML = `<span aria-hidden="true">अ/A</span><span class="lang-toggle-btn__text">EN</span>`;
+        btn.addEventListener("click", openLanguagePopup);
+        return btn;
+      };
+
+      const desktopNav = document.querySelector(".nav");
+      const themeToggle = document.getElementById("themeToggle");
+      if (desktopNav && !desktopNav.querySelector(".lang-toggle-btn")) {
+        desktopNav.insertBefore(makeBtn(), themeToggle || null);
+      }
+
+      const mobileActions = document.querySelector(".header-mobile-actions");
+      const mobileTheme = document.getElementById("themeToggleMobile");
+      if (mobileActions && !mobileActions.querySelector(".lang-toggle-btn")) {
+        mobileActions.insertBefore(makeBtn(), mobileTheme || null);
+      }
+
+      const tourLangBtn = document.getElementById("tourLangBtn");
+      if (tourLangBtn) {
+        tourLangBtn.addEventListener("click", openLanguagePopup);
+      }
+    };
+
+    mountLangSwitchers();
+
+    const savedLang = localStorage.getItem(LANG_KEY);
+    if (savedLang && SUPPORTED.includes(savedLang)) {
+      applyLanguage(savedLang, false);
+    } else {
+      setTimeout(openLanguagePopup, 350);
+    }
+  })();
 })();

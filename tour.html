@@ -10,13 +10,159 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Hind:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=Noto+Sans+Devanagari:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600&family=Rozha+One&family=Tiro+Devanagari+Hindi:ital@0;1&display=swap" rel="stylesheet" />
+
 
   <!-- Pannellum 360° Viewer -->
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pannellum@2.5.6/build/pannellum.css" />
   <script src="https://cdn.jsdelivr.net/npm/pannellum@2.5.6/build/pannellum.js"></script>
 
   <style>
+
+    /* Self-contained Language Modal & Header Pill for tour.html */
+    .tour-lang-btn {
+      padding: 10px 14px;
+      font-family: "Noto Sans Devanagari", var(--font-sans);
+      font-size: 0.8rem;
+      font-weight: 600;
+      gap: 5px;
+    }
+
+    .lang-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 120;
+      background: rgba(15, 15, 14, 0.62);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.28s var(--ease-out);
+    }
+
+    .lang-modal-backdrop.is-open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .lang-modal-card {
+      width: min(440px, 100%);
+      padding: 30px 28px 26px;
+      border-radius: 20px;
+      background: #ffffff;
+      border: 1px solid rgba(21, 21, 19, 0.12);
+      box-shadow: 0 24px 54px rgba(0, 0, 0, 0.28);
+      text-align: center;
+      color: #151513;
+      transform: translateY(14px) scale(0.97);
+      transition: transform 0.32s var(--ease-out);
+    }
+
+    .lang-modal-backdrop.is-open .lang-modal-card {
+      transform: translateY(0) scale(1);
+    }
+
+    .lang-modal-eyebrow {
+      font-size: 0.74rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #1e3f35;
+      margin: 0 0 8px;
+    }
+
+    .lang-modal-title {
+      font-family: var(--font-serif);
+      font-weight: 400;
+      font-size: 1.85rem;
+      line-height: 1.25;
+      margin: 0 0 6px;
+      color: #151513;
+    }
+
+    .lang-modal-sub {
+      font-family: "Noto Sans Devanagari", sans-serif;
+      font-size: 0.88rem;
+      color: #5e5d56;
+      margin: 0 0 22px;
+    }
+
+    .lang-options {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .lang-option-btn {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 18px;
+      border-radius: 13px;
+      border: 1px solid rgba(21, 21, 19, 0.12);
+      background: #f7f6f2;
+      color: #151513;
+      cursor: pointer;
+      text-align: left;
+      transition: border-color 0.2s ease, background-color 0.2s ease, transform 0.2s var(--ease-out);
+    }
+
+    .lang-option-btn:hover,
+    .lang-option-btn.is-selected {
+      border-color: #1e3f35;
+      background: rgba(30, 63, 53, 0.08);
+      transform: translateY(-1px);
+    }
+
+    .lang-option-btn__main {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .lang-option-btn__native {
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: #151513;
+    }
+
+    .lang-option-btn__hint {
+      font-size: 0.78rem;
+      color: #5e5d56;
+    }
+
+    .lang-option-btn__arrow {
+      font-size: 1rem;
+      color: #1e3f35;
+      font-weight: 600;
+    }
+
+    /* Hide Google Translate top banner on tour.html */
+    body {
+      top: 0 !important;
+    }
+
+    .goog-te-banner-frame.skiptranslate,
+    #goog-gt-tt,
+    .goog-te-balloon-frame,
+    .VIpgJd-ZVi9od-ORHb-OEVmcd,
+    .VIpgJd-ZVi9od-aZ2wEe-wOHMyf,
+    .VIpgJd-ZVi9od-xl07Ob-lTBxed,
+    #google_translate_element {
+      display: none !important;
+      visibility: hidden !important;
+    }
+
+    .goog-text-highlight {
+      background-color: transparent !important;
+      box-shadow: none !important;
+    }
+
     :root {
       --bg: #121210;
       --surface: rgba(247, 246, 242, 0.9);
@@ -28,6 +174,17 @@
       --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
       --font-serif: "Instrument Serif", Georgia, serif;
       --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    html[lang="hi"] {
+      --font-sans: "Noto Sans Devanagari", -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-serif: "Tiro Devanagari Hindi", Georgia, serif;
+    }
+
+    html[lang="bho"],
+    html[lang="bh"] {
+      --font-sans: "Hind", "Noto Sans Devanagari", sans-serif;
+      --font-serif: "Rozha One", "Tiro Devanagari Hindi", serif;
     }
 
     *,
@@ -78,6 +235,12 @@
       pointer-events: auto;
     }
 
+    .tour-topbar__actions {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
     .pill-btn {
       display: inline-flex;
       align-items: center;
@@ -90,6 +253,7 @@
       border: 1px solid var(--hairline);
       color: var(--ink);
       text-decoration: none;
+      font-family: inherit;
       font-size: 0.86rem;
       font-weight: 500;
       cursor: pointer;
@@ -110,6 +274,14 @@
     .pill-btn--accent:hover {
       background: #152e26;
       color: #ffffff;
+    }
+
+    .tour-lang-btn {
+      padding: 10px 14px;
+      font-family: "Noto Sans Devanagari", var(--font-sans);
+      font-size: 0.8rem;
+      font-weight: 600;
+      gap: 5px;
     }
 
     .scene-badge {
@@ -252,6 +424,11 @@
         right: 14px;
       }
 
+      .pill-btn {
+        padding: 8px 13px;
+        font-size: 0.8rem;
+      }
+
       .floor-dock {
         bottom: 16px;
         padding: 5px;
@@ -276,15 +453,29 @@
       <span class="scene-badge__title" id="sceneTitle">Garden</span>
     </div>
 
-    <a
-      id="whatsappEnquiry"
-      href="https://wa.me/919835160611?text=Hi%20Kunal%20Prasad%2C%20I%27m%20viewing%20the%20360%20tour%20and%20would%20like%20to%20enquire%20about%20the%20property."
-      class="pill-btn pill-btn--accent"
-      target="_blank"
-      rel="noopener noreferrer"
-    >
-      Enquire
-    </a>
+    <div class="tour-topbar__actions">
+      <button
+        type="button"
+        id="tourLangBtn"
+        class="pill-btn tour-lang-btn notranslate"
+        translate="no"
+        aria-label="Change language"
+        title="Change language (English / हिन्दी / भोजपुरी-मगही)"
+      >
+        <span aria-hidden="true">अ/A</span>
+        <span class="lang-toggle-btn__text">EN</span>
+      </button>
+
+      <a
+        id="whatsappEnquiry"
+        href="https://wa.me/919835160611?text=Hi%20Kunal%20Prasad%2C%20I%27m%20viewing%20the%20360%20tour%20and%20would%20like%20to%20enquire%20about%20the%20property."
+        class="pill-btn pill-btn--accent"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        Enquire
+      </a>
+    </div>
   </div>
 
   <div id="panorama" aria-label="360 degree interactive house tour"></div>
@@ -544,7 +735,7 @@
             ]
           },
 
-/* ================= 2ND FLOOR (HUB + 4 UNITS) ================= */
+          /* ================= 2ND FLOOR (HUB + 4 UNITS) ================= */
           "second-floor": {
             title: "2nd Floor — Overview Lobby",
             type: "equirectangular",
@@ -697,7 +888,7 @@
               }
             ]
           },
-terrace: {
+          terrace: {
             title: "Terrace",
             type: "equirectangular",
             panorama: "images/tour/terrace.jpg",
@@ -725,15 +916,6 @@ terrace: {
         }
       };
 
-      const params = new URLSearchParams(window.location.search);
-      let requestedFloor = params.get("floor");
-      if (requestedFloor === "first") requestedFloor = "first-floor";
-      if (requestedFloor === "second") requestedFloor = "second-floor";
-      if (requestedFloor && tourConfig.scenes[requestedFloor]) {
-        tourConfig.default.firstScene = requestedFloor;
-      }
-
-      // Check each scene image; if missing, fall back to "images/tour/to be updated.jpg"
       const resolveScenePanoramas = () => {
         const checks = Object.values(tourConfig.scenes).map(
           (scene) =>
@@ -749,24 +931,22 @@ terrace: {
         );
         return Promise.all(checks);
       };
-resolveScenePanoramas().then(() => {
+
+      resolveScenePanoramas().then(() => {
         const floorButtons = document.querySelectorAll(".floor-btn");
         const sceneLevelEl = document.getElementById("sceneLevel");
         const sceneTitleEl = document.getElementById("sceneTitle");
         const whatsappLink = document.getElementById("whatsappEnquiry");
 
-        // Resolve ?scene= or ?floor= from URL to the exact scene ID in tourConfig.scenes
         const params = new URLSearchParams(window.location.search);
         const requested = (params.get("scene") || params.get("floor") || "").trim().toLowerCase();
 
         if (requested && tourConfig && tourConfig.scenes) {
           let resolvedScene = null;
 
-          // 1. Direct match against tourConfig.scenes keys (e.g., "garden", "ground", "first", "second", "third", "terrace")
           if (tourConfig.scenes[requested]) {
             resolvedScene = requested;
           } else {
-            // 2. Match against floor dock button's data-floor-group or data-scene (e.g., data-floor-group="first" -> data-scene="first-floor")
             const matchingBtn = Array.from(floorButtons).find((btn) => {
               const group = (btn.dataset.floorGroup || "").toLowerCase();
               const scene = (btn.dataset.scene || "").toLowerCase();
@@ -775,7 +955,6 @@ resolveScenePanoramas().then(() => {
             if (matchingBtn && matchingBtn.dataset.scene && tourConfig.scenes[matchingBtn.dataset.scene]) {
               resolvedScene = matchingBtn.dataset.scene;
             } else {
-              // 3. Fallback prefix match in tourConfig.scenes (e.g., "first" -> "first-floor")
               const prefixKey = Object.keys(tourConfig.scenes).find((k) =>
                 k.toLowerCase().startsWith(requested)
               );
@@ -826,5 +1005,7 @@ resolveScenePanoramas().then(() => {
       });
     })();
   </script>
+
+  <script src="script.js"></script>
 </body>
 </html>
