@@ -1,6 +1,6 @@
 /* ==========================================================================
-   Global Responsive & Cross-Device Polish
-   Covers phones (320px–600px), tablets (601px–1024px), and large desktops
+   Auto-Responsive Cross-Device Stylesheet
+   Fluidly adapts across phones (320px+), tablets, and wide desktops
    ========================================================================== */
 
 *,
@@ -24,60 +24,144 @@ iframe {
   max-width: 100%;
 }
 
-/* Fluid Typography & Hero Spacing */
+/* ==========================================================================
+   Top Navbar: Solid Frosted Backdrop & Fluid Auto-Wrapping Layout
+   ========================================================================== */
+header,
+.site-header,
+.topbar {
+  background: rgba(247, 246, 242, 0.94) !important;
+  backdrop-filter: blur(16px) !important;
+  -webkit-backdrop-filter: blur(16px) !important;
+  border-bottom: 1px solid rgba(21, 21, 19, 0.08);
+  z-index: 90 !important;
+  padding-inline: clamp(14px, 3vw, 32px) !important;
+}
+
+html[data-theme="dark"] header,
+html[data-theme="dark"] .site-header,
+html[data-theme="dark"] .topbar {
+  background: rgba(18, 18, 16, 0.94) !important;
+  border-bottom: 1px solid rgba(242, 241, 236, 0.08);
+}
+
+/* Keep brand dot + "Kunal Prasad" crisp and never compressed */
+header > a:first-child,
+header a[href="index.html"],
+header a[href="./"],
+header a[href="/"],
+.brand,
+.site-brand,
+.logo {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  white-space: nowrap !important;
+  flex-shrink: 0 !important;
+  font-size: clamp(0.98rem, 2.2vw, 1.15rem) !important;
+}
+
+/* Push page content cleanly below the fixed header on all screen sizes */
+main,
+.hero,
+.page-hero,
+.floor-hero {
+  padding-top: clamp(88px, 12vw, 118px) !important;
+}
+
+/* Fluid Hero Headings */
 .hero h1,
 .page-hero h1,
 .floor-hero h1 {
-  font-size: clamp(2.1rem, 6.2vw, 4.4rem);
+  font-size: clamp(2rem, 6vw, 4.4rem);
   line-height: 1.08;
   word-wrap: break-word;
 }
 
-/* Responsive Top Navigation Bar */
-@media (max-width: 900px) {
-  .site-header,
-  .topbar,
-  header nav {
-    padding-left: 16px !important;
-    padding-right: 16px !important;
-    gap: 10px;
-  }
-
-  .nav-links {
-    gap: 14px;
-    font-size: 0.88rem;
-  }
-}
-
-@media (max-width: 640px) {
+/* ==========================================================================
+   Narrow Phones (<= 540px): Structural Two-Row Header Split
+   Row 1: [● Kunal Prasad]
+   Row 2: [G Sign in]  [अ/A EN]  [◐]  [=]
+   ========================================================================== */
+@media (max-width: 540px) {
+  header,
   .site-header,
   .topbar {
-    flex-wrap: wrap;
-    row-gap: 10px;
+    display: flex !important;
+    flex-wrap: wrap !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    row-gap: 10px !important;
+    column-gap: 10px !important;
+    padding-top: 10px !important;
+    padding-bottom: 10px !important;
   }
 
-  /* Keep primary nav links scrollable or compact on small phones */
-  .nav-links {
-    order: 3;
-    width: 100%;
-    justify-content: flex-start;
-    overflow-x: auto;
-    padding-bottom: 4px;
-    scrollbar-width: none;
-    -ms-overflow-style: none;
+  /* Keep desktop inline nav links hidden on mobile so hamburger drawer handles them */
+  header > nav,
+  .nav-links:not(.is-open) {
+    display: none !important;
   }
 
-  .nav-links::-webkit-scrollbar {
-    display: none;
+  /* Row 1: Brand sits cleanly on its own line with generous room */
+  header > a:first-child,
+  header > div:first-child > a:first-child,
+  .brand,
+  .site-brand,
+  .logo {
+    order: -1 !important;
+    flex: 1 1 100% !important;
+    margin-right: 0 !important;
+  }
+
+  /* Row 2: Controls wrapper (or individual control buttons) sits neatly below */
+  header > div:last-child,
+  header > *:not(:first-child):not(nav) {
+    order: 1 !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    flex: 1 1 auto !important;
+    gap: 8px !important;
+    padding-top: 8px !important;
+    border-top: 1px solid rgba(127, 179, 158, 0.16) !important;
+  }
+
+  /* Extra top clearance when header occupies 2 clean rows */
+  main,
+  .hero,
+  .page-hero,
+  .floor-hero {
+    padding-top: 118px !important;
   }
 }
 
-/* Hero Section & CTA Buttons */
+/* ==========================================================================
+   Fluid Grids: Automatically Reflow 1 -> 2 -> 3 Columns by Available Width
+   ========================================================================== */
+.work-grid,
+.units-grid,
+.floor-grid,
+.highlights-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr)) !important;
+  gap: clamp(16px, 2.5vw, 26px) !important;
+}
+
+.contact-grid,
+.location-grid {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)) !important;
+  gap: clamp(18px, 3vw, 32px) !important;
+}
+
+/* ==========================================================================
+   Hero Section, Full House Tour Card & CTA Buttons
+   ========================================================================== */
 @media (max-width: 960px) {
   .hero-grid,
   .hero-layout {
     grid-template-columns: 1fr !important;
-    gap: 28px !important;
+    gap: 24px !important;
   }
 
   .hero-actions {
@@ -88,7 +172,7 @@ iframe {
   }
 }
 
-@media (max-width: 520px) {
+@media (max-width: 540px) {
   .hero-actions {
     flex-direction: column;
     align-items: stretch;
@@ -102,46 +186,37 @@ iframe {
     text-align: center;
   }
 
-  /* Give the Schedule a Visit pill breathing room for its running mascot */
+  .hero-tour-card,
+  .full-house-card,
+  .hero-card__overlay {
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    gap: 14px !important;
+    padding: 18px !important;
+  }
+
+  .hero-tour-card a,
+  .full-house-card a,
+  .hero-card__overlay a {
+    width: 100%;
+    justify-content: center;
+    text-align: center;
+  }
+
   .scroll-cue[href="#contact"] {
-    margin-top: 10px;
+    margin-top: 26px !important;
+    margin-bottom: 12px !important;
     max-width: 100%;
   }
-}
 
-/* 360° Interactive Cards & Property Grids */
-@media (max-width: 1024px) {
-  .work-grid,
-  .units-grid,
-  .floor-grid,
-  .highlights-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-    gap: 20px !important;
-  }
-}
-
-@media (max-width: 680px) {
-  .work-grid,
-  .units-grid,
-  .floor-grid,
-  .highlights-grid,
-  .contact-grid,
-  .location-grid {
-    grid-template-columns: 1fr !important;
-    gap: 18px !important;
-  }
-
-  /* Keep 360° stages tall enough to drag comfortably on portrait screens */
   .work-card__media,
   .unit-card__visual,
   .hero-pano-frame,
   .floor-hero__visual {
-    min-height: 240px !important;
-    height: 56vw !important;
-    max-height: 340px !important;
+    min-height: 230px !important;
+    height: clamp(230px, 58vw, 340px) !important;
   }
 
-  /* Larger touch targets for corner fullscreen & badge pills */
   .card-pano-fs-btn,
   .unit-360-fs-btn {
     min-width: 38px;
@@ -149,11 +224,14 @@ iframe {
   }
 }
 
-/* Bottom Floating Pills: Prevent "Winter ON" (left) & "Enquiry" (right) overlap on small screens */
+/* ==========================================================================
+   Bottom Floating Pills: Safe-Area Support & Balanced Proportions
+   ========================================================================== */
 .season-toggle-pill {
   bottom: max(18px, env(safe-area-inset-bottom, 18px));
 }
 
+.enquiry-widget:not(.enquiry-widget--topbar),
 .wa-float {
   bottom: max(18px, env(safe-area-inset-bottom, 18px));
 }
@@ -162,32 +240,40 @@ iframe {
   .season-toggle-pill {
     left: 12px !important;
     bottom: max(14px, env(safe-area-inset-bottom, 14px)) !important;
-    padding: 8px 11px !important;
-    font-size: 0.72rem !important;
+    padding: 8px 12px !important;
+    font-size: 0.74rem !important;
+    min-height: 38px !important;
   }
 
-  .wa-float {
+  .enquiry-widget:not(.enquiry-widget--topbar) {
     right: 12px !important;
     bottom: max(14px, env(safe-area-inset-bottom, 14px)) !important;
-    padding: 11px 18px !important;
-    font-size: 0.86rem !important;
   }
 
-  /* Extra bottom padding on footer so floating pills never cover footer text */
+  .enquiry-widget:not(.enquiry-widget--topbar) .wa-float,
+  .wa-float {
+    padding: 9px 15px !important;
+    font-size: 0.82rem !important;
+    min-height: 38px !important;
+    line-height: 1 !important;
+  }
+
   footer,
   .site-footer {
-    padding-bottom: 78px !important;
+    padding-bottom: 80px !important;
   }
 }
 
 /* ==========================================================================
-   360° Full-Screen Tour Page (tour.html) Responsive Adjustments
+   360° Full-Screen Tour Page (tour.html) Auto-Responsive Controls
    ========================================================================== */
 @media (max-width: 768px) {
   .tour-topbar {
     padding: 10px 12px !important;
     gap: 8px !important;
     flex-wrap: wrap;
+    background: transparent !important;
+    border-bottom: none !important;
   }
 
   .tour-scene-pill {
@@ -203,7 +289,6 @@ iframe {
     gap: 6px !important;
   }
 
-  /* Bottom floor-switcher dock scrollable horizontally on mobile */
   .tour-dock,
   .tour-floors-bar {
     left: 10px !important;
