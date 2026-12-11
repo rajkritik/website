@@ -1,11 +1,36 @@
 (() => {
-  const CHATTER_LINES = [
-    "##$#%@!",
-    "@#&*!?",
-    "*%$#@!",
-    "!?#@$%",
-    "#$@&*!"
-  ];
+  const BUTTON_LINES = {
+    godown: [
+      "Spacious storage!",
+      "Ground-level access",
+      "Zero brokerage!",
+      "Explore godown →"
+    ],
+    schedule: [
+      "Come visit us!",
+      "Book a quick tour",
+      "Meet the owner!",
+      "Let's look around!"
+    ],
+    enquiry: [
+      "Need help? Ask us!",
+      "Chat on WhatsApp",
+      "Direct owner reply",
+      "Happy to help!"
+    ],
+    default: [
+      "Welcome home!",
+      "Zero brokerage!",
+      "Happy to help!"
+    ]
+  };
+
+  function isTouchOnlyDevice() {
+    return (
+      window.matchMedia &&
+      window.matchMedia("(hover: none), (pointer: coarse)").matches
+    );
+  }
 
   // Detect Indian / Patna season by month (or ?season=winter|spring|summer|monsoon|festive override)
   function getCurrentSeason() {
@@ -110,13 +135,11 @@
     const total = 2 * straight + 2 * arc;
     let d = ((progress % 1) + 1) % 1 * total;
 
-    // 1. Top straight edge (left -> right)
     if (d <= straight) {
       return { x: r + d, y: 0, facing: "right" };
     }
     d -= straight;
 
-    // 2. Right semicircle (top -> bottom)
     if (d <= arc) {
       const theta = -Math.PI / 2 + (d / r);
       return {
@@ -127,13 +150,11 @@
     }
     d -= arc;
 
-    // 3. Bottom straight edge (right -> left)
     if (d <= straight) {
       return { x: w - r - d, y: h, facing: "left" };
     }
     d -= straight;
 
-    // 4. Left semicircle (bottom -> top)
     const theta = Math.PI / 2 + (d / r);
     return {
       x: r + r * Math.cos(theta),
@@ -142,47 +163,82 @@
     };
   }
 
-  function attachChatterEvents(buttonEl, anchor, speechEl, onPauseChange) {
+  function attachChatterEvents(buttonEl, anchor, speechEl, lines, staggerIndex, onPauseChange) {
     let chatterTimer = null;
+    let autoHideTimer = null;
+    let autoLoopTimer = null;
     let chatterIdx = 0;
 
-    const startChatter = () => {
+    const showBubble = (cycleLines = true) => {
       if (onPauseChange) onPauseChange(true);
       anchor.classList.add("is-paused");
-      speechEl.classList.add("is-chattering");
-      chatterIdx = (chatterIdx + 1) % CHATTER_LINES.length;
-      speechEl.textContent = CHATTER_LINES[chatterIdx];
+      speechEl.textContent = lines[chatterIdx];
 
       clearInterval(chatterTimer);
-      chatterTimer = setInterval(() => {
-        chatterIdx = (chatterIdx + 1) % CHATTER_LINES.length;
-        speechEl.textContent = CHATTER_LINES[chatterIdx];
-      }, 650);
+      if (cycleLines) {
+        chatterTimer = setInterval(() => {
+          chatterIdx = (chatterIdx + 1) % lines.length;
+          speechEl.textContent = lines[chatterIdx];
+        }, 1400);
+      }
     };
 
-    const stopChatter = () => {
+    const hideBubble = () => {
       if (onPauseChange) onPauseChange(false);
       anchor.classList.remove("is-paused");
-      speechEl.classList.remove("is-chattering");
       clearInterval(chatterTimer);
+      clearTimeout(autoHideTimer);
+      chatterIdx = (chatterIdx + 1) % lines.length;
     };
 
-    buttonEl.addEventListener("mouseenter", startChatter);
-    buttonEl.addEventListener("mouseleave", stopChatter);
-    buttonEl.addEventListener("focus", startChatter);
-    buttonEl.addEventListener("blur", stopChatter);
+    // Desktop hover & keyboard focus
+    buttonEl.addEventListener("mouseenter", () => showBubble(true));
+    buttonEl.addEventListener("mouseleave", hideBubble);
+    buttonEl.addEventListener("focus", () => showBubble(true));
+    buttonEl.addEventListener("blur", hideBubble);
+
+    // Mobile & touch devices: fast staggered pop-ups + touchstart peek
+    if (isTouchOnlyDevice()) {
+      const PEEK_DURATION = 1800; // stays visible for 1.8s
+      const CYCLE_INTERVAL = 4500; // repeats every 4.5s
+      const initialDelay = 400 + staggerIndex * 1200; // starts at 0.4s, 1.6s, and 2.8s
+
+      const triggerAutoPeek = () => {
+        if (document.hidden) return;
+        showBubble(false);
+        clearTimeout(autoHideTimer);
+        autoHideTimer = setTimeout(hideBubble, PEEK_DURATION);
+      };
+
+      setTimeout(() => {
+        triggerAutoPeek();
+        autoLoopTimer = setInterval(triggerAutoPeek, CYCLE_INTERVAL);
+      }, initialDelay);
+
+      // Also respond immediately if visitor presses/holds on the button
+      buttonEl.addEventListener(
+        "touchstart",
+        () => {
+          showBubble(false);
+          clearTimeout(autoHideTimer);
+          autoHideTimer = setTimeout(hideBubble, 2200);
+        },
+        { passive: true }
+      );
+    }
   }
 
   // Border-running mascot (clockwise +1 or counter-clockwise -1)
-  function attachRunnerMascot(buttonEl, direction, season) {
+  function attachRunnerMascot(buttonEl, direction, season, lines, staggerIndex) {
     if (!buttonEl || buttonEl.dataset.mascotAttached) return;
     buttonEl.dataset.mascotAttached = "true";
 
+    const lineSet = lines || BUTTON_LINES.default;
     const anchor = document.createElement("span");
     anchor.className = "mascot-runner-anchor";
     anchor.setAttribute("aria-hidden", "true");
     anchor.innerHTML = `
-      <span class="mascot-speech">${CHATTER_LINES[0]}</span>
+      <span class="mascot-speech">${lineSet[0]}</span>
       <div class="mascot-runner-sprite">${buildMascotSVG(season)}</div>
     `;
     buttonEl.appendChild(anchor);
@@ -192,7 +248,7 @@
     let isPaused = false;
     let lastTime = performance.now();
 
-    attachChatterEvents(buttonEl, anchor, speechEl, (paused) => {
+    attachChatterEvents(buttonEl, anchor, speechEl, lineSet, staggerIndex, (paused) => {
       isPaused = paused;
       if (!paused) lastTime = performance.now();
     });
@@ -225,17 +281,17 @@
     requestAnimationFrame(tick);
   }
 
-  // Corner-to-corner hopper on Enquiry button:
-  // Hops in arcs from left corner -> right corner, pauses & turns around, hops back -> left corner, and repeats
-  function attachCornerHopperMascot(buttonEl, season) {
+  // Corner-to-corner hopper on Enquiry button
+  function attachCornerHopperMascot(buttonEl, season, lines, staggerIndex) {
     if (!buttonEl || buttonEl.dataset.mascotAttached) return;
     buttonEl.dataset.mascotAttached = "true";
 
+    const lineSet = lines || BUTTON_LINES.enquiry;
     const anchor = document.createElement("span");
     anchor.className = "mascot-runner-anchor is-hopper";
     anchor.setAttribute("aria-hidden", "true");
     anchor.innerHTML = `
-      <span class="mascot-speech">${CHATTER_LINES[0]}</span>
+      <span class="mascot-speech">${lineSet[0]}</span>
       <div class="mascot-runner-sprite">${buildMascotSVG(season)}</div>
     `;
     buttonEl.appendChild(anchor);
@@ -244,18 +300,15 @@
     let isPaused = false;
     let lastTime = performance.now();
 
-    // State machine:
-    // "hop"  -> hopping across top edge in 2 parabolic arcs toward target corner
-    // "turn" -> brief landing pause at corner before turning around
     let phase = "hop";
-    let dir = 1; // +1 = left-to-right, -1 = right-to-left
+    let dir = 1;
     let phaseElapsed = 0;
 
-    const HOP_DURATION = 1.05; // seconds to cross from one corner to the other (2 arcs)
-    const TURN_DURATION = 0.28; // brief beat at the corner to turn around
-    const HOP_HEIGHT = 15; // peak arc height in pixels
+    const HOP_DURATION = 1.05;
+    const TURN_DURATION = 0.28;
+    const HOP_HEIGHT = 15;
 
-    attachChatterEvents(buttonEl, anchor, speechEl, (paused) => {
+    attachChatterEvents(buttonEl, anchor, speechEl, lineSet, staggerIndex, (paused) => {
       isPaused = paused;
       if (!paused) lastTime = performance.now();
     });
@@ -268,7 +321,6 @@
       const h = buttonEl.offsetHeight;
 
       if (w > 0 && h > 0) {
-        // Left & right corner landing x-coordinates along the top edge of the pill
         const cornerInset = Math.min(20, Math.max(14, h * 0.42));
         const leftX = cornerInset;
         const rightX = Math.max(leftX + 12, w - cornerInset);
@@ -280,7 +332,7 @@
             phase = "turn";
             phaseElapsed = 0;
           } else if (phase === "turn" && phaseElapsed >= TURN_DURATION) {
-            dir = -dir; // Turn around at the corner
+            dir = -dir;
             phase = "hop";
             phaseElapsed = 0;
           }
@@ -296,20 +348,15 @@
           const endX = dir === 1 ? rightX : leftX;
           x = startX + (endX - startX) * t;
 
-          // 2 smooth parabolic hops across the top edge (sin(t * 2 * PI))
           const bounce = Math.abs(Math.sin(t * Math.PI * 2));
           y = -bounce * HOP_HEIGHT;
           airborne = bounce > 0.12;
+          anchor.dataset.facing = dir === 1 ? "right" : "left";
         } else {
-          // Landed at the corner — flip direction midway through the turn beat
           const turnT = Math.min(1, phaseElapsed / TURN_DURATION);
           x = dir === 1 ? rightX : leftX;
           y = 0;
           anchor.dataset.facing = turnT > 0.45 ? (dir === 1 ? "left" : "right") : (dir === 1 ? "right" : "left");
-        }
-
-        if (phase === "hop") {
-          anchor.dataset.facing = dir === 1 ? "right" : "left";
         }
 
         anchor.classList.toggle("is-airborne", airborne && !isPaused);
@@ -328,8 +375,8 @@
     const scheduleBtn = document.querySelector('.scroll-cue[href="#contact"]');
     const enquiryBtn = document.querySelector('.wa-float');
 
-    attachRunnerMascot(godownBtn, 1, season);
-    attachRunnerMascot(scheduleBtn, -1, season);
-    attachCornerHopperMascot(enquiryBtn, season);
+    attachRunnerMascot(godownBtn, 1, season, BUTTON_LINES.godown, 0);
+    attachRunnerMascot(scheduleBtn, -1, season, BUTTON_LINES.schedule, 1);
+    attachCornerHopperMascot(enquiryBtn, season, BUTTON_LINES.enquiry, 2);
   });
 })();
