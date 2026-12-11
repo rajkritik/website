@@ -68,7 +68,7 @@
   transform: translate(-50%, -86%) scaleX(-1);
 }
 
-/* Always face forward toward the visitor when paused on hover */
+/* Always face forward toward the visitor when paused on hover or mobile peek */
 .mascot-runner-anchor.is-paused .mascot-runner-sprite {
   transform: translate(-50%, -92%) scale(1.12);
 }
@@ -180,22 +180,22 @@
   animation: mascotScarfFlutter 0.4s ease-in-out infinite;
 }
 
-/* Comic "##$#%@!" Speech Bubble on Hover */
+/* Friendly Speech Bubble */
 .mascot-speech {
   position: absolute;
   bottom: 34px;
   left: 50%;
   transform: translateX(-50%) translateY(6px) scale(0.75);
-  padding: 5px 10px;
+  padding: 6px 11px;
   border-radius: 10px;
   background: #ffffff;
   color: #151513;
   border: 1.5px solid #151513;
-  font-family: "Plus Jakarta Sans", monospace, sans-serif;
+  font-family: "Plus Jakarta Sans", sans-serif;
   font-size: 0.72rem;
-  font-weight: 800;
-  letter-spacing: 0.06em;
-  line-height: 1;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  line-height: 1.1;
   white-space: nowrap;
   box-shadow: 0 8px 20px rgba(0, 0, 0, 0.28);
   opacity: 0;
@@ -244,28 +244,30 @@
   transform: translateX(-50%) translateY(0) scale(1);
 }
 
+.mascot-runner-anchor.is-jumper.is-paused .mascot-speech,
 .mascot-runner-anchor.is-hopper.is-paused .mascot-speech {
   transform: translateY(0) scale(1);
 }
 
-@keyframes bubbleShake {
-  0%, 100% { transform: translateX(-50%) rotate(0deg); }
-  25% { transform: translateX(-52%) rotate(-3deg); }
-  75% { transform: translateX(-48%) rotate(3deg); }
-}
+/* Small Phone Viewport Adjustments */
+@media (max-width: 480px) {
+  .mascot-runner-sprite {
+    width: 24px;
+    height: 24px;
+  }
 
-@keyframes bubbleShakeRight {
-  0%, 100% { transform: rotate(0deg); }
-  25% { transform: translateX(-2px) rotate(-3deg); }
-  75% { transform: translateX(2px) rotate(3deg); }
-}
+  .mascot-speech {
+    bottom: 30px;
+    font-size: 0.66rem;
+    padding: 4px 8px;
+    max-width: 155px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
 
-.mascot-runner-anchor.is-paused .mascot-speech.is-chattering {
-  animation: bubbleShake 0.28s ease-in-out infinite;
-}
-
-.mascot-runner-anchor.is-hopper.is-paused .mascot-speech.is-chattering {
-  animation: bubbleShakeRight 0.28s ease-in-out infinite;
+  .mascot-runner-anchor.is-hopper .mascot-speech {
+    right: -4px;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

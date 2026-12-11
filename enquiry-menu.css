@@ -1,0 +1,201 @@
+/* ==========================================================================
+   Multipurpose Enquiry Expandable Menu (WhatsApp + Local Call)
+   Supports:
+   1. Floating bottom-right .wa-float (expands upward, preserves corner mascot)
+   2. Top-right Enquire button on tour.html (expands downward cleanly)
+   ========================================================================== */
+
+.enquiry-widget {
+  position: fixed;
+  right: 24px;
+  bottom: max(24px, env(safe-area-inset-bottom, 24px));
+  z-index: 80;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 10px;
+}
+
+/* Top-bar variant for tour.html */
+.enquiry-widget--topbar {
+  position: relative;
+  right: auto;
+  bottom: auto;
+  z-index: 85;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0;
+}
+
+/* Reset fixed positioning on .wa-float once wrapped inside .enquiry-widget */
+.enquiry-widget .wa-float {
+  position: relative !important;
+  right: auto !important;
+  bottom: auto !important;
+  left: auto !important;
+  top: auto !important;
+  margin: 0 !important;
+  cursor: pointer;
+  user-select: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.enquiry-widget--topbar .enquiry-trigger {
+  cursor: pointer;
+  user-select: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.enquiry-widget .enquiry-chevron {
+  width: 14px;
+  height: 14px;
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+  opacity: 0.85;
+  flex-shrink: 0;
+}
+
+.enquiry-widget.is-open .enquiry-chevron {
+  transform: rotate(180deg);
+}
+
+/* Expandable 2-Option Stack Above Bottom-Right Enquiry Pill */
+.enquiry-options {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8px;
+  pointer-events: none;
+  opacity: 0;
+  transform: translateY(10px) scale(0.95);
+  transform-origin: bottom right;
+  transition: opacity 0.22s ease, transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.enquiry-widget.is-open .enquiry-options {
+  pointer-events: auto;
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+/* Downward-expanding dropdown stack for tour.html top-right Enquire button */
+.enquiry-widget--topbar .enquiry-options {
+  position: absolute;
+  top: calc(100% + 10px);
+  right: 0;
+  transform: translateY(-8px) scale(0.95);
+  transform-origin: top right;
+}
+
+.enquiry-widget--topbar.is-open .enquiry-options {
+  transform: translateY(0) scale(1);
+}
+
+/* Individual Option Pills (WhatsApp & Local Call) */
+.enquiry-option {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 16px;
+  border-radius: 999px;
+  text-decoration: none;
+  font-family: var(--font-sans, "Plus Jakarta Sans", sans-serif);
+  font-size: 0.84rem;
+  font-weight: 600;
+  line-height: 1.1;
+  white-space: nowrap;
+  background: var(--surface, rgba(247, 246, 242, 0.96));
+  color: var(--ink, #151513);
+  border: 1px solid var(--hairline, rgba(21, 21, 19, 0.14));
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.24);
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.2s ease, background-color 0.2s ease;
+}
+
+html[data-theme="dark"] .enquiry-option {
+  background: rgba(26, 26, 23, 0.95);
+  color: #f2f1ec;
+  border-color: rgba(242, 241, 236, 0.16);
+}
+
+/* Keep crisp light-glass contrast over dark 360° panorama on tour.html */
+.enquiry-widget--topbar .enquiry-option {
+  background: rgba(247, 246, 242, 0.96);
+  color: #151513;
+  border-color: rgba(21, 21, 19, 0.14);
+}
+
+.enquiry-option:hover {
+  transform: translateY(-2px);
+  border-color: var(--accent, #1e3f35);
+}
+
+.enquiry-option:active {
+  transform: translateY(0) scale(0.98);
+}
+
+.enquiry-option__icon {
+  width: 26px;
+  height: 26px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.enquiry-option--wa .enquiry-option__icon {
+  background: #25d366;
+  color: #ffffff;
+}
+
+.enquiry-option--call .enquiry-option__icon {
+  background: var(--accent, #1e3f35);
+  color: #ffffff;
+}
+
+html[data-theme="dark"] .enquiry-widget:not(.enquiry-widget--topbar) .enquiry-option--call .enquiry-option__icon {
+  background: var(--accent, #7fb39e);
+  color: #121210;
+}
+
+.enquiry-option__text {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+}
+
+.enquiry-option__title {
+  font-size: 0.84rem;
+  font-weight: 700;
+}
+
+.enquiry-option__sub {
+  font-size: 0.69rem;
+  font-weight: 500;
+  opacity: 0.72;
+}
+
+/* Hide mascot speech bubble while menu is open so it never overlaps the 2 options */
+.enquiry-widget.is-open .mascot-speech {
+  opacity: 0 !important;
+  pointer-events: none;
+}
+
+@media (max-width: 480px) {
+  .enquiry-widget:not(.enquiry-widget--topbar) {
+    right: 12px !important;
+    bottom: max(14px, env(safe-area-inset-bottom, 14px)) !important;
+  }
+
+  .enquiry-option {
+    padding: 9px 14px;
+    font-size: 0.8rem;
+  }
+}

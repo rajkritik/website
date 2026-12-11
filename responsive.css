@@ -1,0 +1,233 @@
+/* ==========================================================================
+   Global Responsive & Cross-Device Polish
+   Covers phones (320px–600px), tablets (601px–1024px), and large desktops
+   ========================================================================== */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  max-width: 100%;
+  overflow-x: hidden;
+  -webkit-text-size-adjust: 100%;
+}
+
+img,
+svg,
+canvas,
+video,
+iframe {
+  max-width: 100%;
+}
+
+/* Fluid Typography & Hero Spacing */
+.hero h1,
+.page-hero h1,
+.floor-hero h1 {
+  font-size: clamp(2.1rem, 6.2vw, 4.4rem);
+  line-height: 1.08;
+  word-wrap: break-word;
+}
+
+/* Responsive Top Navigation Bar */
+@media (max-width: 900px) {
+  .site-header,
+  .topbar,
+  header nav {
+    padding-left: 16px !important;
+    padding-right: 16px !important;
+    gap: 10px;
+  }
+
+  .nav-links {
+    gap: 14px;
+    font-size: 0.88rem;
+  }
+}
+
+@media (max-width: 640px) {
+  .site-header,
+  .topbar {
+    flex-wrap: wrap;
+    row-gap: 10px;
+  }
+
+  /* Keep primary nav links scrollable or compact on small phones */
+  .nav-links {
+    order: 3;
+    width: 100%;
+    justify-content: flex-start;
+    overflow-x: auto;
+    padding-bottom: 4px;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+
+  .nav-links::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* Hero Section & CTA Buttons */
+@media (max-width: 960px) {
+  .hero-grid,
+  .hero-layout {
+    grid-template-columns: 1fr !important;
+    gap: 28px !important;
+  }
+
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    align-items: center;
+  }
+}
+
+@media (max-width: 520px) {
+  .hero-actions {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 16px;
+  }
+
+  .hero-actions a,
+  .hero-actions button {
+    width: 100%;
+    justify-content: center;
+    text-align: center;
+  }
+
+  /* Give the Schedule a Visit pill breathing room for its running mascot */
+  .scroll-cue[href="#contact"] {
+    margin-top: 10px;
+    max-width: 100%;
+  }
+}
+
+/* 360° Interactive Cards & Property Grids */
+@media (max-width: 1024px) {
+  .work-grid,
+  .units-grid,
+  .floor-grid,
+  .highlights-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 20px !important;
+  }
+}
+
+@media (max-width: 680px) {
+  .work-grid,
+  .units-grid,
+  .floor-grid,
+  .highlights-grid,
+  .contact-grid,
+  .location-grid {
+    grid-template-columns: 1fr !important;
+    gap: 18px !important;
+  }
+
+  /* Keep 360° stages tall enough to drag comfortably on portrait screens */
+  .work-card__media,
+  .unit-card__visual,
+  .hero-pano-frame,
+  .floor-hero__visual {
+    min-height: 240px !important;
+    height: 56vw !important;
+    max-height: 340px !important;
+  }
+
+  /* Larger touch targets for corner fullscreen & badge pills */
+  .card-pano-fs-btn,
+  .unit-360-fs-btn {
+    min-width: 38px;
+    min-height: 38px;
+  }
+}
+
+/* Bottom Floating Pills: Prevent "Winter ON" (left) & "Enquiry" (right) overlap on small screens */
+.season-toggle-pill {
+  bottom: max(18px, env(safe-area-inset-bottom, 18px));
+}
+
+.wa-float {
+  bottom: max(18px, env(safe-area-inset-bottom, 18px));
+}
+
+@media (max-width: 480px) {
+  .season-toggle-pill {
+    left: 12px !important;
+    bottom: max(14px, env(safe-area-inset-bottom, 14px)) !important;
+    padding: 8px 11px !important;
+    font-size: 0.72rem !important;
+  }
+
+  .wa-float {
+    right: 12px !important;
+    bottom: max(14px, env(safe-area-inset-bottom, 14px)) !important;
+    padding: 11px 18px !important;
+    font-size: 0.86rem !important;
+  }
+
+  /* Extra bottom padding on footer so floating pills never cover footer text */
+  footer,
+  .site-footer {
+    padding-bottom: 78px !important;
+  }
+}
+
+/* ==========================================================================
+   360° Full-Screen Tour Page (tour.html) Responsive Adjustments
+   ========================================================================== */
+@media (max-width: 768px) {
+  .tour-topbar {
+    padding: 10px 12px !important;
+    gap: 8px !important;
+    flex-wrap: wrap;
+  }
+
+  .tour-scene-pill {
+    order: 3;
+    width: 100%;
+    justify-content: center;
+    font-size: 0.78rem !important;
+    padding: 6px 12px !important;
+  }
+
+  .tour-topbar__actions {
+    margin-left: auto;
+    gap: 6px !important;
+  }
+
+  /* Bottom floor-switcher dock scrollable horizontally on mobile */
+  .tour-dock,
+  .tour-floors-bar {
+    left: 10px !important;
+    right: 10px !important;
+    bottom: max(14px, env(safe-area-inset-bottom, 14px)) !important;
+    transform: none !important;
+    width: auto !important;
+    max-width: calc(100vw - 20px) !important;
+    overflow-x: auto !important;
+    justify-content: flex-start !important;
+    padding: 6px !important;
+    scrollbar-width: none;
+  }
+
+  .tour-dock::-webkit-scrollbar,
+  .tour-floors-bar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .tour-dock button,
+  .tour-dock a,
+  .tour-floors-bar button {
+    flex-shrink: 0;
+    padding: 8px 12px !important;
+    font-size: 0.78rem !important;
+  }
+}
