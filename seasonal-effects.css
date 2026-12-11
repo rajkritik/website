@@ -1,0 +1,147 @@
+/* ==========================================================================
+   Subtle & Ambient Seasonal Particle Effects + Cross-Page Synced Toggle Pill
+   Works across index.html, floor pages, godown.html, terrace.html & tour.html
+   ========================================================================== */
+
+#seasonalCanvas {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  height: 100dvh;
+  z-index: 45;
+  pointer-events: none;
+  opacity: 1;
+  transition: opacity 0.45s ease;
+}
+
+#seasonalCanvas.is-off {
+  opacity: 0;
+}
+
+/* Floating Bottom-Left Toggle Pill (All Standard Pages) */
+.season-toggle-pill {
+  position: fixed;
+  left: 24px;
+  bottom: 24px;
+  z-index: 70;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+  border-radius: 999px;
+  border: 1px solid var(--hairline, rgba(21, 21, 19, 0.14));
+  background: var(--surface, rgba(247, 246, 242, 0.92));
+  color: var(--ink, #151513);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.14);
+  font-family: inherit;
+  font-size: 0.8rem;
+  font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
+  cursor: pointer;
+  user-select: none;
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.2s ease, opacity 0.2s ease, background-color 0.2s ease;
+}
+
+.season-toggle-pill:hover {
+  border-color: var(--accent, #1e3f35);
+  transform: translateY(-1px);
+}
+
+.season-toggle-pill:active {
+  transform: translateY(0) scale(0.97);
+}
+
+.season-toggle-pill__icon {
+  font-size: 0.92rem;
+  line-height: 1;
+}
+
+.season-toggle-pill__status {
+  padding: 3px 7px;
+  border-radius: 999px;
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  background: #1e3f35;
+  color: #ffffff;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+html[data-theme="dark"] .season-toggle-pill__status {
+  background: var(--accent, #7fb39e);
+  color: #121210;
+}
+
+.season-toggle-pill.is-off {
+  opacity: 0.82;
+}
+
+.season-toggle-pill.is-off .season-toggle-pill__status {
+  background: rgba(21, 21, 19, 0.14);
+  color: var(--ink-muted, #5e5d58);
+}
+
+html[data-theme="dark"] .season-toggle-pill.is-off .season-toggle-pill__status {
+  background: rgba(242, 241, 236, 0.14);
+  color: var(--ink-muted, #9e9c94);
+}
+
+/* On tour.html, dock inline inside .tour-topbar__actions next to अ/A EN & Enquire */
+.tour-topbar__actions .season-toggle-pill {
+  position: static;
+  left: auto;
+  bottom: auto;
+  padding: 8px 13px;
+  font-size: 0.8rem;
+  box-shadow: none;
+  background: var(--surface, rgba(247, 246, 242, 0.92));
+  color: #151513;
+  border: 1px solid rgba(21, 21, 19, 0.12);
+}
+
+.tour-topbar__actions .season-toggle-pill:hover {
+  background: var(--surface-solid, #f7f6f2);
+}
+
+.tour-topbar__actions .season-toggle-pill .season-toggle-pill__status {
+  background: #1e3f35;
+  color: #ffffff;
+}
+
+.tour-topbar__actions .season-toggle-pill.is-off .season-toggle-pill__status {
+  background: rgba(21, 21, 19, 0.14);
+  color: #5e5d56;
+}
+
+@media (max-width: 760px) {
+  .season-toggle-pill {
+    left: 16px;
+    bottom: 18px;
+    padding: 9px 13px;
+    font-size: 0.75rem;
+    gap: 6px;
+  }
+
+  .tour-topbar__actions .season-toggle-pill {
+    padding: 7px 10px;
+    font-size: 0.74rem;
+    gap: 5px;
+  }
+}
+
+@media (max-width: 480px) {
+  .tour-topbar__actions .season-toggle-pill__label {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #seasonalCanvas {
+    display: none !important;
+  }
+}

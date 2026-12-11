@@ -12,13 +12,12 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Hind:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=Noto+Sans+Devanagari:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600&family=Rozha+One&family=Tiro+Devanagari+Hindi:ital@0;1&display=swap" rel="stylesheet" />
 
-
   <!-- Pannellum 360° Viewer -->
+   <link rel="stylesheet" href="seasonal-effects.css" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pannellum@2.5.6/build/pannellum.css" />
   <script src="https://cdn.jsdelivr.net/npm/pannellum@2.5.6/build/pannellum.js"></script>
 
   <style>
-
     /* Self-contained Language Modal & Header Pill for tour.html */
     .tour-lang-btn {
       padding: 10px 14px;
@@ -165,7 +164,7 @@
 
     :root {
       --bg: #121210;
-      --surface: rgba(247, 246, 242, 0.9);
+      --surface: rgba(247, 246, 242, 0.92);
       --surface-solid: #f7f6f2;
       --ink: #151513;
       --ink-muted: #5e5d56;
@@ -212,10 +211,63 @@
       height: 100dvh;
     }
 
+    /* Hide default Pannellum controls */
     .pnlm-controls-container {
-      top: auto !important;
-      bottom: 92px !important;
-      left: 20px !important;
+      display: none !important;
+    }
+
+    /* Overview-Style Frosted Glass Pill Controls (+, -, Fullscreen) */
+    .tour-controls {
+      position: fixed;
+      bottom: 88px;
+      left: 20px;
+      z-index: 20;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .tour-ctrl-btn {
+      width: 42px;
+      height: 42px;
+      padding: 0;
+      border-radius: 999px;
+      background: var(--surface);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid var(--hairline);
+      color: var(--ink);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      outline: none;
+      transition: transform 0.25s var(--ease-out), background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .tour-ctrl-btn:hover {
+      background: var(--surface-solid);
+      color: var(--ink);
+      transform: translateY(-1px);
+    }
+
+    .tour-ctrl-btn:active {
+      transform: translateY(0) scale(0.95);
+    }
+
+    .tour-ctrl-btn:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .tour-ctrl-btn svg {
+      width: 17px;
+      height: 17px;
+      stroke: currentColor;
+      stroke-width: 2;
+      fill: none;
+      stroke-linecap: round;
+      stroke-linejoin: round;
     }
 
     .tour-topbar {
@@ -235,6 +287,7 @@
       pointer-events: auto;
     }
 
+    .tour-topbar__left,
     .tour-topbar__actions {
       display: inline-flex;
       align-items: center;
@@ -244,8 +297,8 @@
     .pill-btn {
       display: inline-flex;
       align-items: center;
-      gap: 8px;
-      padding: 10px 18px;
+      gap: 7px;
+      padding: 10px 16px;
       border-radius: 999px;
       background: var(--surface);
       backdrop-filter: blur(14px);
@@ -254,10 +307,11 @@
       color: var(--ink);
       text-decoration: none;
       font-family: inherit;
-      font-size: 0.86rem;
+      font-size: 0.85rem;
       font-weight: 500;
       cursor: pointer;
-      transition: transform 0.25s var(--ease-out), background-color 0.2s ease, color 0.2s ease;
+      white-space: nowrap;
+      transition: transform 0.25s var(--ease-out), background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
     }
 
     .pill-btn:hover {
@@ -265,15 +319,56 @@
       transform: translateY(-1px);
     }
 
-    .pill-btn--accent {
+    .pill-btn--page {
+      border-color: rgba(30, 63, 53, 0.28);
+      font-weight: 600;
+    }
+
+    .pill-btn--page:hover {
       background: var(--accent);
       color: #ffffff;
       border-color: transparent;
     }
 
+@property --wa-angle {
+      syntax: "<angle>";
+      initial-value: 0deg;
+      inherits: false;
+    }
+
+    @keyframes wa-border-spin {
+      to {
+        --wa-angle: 360deg;
+      }
+    }
+
+    .pill-btn--accent {
+      padding: 10px 20px;
+      font-weight: 600;
+      border-radius: 999px;
+      border: 2px solid transparent;
+      color: #f2f1ec;
+      background:
+        linear-gradient(#1e1e1b, #1e1e1b) padding-box,
+        conic-gradient(
+          from var(--wa-angle),
+          rgba(242, 241, 236, 0.14) 0%,
+          #25D366 18%,
+          #128C7E 30%,
+          rgba(242, 241, 236, 0.14) 46%,
+          rgba(242, 241, 236, 0.14) 100%
+        ) border-box;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.28), 0 0 18px -4px rgba(37, 211, 102, 0.45);
+      animation: wa-border-spin 4s linear infinite;
+      transition: color 0.25s ease, transform 0.25s var(--ease-out), box-shadow 0.25s ease;
+    }
+
     .pill-btn--accent:hover {
-      background: #152e26;
+      background: #1f9d55;
       color: #ffffff;
+      box-shadow: 0 14px 32px rgba(37, 211, 102, 0.45);
+      transform: translateY(-2px);
+      animation-play-state: paused;
     }
 
     .tour-lang-btn {
@@ -413,20 +508,38 @@
       opacity: 1;
     }
 
-    @media (max-width: 760px) {
+    @media (max-width: 960px) {
       .scene-badge {
         display: none;
       }
+    }
 
+    @media (max-width: 760px) {
       .tour-topbar {
         top: 14px;
         left: 14px;
         right: 14px;
       }
 
+      .tour-topbar__left,
+      .tour-topbar__actions {
+        gap: 6px;
+      }
+
       .pill-btn {
-        padding: 8px 13px;
-        font-size: 0.8rem;
+        padding: 8px 11px;
+        font-size: 0.76rem;
+      }
+
+      .tour-controls {
+        bottom: 74px;
+        left: 14px;
+        gap: 6px;
+      }
+
+      .tour-ctrl-btn {
+        width: 36px;
+        height: 36px;
       }
 
       .floor-dock {
@@ -443,9 +556,22 @@
 </head>
 <body>
   <div class="tour-topbar">
-    <a href="index.html" class="pill-btn" aria-label="Back to property overview">
-      &larr; Overview
-    </a>
+    <div class="tour-topbar__left">
+      <a href="index.html" class="pill-btn" aria-label="Back to property overview">
+        &larr; Overview
+      </a>
+
+      <a
+        id="pageDetailsLink"
+        href="godown.html"
+        class="pill-btn pill-btn--page"
+        style="display: none;"
+        aria-label="Open webpage for current area"
+      >
+        <span id="pageDetailsText">View Page</span>
+        <span aria-hidden="true">&#8599;</span>
+      </a>
+    </div>
 
     <div class="scene-badge" aria-live="polite">
       <span class="scene-badge__dot" aria-hidden="true"></span>
@@ -476,6 +602,32 @@
         Enquire
       </a>
     </div>
+  </div>
+
+  <!-- Overview-Style Frosted Glass Pill Controls (+, -, Fullscreen) -->
+  <div class="tour-controls" aria-label="Viewer controls">
+    <button type="button" class="tour-ctrl-btn" id="zoomInBtn" aria-label="Zoom in" title="Zoom in">
+      <svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+    </button>
+
+    <button type="button" class="tour-ctrl-btn" id="zoomOutBtn" aria-label="Zoom out" title="Zoom out">
+      <svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+    </button>
+
+    <button type="button" class="tour-ctrl-btn" id="fullscreenBtn" aria-label="Toggle fullscreen" title="Toggle fullscreen">
+      <svg id="fsEnterIcon" viewBox="0 0 24 24">
+        <path d="M4 9V5a1 1 0 0 1 1-1h4" />
+        <path d="M20 9V5a1 1 0 0 0-1-1h-4" />
+        <path d="M4 15v4a1 1 0 0 0 1 1h4" />
+        <path d="M20 15v4a1 1 0 0 1-1 1h-4" />
+      </svg>
+      <svg id="fsExitIcon" viewBox="0 0 24 24" style="display: none;">
+        <path d="M9 4v4a1 1 0 0 1-1 1H4" />
+        <path d="M15 4v4a1 1 0 0 0 1 1h4" />
+        <path d="M9 20v-4a1 1 0 0 0-1-1H4" />
+        <path d="M15 20v-4a1 1 0 0 1 1-1h4" />
+      </svg>
+    </button>
   </div>
 
   <div id="panorama" aria-label="360 degree interactive house tour"></div>
@@ -510,23 +662,23 @@
       }
 
       const sceneMeta = {
-        "garden":        { title: "Garden Exterior",                     level: "Exterior", group: "garden"  },
-        "godown":        { title: "Godown (Garden Storage)",             level: "Storage",  group: "garden"  },
-        "ground":        { title: "Ground Floor — Bike & Cycle Parking", level: "Level 00", group: "ground"  },
-        "first":         { title: "First Floor — Overview Lobby",        level: "Level 01", group: "first"   },
-        "first-floor":   { title: "First Floor — Overview Lobby",        level: "Level 01", group: "first"   },
-        "first-room-a":  { title: "First Floor — Single Room A",         level: "Level 01", group: "first"   },
-        "first-bath":    { title: "First Floor — Shared Bathroom",       level: "Level 01", group: "first"   },
-        "first-room-b":  { title: "First Floor — Single Room B",         level: "Level 01", group: "first"   },
-        "first-1bhk":    { title: "First Floor — 1BHK Flat",             level: "Level 01", group: "first"   },
-        "second":        { title: "2nd Floor — Overview Lobby",          level: "Level 02", group: "second"  },
-        "second-floor":  { title: "2nd Floor — Overview Lobby",          level: "Level 02", group: "second"  },
-        "second-room-a": { title: "2nd Floor — Single Room A",           level: "Level 02", group: "second"  },
-        "second-bath":   { title: "2nd Floor — Shared Bathroom",         level: "Level 02", group: "second"  },
-        "second-room-b": { title: "2nd Floor — Single Room B",           level: "Level 02", group: "second"  },
-        "second-1bhk":   { title: "2nd Floor — 1BHK Flat",               level: "Level 02", group: "second"  },
-        "third":         { title: "3rd Floor — Owner Residence",         level: "Level 03", group: "third"   },
-        "terrace":       { title: "Terrace",                             level: "Rooftop",  group: "terrace" }
+        "garden":        { title: "Garden Exterior",                     level: "Exterior", group: "garden" },
+        "godown":        { title: "Godown (Garden Storage)",             level: "Storage",  group: "garden",  pageUrl: "godown.html",       pageLabel: "Godown Page"       },
+        "ground":        { title: "Ground Floor — Bike & Cycle Parking", level: "Level 00", group: "ground",  pageUrl: "ground-floor.html", pageLabel: "Ground Floor Page" },
+        "first":         { title: "First Floor — Overview Lobby",        level: "Level 01", group: "first",   pageUrl: "first-floor.html",  pageLabel: "First Floor Page"  },
+        "first-floor":   { title: "First Floor — Overview Lobby",        level: "Level 01", group: "first",   pageUrl: "first-floor.html",  pageLabel: "First Floor Page"  },
+        "first-room-a":  { title: "First Floor — Single Room A",         level: "Level 01", group: "first",   pageUrl: "first-floor.html",  pageLabel: "First Floor Page"  },
+        "first-bath":    { title: "First Floor — Shared Bathroom",       level: "Level 01", group: "first",   pageUrl: "first-floor.html",  pageLabel: "First Floor Page"  },
+        "first-room-b":  { title: "First Floor — Single Room B",         level: "Level 01", group: "first",   pageUrl: "first-floor.html",  pageLabel: "First Floor Page"  },
+        "first-1bhk":    { title: "First Floor — 1BHK Flat",             level: "Level 01", group: "first",   pageUrl: "first-floor.html",  pageLabel: "First Floor Page"  },
+        "second":        { title: "2nd Floor — Overview Lobby",          level: "Level 02", group: "second",  pageUrl: "second-floor.html", pageLabel: "2nd Floor Page"    },
+        "second-floor":  { title: "2nd Floor — Overview Lobby",          level: "Level 02", group: "second",  pageUrl: "second-floor.html", pageLabel: "2nd Floor Page"    },
+        "second-room-a": { title: "2nd Floor — Single Room A",           level: "Level 02", group: "second",  pageUrl: "second-floor.html", pageLabel: "2nd Floor Page"    },
+        "second-bath":   { title: "2nd Floor — Shared Bathroom",         level: "Level 02", group: "second",  pageUrl: "second-floor.html", pageLabel: "2nd Floor Page"    },
+        "second-room-b": { title: "2nd Floor — Single Room B",           level: "Level 02", group: "second",  pageUrl: "second-floor.html", pageLabel: "2nd Floor Page"    },
+        "second-1bhk":   { title: "2nd Floor — 1BHK Flat",               level: "Level 02", group: "second",  pageUrl: "second-floor.html", pageLabel: "2nd Floor Page"    },
+        "third":         { title: "3rd Floor — Owner Residence",         level: "Level 03", group: "third",   pageUrl: "third-floor.html",  pageLabel: "3rd Floor Page"    },
+        "terrace":       { title: "Terrace",                             level: "Rooftop",  group: "terrace", pageUrl: "terrace.html",      pageLabel: "Terrace Page"      }
       };
 
       const tourConfig = {
@@ -534,9 +686,9 @@
           firstScene: "garden",
           autoLoad: true,
           sceneFadeDuration: 800,
-          showControls: true,
+          showControls: false,
           compass: false,
-          hotSpotDebug: true,
+          hotSpotDebug: false,
           hfov: 105
         },
         scenes: {
@@ -936,7 +1088,14 @@
         const floorButtons = document.querySelectorAll(".floor-btn");
         const sceneLevelEl = document.getElementById("sceneLevel");
         const sceneTitleEl = document.getElementById("sceneTitle");
+        const pageDetailsLink = document.getElementById("pageDetailsLink");
+        const pageDetailsText = document.getElementById("pageDetailsText");
         const whatsappLink = document.getElementById("whatsappEnquiry");
+        const zoomInBtn = document.getElementById("zoomInBtn");
+        const zoomOutBtn = document.getElementById("zoomOutBtn");
+        const fullscreenBtn = document.getElementById("fullscreenBtn");
+        const fsEnterIcon = document.getElementById("fsEnterIcon");
+        const fsExitIcon = document.getElementById("fsExitIcon");
 
         const params = new URLSearchParams(window.location.search);
         const requested = (params.get("scene") || params.get("floor") || "").trim().toLowerCase();
@@ -980,6 +1139,17 @@
           if (sceneLevelEl) sceneLevelEl.textContent = meta.level;
           if (sceneTitleEl) sceneTitleEl.textContent = meta.title;
 
+          if (pageDetailsLink) {
+            if (meta.pageUrl && meta.pageLabel) {
+              pageDetailsLink.style.display = "inline-flex";
+              pageDetailsLink.href = meta.pageUrl;
+              pageDetailsLink.setAttribute("aria-label", `Open ${meta.pageLabel}`);
+              if (pageDetailsText) pageDetailsText.textContent = meta.pageLabel;
+            } else {
+              pageDetailsLink.style.display = "none";
+            }
+          }
+
           if (whatsappLink) {
             const msg = encodeURIComponent(
               `Hi Kunal Prasad, I'm viewing the 360° tour and would like to enquire about ${meta.title}.`
@@ -1002,10 +1172,49 @@
             }
           });
         });
+
+        /* Custom Zoom (+ / -) & Fullscreen Button Handlers */
+        if (zoomInBtn) {
+          zoomInBtn.addEventListener("click", () => {
+            const currentHfov = viewer.getHfov();
+            viewer.setHfov(Math.max(45, currentHfov - 12));
+          });
+        }
+
+        if (zoomOutBtn) {
+          zoomOutBtn.addEventListener("click", () => {
+            const currentHfov = viewer.getHfov();
+            viewer.setHfov(Math.min(120, currentHfov + 12));
+          });
+        }
+
+        const syncFullscreenIcon = () => {
+          const isFs = Boolean(document.fullscreenElement || document.webkitFullscreenElement);
+          if (fsEnterIcon) fsEnterIcon.style.display = isFs ? "none" : "block";
+          if (fsExitIcon) fsExitIcon.style.display = isFs ? "block" : "none";
+        };
+
+        if (fullscreenBtn) {
+          fullscreenBtn.addEventListener("click", () => {
+            const isFs = Boolean(document.fullscreenElement || document.webkitFullscreenElement);
+            if (!isFs) {
+              const el = document.documentElement;
+              if (el.requestFullscreen) el.requestFullscreen();
+              else if (el.webkitRequestFullscreen) el.webkitRequestFullscreen();
+            } else {
+              if (document.exitFullscreen) document.exitFullscreen();
+              else if (document.webkitExitFullscreen) document.webkitExitFullscreen();
+            }
+          });
+        }
+
+        document.addEventListener("fullscreenchange", syncFullscreenIcon);
+        document.addEventListener("webkitfullscreenchange", syncFullscreenIcon);
       });
     })();
   </script>
 
+  <script src="seasonal-effects.js"></script>
   <script src="script.js"></script>
 </body>
 </html>

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -18,16 +18,14 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Hind:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=Noto+Sans+Devanagari:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600&family=Rozha+One&family=Tiro+Devanagari+Hindi:ital@0;1&display=swap" rel="stylesheet" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Hind:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=Noto+Sans+Devanagari:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600&family=Rozha+One&family=Tiro+Devanagari+Hindi:ital@0;1&display=swap" rel="stylesheet" />
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
 
   <!-- Pannellum 360° Interactive Viewer -->
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pannellum@2.5.6/build/pannellum.css" />
   <script src="https://cdn.jsdelivr.net/npm/pannellum@2.5.6/build/pannellum.js"></script>
 
+  <link rel="stylesheet" href="seasonal-effects.css" />
   <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="mascot-runner.css" />
 </head>
 <body>
   <a href="#top" class="skip-link">Skip to content</a>
@@ -131,7 +129,7 @@
         </div>
 
         <div class="work-grid">
-          <a href="tour.html?floor=garden" class="work-card reveal" style="--delay: 0ms" aria-label="View Garden in 360 degrees">
+          <a href="tour.html?scene=garden" class="work-card reveal" style="--delay: 0ms" aria-label="View Garden in 360 degrees">
             <div class="work-card__media media-garden">
               <span class="status-pill" data-status="available">
                 <span class="status-pill__dot" aria-hidden="true"></span>
@@ -420,6 +418,17 @@
             <button type="submit" class="btn btn-primary" id="submitBtn">Send via WhatsApp &rarr;</button>
             <span class="form-status" id="formStatus" role="status" aria-live="polite"></span>
           </div>
+
+          <div class="form-progress" id="formProgress" data-state="idle" aria-live="polite">
+            <div class="form-progress__track" aria-hidden="true">
+              <div class="form-progress__fill" id="formProgressFill"></div>
+            </div>
+            <div class="form-progress__row">
+              <span class="form-progress__dot" aria-hidden="true"></span>
+              <span class="form-progress__text" id="formProgressText">Fill out the details above to schedule your visit.</span>
+              <span class="form-progress__count" id="formProgressCount">0/4</span>
+            </div>
+          </div>
         </form>
       </div>
     </section>
@@ -483,7 +492,9 @@
     </div>
   </div>
 
+  <script src="seasonal-effects.js"></script>
   <script src="availability.js"></script>
   <script src="script.js"></script>
+  <script src="mascot-runner.js"></script>
 </body>
 </html>

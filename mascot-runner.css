@@ -1,0 +1,280 @@
+/* ==========================================================================
+   Seasonal Mascot Border Runner, Corner-to-Corner Hopper & Hover Chatter
+   Targets:
+   - .hero-actions a[href="godown.html"] (clockwise border runner)
+   - .scroll-cue[href="#contact"] (counter-clockwise border runner)
+   - .wa-float (hops from left corner to right corner, turns, hops back)
+   ========================================================================== */
+
+/* Single crisp prominent border on the Godown button */
+.hero-actions a[href="godown.html"] {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 13px 26px;
+  border-radius: 999px;
+  border: 1.5px solid var(--accent) !important;
+  outline: none !important;
+  background: var(--surface);
+  color: var(--ink);
+  font-weight: 600;
+  box-shadow: 0 8px 22px rgba(30, 63, 53, 0.14);
+  overflow: visible !important;
+  transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease, transform 0.25s var(--ease-out), box-shadow 0.25s ease;
+}
+
+.hero-actions a[href="godown.html"]::before,
+.hero-actions a[href="godown.html"]::after {
+  display: none !important;
+}
+
+.hero-actions a[href="godown.html"]:hover {
+  background: var(--accent);
+  color: #ffffff;
+  box-shadow: 0 12px 28px rgba(30, 63, 53, 0.26);
+}
+
+/* Allow the mascot & speech bubble to sit cleanly outside button borders */
+.scroll-cue[href="#contact"],
+.wa-float {
+  overflow: visible !important;
+}
+
+/* Mascot Anchor & Character Wrapper */
+.mascot-runner-anchor {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 0;
+  height: 0;
+  z-index: 25;
+  pointer-events: none;
+  will-change: transform;
+}
+
+.mascot-runner-sprite {
+  position: relative;
+  width: 28px;
+  height: 28px;
+  transform: translate(-50%, -86%);
+  transform-origin: 50% 86%;
+  transition: transform 0.18s var(--ease-out);
+  filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.32));
+}
+
+/* Flip sprite horizontally when moving left */
+.mascot-runner-anchor[data-facing="left"] .mascot-runner-sprite {
+  transform: translate(-50%, -86%) scaleX(-1);
+}
+
+/* Always face forward toward the visitor when paused on hover */
+.mascot-runner-anchor.is-paused .mascot-runner-sprite {
+  transform: translate(-50%, -92%) scale(1.12);
+}
+
+/* Running Bounce & Limb Stride Animations */
+@keyframes mascotBob {
+  0%, 100% {
+    margin-top: 0px;
+  }
+  50% {
+    margin-top: -3px;
+  }
+}
+
+@keyframes mascotLegFront {
+  0%, 100% {
+    transform: rotate(-28deg);
+  }
+  50% {
+    transform: rotate(32deg);
+  }
+}
+
+@keyframes mascotLegBack {
+  0%, 100% {
+    transform: rotate(32deg);
+  }
+  50% {
+    transform: rotate(-28deg);
+  }
+}
+
+@keyframes mascotScarfFlutter {
+  0%, 100% {
+    transform: rotate(0deg) scaleX(1);
+  }
+  50% {
+    transform: rotate(-10deg) scaleX(1.08);
+  }
+}
+
+@keyframes mascotTalkBounce {
+  0%, 100% {
+    transform: translate(-50%, -92%) scale(1.12) rotate(0deg);
+  }
+  25% {
+    transform: translate(-50%, -96%) scale(1.15) rotate(-5deg);
+  }
+  75% {
+    transform: translate(-50%, -95%) scale(1.14) rotate(5deg);
+  }
+}
+
+.mascot-runner-svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  animation: mascotBob 0.34s ease-in-out infinite;
+}
+
+/* Disable bobbing on corner-to-corner hopper since JS drives exact parabolic arc */
+.mascot-runner-anchor.is-hopper .mascot-runner-svg {
+  animation: none;
+}
+
+.mascot-runner-anchor.is-paused .mascot-runner-svg {
+  animation: none;
+}
+
+.mascot-runner-anchor.is-paused .mascot-runner-sprite {
+  animation: mascotTalkBounce 0.45s ease-in-out infinite;
+}
+
+.mascot-leg-front {
+  transform-origin: 14px 21px;
+  animation: mascotLegFront 0.34s ease-in-out infinite;
+}
+
+.mascot-leg-back {
+  transform-origin: 14px 21px;
+  animation: mascotLegBack 0.34s ease-in-out infinite;
+}
+
+/* Air-tuck feet pose while hopping */
+.mascot-runner-anchor.is-hopper.is-airborne .mascot-leg-front {
+  animation: none;
+  transform: rotate(-22deg);
+}
+
+.mascot-runner-anchor.is-hopper.is-airborne .mascot-leg-back {
+  animation: none;
+  transform: rotate(22deg);
+}
+
+.mascot-runner-anchor.is-hopper:not(.is-airborne) .mascot-leg-front,
+.mascot-runner-anchor.is-hopper:not(.is-airborne) .mascot-leg-back {
+  animation: none;
+  transform: rotate(0deg);
+}
+
+.mascot-runner-anchor.is-paused .mascot-leg-front,
+.mascot-runner-anchor.is-paused .mascot-leg-back {
+  animation: none;
+  transform: rotate(0deg);
+}
+
+.mascot-scarf-tail {
+  transform-origin: 11px 16px;
+  animation: mascotScarfFlutter 0.4s ease-in-out infinite;
+}
+
+/* Comic "##$#%@!" Speech Bubble on Hover */
+.mascot-speech {
+  position: absolute;
+  bottom: 34px;
+  left: 50%;
+  transform: translateX(-50%) translateY(6px) scale(0.75);
+  padding: 5px 10px;
+  border-radius: 10px;
+  background: #ffffff;
+  color: #151513;
+  border: 1.5px solid #151513;
+  font-family: "Plus Jakarta Sans", monospace, sans-serif;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  line-height: 1;
+  white-space: nowrap;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.28);
+  opacity: 0;
+  transition: opacity 0.18s ease, transform 0.22s var(--ease-out);
+}
+
+/* Keep the Enquiry hopper's bubble inside the viewport near the right edge */
+.mascot-runner-anchor.is-hopper .mascot-speech {
+  left: auto;
+  right: -12px;
+  transform: translateY(6px) scale(0.75);
+}
+
+.mascot-runner-anchor.is-hopper .mascot-speech::after,
+.mascot-runner-anchor.is-hopper .mascot-speech::before {
+  left: auto;
+  right: 20px;
+  transform: none;
+}
+
+.mascot-speech::after {
+  content: "";
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  border-width: 5px 5px 0 5px;
+  border-style: solid;
+  border-color: #151513 transparent transparent transparent;
+}
+
+.mascot-speech::before {
+  content: "";
+  position: absolute;
+  top: calc(100% - 1.5px);
+  left: 50%;
+  z-index: 1;
+  transform: translateX(-50%);
+  border-width: 4px 4px 0 4px;
+  border-style: solid;
+  border-color: #ffffff transparent transparent transparent;
+}
+
+.mascot-runner-anchor.is-paused .mascot-speech {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0) scale(1);
+}
+
+.mascot-runner-anchor.is-hopper.is-paused .mascot-speech {
+  transform: translateY(0) scale(1);
+}
+
+@keyframes bubbleShake {
+  0%, 100% { transform: translateX(-50%) rotate(0deg); }
+  25% { transform: translateX(-52%) rotate(-3deg); }
+  75% { transform: translateX(-48%) rotate(3deg); }
+}
+
+@keyframes bubbleShakeRight {
+  0%, 100% { transform: rotate(0deg); }
+  25% { transform: translateX(-2px) rotate(-3deg); }
+  75% { transform: translateX(2px) rotate(3deg); }
+}
+
+.mascot-runner-anchor.is-paused .mascot-speech.is-chattering {
+  animation: bubbleShake 0.28s ease-in-out infinite;
+}
+
+.mascot-runner-anchor.is-hopper.is-paused .mascot-speech.is-chattering {
+  animation: bubbleShakeRight 0.28s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mascot-runner-svg,
+  .mascot-leg-front,
+  .mascot-leg-back,
+  .mascot-scarf-tail,
+  .mascot-runner-sprite,
+  .mascot-speech {
+    animation: none !important;
+  }
+}

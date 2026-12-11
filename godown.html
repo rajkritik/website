@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -8,13 +8,15 @@
 
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23f7f6f2'/%3E%3Ccircle cx='16' cy='16' r='7' fill='%231e3f35'/%3E%3C/svg%3E" />
 
-  <link href="https://fonts.googleapis.com/css2?family=Hind:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=Noto+Sans+Devanagari:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600&family=Rozha+One&family=Tiro+Devanagari+Hindi:ital@0;1&display=swap" rel="stylesheet" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Hind:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=Noto+Sans+Devanagari:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600&family=Rozha+One&family=Tiro+Devanagari+Hindi:ital@0;1&display=swap" rel="stylesheet" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- Pannellum 360° Interactive Viewer -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pannellum@2.5.6/build/pannellum.css" />
+  <script src="https://cdn.jsdelivr.net/npm/pannellum@2.5.6/build/pannellum.js"></script>
+
+  <link rel="stylesheet" href="seasonal-effects.css" />
   <link rel="stylesheet" href="styles.css" />
 
   <style>
@@ -22,23 +24,263 @@
     .breadcrumb { display: inline-flex; align-items: center; gap: 8px; font-size: 0.85rem; color: var(--ink-muted); margin-bottom: 24px; transition: color 0.2s ease; }
     .breadcrumb:hover { color: var(--ink); }
     .floor-hero__grid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 56px; align-items: center; }
-    .floor-hero__media { aspect-ratio: 4 / 3; border-radius: var(--radius); border: 1px solid var(--hairline); background: #dce5dc; display: flex; align-items: center; justify-content: center; position: relative; overflow: hidden; }
-    .floor-hero__badge { position: absolute; bottom: 16px; left: 18px; right: 18px; display: flex; justify-content: space-between; font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.08em; color: #36473a; }
+
+    /* Hero Interactive 360° Card (Replaces Static Orb Shape Box) */
+    .unit-card {
+      background: var(--surface);
+      border: 1px solid var(--hairline);
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      cursor: pointer;
+      transition: transform 0.35s var(--ease-out), border-color 0.25s ease, box-shadow 0.35s var(--ease-out);
+    }
+
+    .unit-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--accent);
+      box-shadow: 0 16px 36px rgba(21, 21, 19, 0.14);
+    }
+
+    .unit-card:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 4px;
+    }
+
+    /* Unstretched 360° Box with Live-Synced Frosted Blur Backdrop */
+    .unit-card__visual {
+      height: 240px;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-bottom: 1px solid var(--hairline);
+      overflow: hidden;
+      background: #141715;
+    }
+
+    .unit-pano-blur-live {
+      position: absolute;
+      inset: -24px;
+      width: calc(100% + 48px);
+      height: calc(100% + 48px);
+      filter: blur(22px) brightness(0.72) saturate(1.15);
+      transform: scale(1.06);
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .unit-pano-stage {
+      position: relative;
+      z-index: 1;
+      height: 100%;
+      width: min(100%, 426px);
+      aspect-ratio: 16 / 9;
+      overflow: hidden;
+      box-shadow: 0 0 28px rgba(0, 0, 0, 0.38);
+      cursor: grab;
+    }
+
+    .unit-pano-stage:active {
+      cursor: grabbing;
+    }
+
+    .unit-card__visual .status-pill {
+      position: absolute;
+      top: 14px;
+      left: 14px;
+      z-index: 4;
+    }
+
+    .pill-360 {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      z-index: 4;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(21, 21, 19, 0.78);
+      color: #f7f6f2;
+      font-size: 0.74rem;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      backdrop-filter: blur(6px);
+      transition: background-color 0.2s ease;
+    }
+
+    .unit-card:hover .pill-360 {
+      background: var(--accent);
+    }
+
+    .unit-pano-fs-btn {
+      position: absolute;
+      bottom: 12px;
+      right: 12px;
+      z-index: 4;
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      background: rgba(21, 21, 19, 0.76);
+      color: #f7f6f2;
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: transform 0.2s var(--ease-out), background-color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .unit-pano-fs-btn:hover {
+      background: var(--accent);
+      border-color: rgba(255, 255, 255, 0.45);
+      transform: scale(1.06);
+    }
+
+    .unit-pano-fs-btn svg {
+      width: 16px;
+      height: 16px;
+    }
+
+    .unit-pano-stage .pnlm-load-box,
+    .unit-pano-stage .pnlm-about-msg,
+    .unit-pano-stage .pnlm-controls-container,
+    .unit-pano-blur-live .pnlm-load-box,
+    .unit-pano-blur-live .pnlm-about-msg,
+    .unit-pano-blur-live .pnlm-controls-container {
+      display: none !important;
+    }
+
+    .unit-card__body {
+      padding: 22px 24px 24px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .unit-card__tag {
+      display: inline-block;
+      font-size: 0.74rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+
+    .unit-card h3 {
+      margin: 0 0 8px;
+      font-family: var(--font-serif);
+      font-size: 1.55rem;
+      font-weight: 400;
+    }
+
+    .unit-card p {
+      margin: 0 0 18px;
+      font-size: 0.9rem;
+      color: var(--ink-muted);
+    }
+
+    .unit-card__footer {
+      padding-top: 14px;
+      border-top: 1px solid var(--hairline);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .unit-card__hint {
+      font-size: 0.82rem;
+      font-weight: 500;
+      color: var(--ink-muted);
+      transition: color 0.2s ease;
+    }
+
+    .unit-card:hover .unit-card__hint {
+      color: var(--ink);
+    }
+
+    .details-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--hairline);
+      background: var(--bg);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .details-btn:hover {
+      border-color: var(--accent);
+      background: var(--accent);
+      color: #ffffff;
+    }
+
+    .details-btn svg {
+      width: 14px;
+      height: 14px;
+      flex-shrink: 0;
+    }
+
+    /* Separate "See Details" Button Below Hero Card (Dark-Mode Safe Contrast) */
+    .card-below-action {
+      margin-top: 14px;
+      display: flex;
+      justify-content: center;
+    }
+
+    .see-details-cta {
+      width: 100%;
+      justify-content: center;
+      gap: 8px;
+      background: var(--surface);
+      color: var(--ink);
+      border: 1px solid var(--hairline);
+    }
+
+    .see-details-cta:hover {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+
+    .see-details-cta svg {
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+    }
+
     .specs-strip { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--hairline); border-bottom: 1px solid var(--hairline); margin-top: 56px; }
     .spec-item { padding: 26px 20px 26px 0; }
     .spec-item + .spec-item { padding-left: 24px; border-left: 1px solid var(--hairline); }
     .spec-label { display: block; font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--ink-muted); margin-bottom: 6px; }
     .spec-value { font-family: var(--font-serif); font-size: 1.5rem; line-height: 1.15; }
+
+    /* Feature Zones Grid */
     .zones-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
     .zone-card { background: var(--surface); border: 1px solid var(--hairline); border-radius: var(--radius); padding: 28px; }
     .zone-card__num { display: inline-block; font-size: 0.75rem; font-weight: 600; letter-spacing: 0.12em; color: var(--accent); margin-bottom: 12px; }
     .zone-card h3 { margin: 0 0 8px; font-family: var(--font-serif); font-size: 1.6rem; font-weight: 400; }
     .zone-card p { margin: 0; font-size: 0.92rem; color: var(--ink-muted); }
+
+    /* Amenities & Floor Nav */
     .amenities-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: start; }
     .amenity-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--hairline); }
     .amenity-list li { padding: 16px 0; border-bottom: 1px solid var(--hairline); display: flex; justify-content: space-between; align-items: center; font-size: 0.95rem; }
     .amenity-list li span:last-child { color: var(--ink-muted); font-size: 0.86rem; }
     .floor-nav-bar { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 36px 0; border-top: 1px solid var(--hairline); flex-wrap: wrap; }
+
     @media (max-width: 900px) {
       .floor-hero__grid, .amenities-grid, .zones-grid { grid-template-columns: 1fr; gap: 36px; }
       .specs-strip { grid-template-columns: repeat(2, 1fr); }
@@ -64,7 +306,7 @@
       <nav class="nav" aria-label="Primary">
         <a href="index.html#work" class="nav-link">All Floors</a>
         <a href="godown.html" class="nav-link is-active">Godown</a>
-        <a href="tour.html?floor=godown" class="nav-link">360° Tour</a>
+        <a href="tour.html?scene=godown" class="nav-link">360° Tour</a>
         <button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle color theme" title="Toggle theme">
           <span class="theme-toggle__dot" aria-hidden="true"></span>
         </button>
@@ -85,7 +327,7 @@
   <div class="mobile-nav" id="mobileNav" aria-hidden="true">
     <a href="index.html" class="mobile-nav__link">Home</a>
     <a href="index.html#work" class="mobile-nav__link">All Floors</a>
-    <a href="tour.html?floor=godown" class="mobile-nav__link">360° Tour</a>
+    <a href="tour.html?scene=godown" class="mobile-nav__link">360° Tour</a>
   </div>
 
   <main id="mainContent">
@@ -111,15 +353,73 @@
               >
                 Enquire on WhatsApp
               </a>
-              <a href="tour.html?floor=godown" class="btn btn-ghost">Inspect Godown in 360° &rarr;</a>
+              <a href="tour.html?scene=godown" class="btn btn-ghost">Inspect Godown in 360° &rarr;</a>
             </div>
           </div>
 
-          <div class="floor-hero__media reveal" style="--delay: 160ms">
-            <div class="media-shape shape-orb"></div>
-            <div class="floor-hero__badge">
-              <span>Garden Exterior</span>
-              <span>Direct Loading Access</span>
+          <!-- Interactive 360° Card Replacing Hero Orb Shape Box -->
+          <div class="reveal" style="--delay: 160ms">
+            <article
+              class="unit-card"
+              data-tour-url="tour.html?scene=godown"
+              data-unit="godown"
+              tabindex="0"
+              role="button"
+              aria-label="Open 360 degree view of Godown"
+            >
+              <div class="unit-card__visual">
+                <div class="unit-pano-blur-live" id="godownBlurPano" aria-hidden="true"></div>
+                <div class="unit-pano-stage" id="godownCardPano"></div>
+
+                <span class="status-pill" data-availability="godown" data-status="available">
+                  <span class="status-pill__dot" aria-hidden="true"></span>
+                  <span class="status-pill__text">Available Now</span>
+                </span>
+                <span class="pill-360" aria-hidden="true">&#9673; 360° View</span>
+
+                <button
+                  type="button"
+                  class="unit-pano-fs-btn"
+                  id="godownFsBtn"
+                  aria-label="Open Godown in 360° fullscreen tour"
+                  title="Open 360° Fullscreen Tour"
+                >
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M4 9V5a1 1 0 0 1 1-1h4" />
+                    <path d="M20 9V5a1 1 0 0 0-1-1h-4" />
+                    <path d="M4 15v4a1 1 0 0 0 1 1h4" />
+                    <path d="M20 15v4a1 1 0 0 1-1 1h-4" />
+                  </svg>
+                </button>
+              </div>
+
+              <div class="unit-card__body">
+                <span class="unit-card__tag">Exterior &middot; Ground-Level Storage</span>
+                <h3>Godown / Garden Storage</h3>
+                <p>Dry, ventilated storage hall beside the garden with wide step-free access for effortless loading and unloading.</p>
+                <div class="unit-card__footer">
+                  <span class="unit-card__hint">Drag to look around · Click for 360° &rarr;</span>
+                  <button type="button" class="details-btn" data-details="godown" aria-label="View details for Godown">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <circle cx="12" cy="12" r="10"></circle>
+                      <line x1="12" y1="16" x2="12" y2="12"></line>
+                      <line x1="12" y1="8" x2="12.01" y2="8"></line>
+                    </svg>
+                    Details
+                  </button>
+                </div>
+              </div>
+            </article>
+
+            <div class="card-below-action">
+              <button type="button" class="btn see-details-cta" data-details="godown">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="12" cy="12" r="10"></circle>
+                  <line x1="12" y1="16" x2="12" y2="12"></line>
+                  <line x1="12" y1="8" x2="12.01" y2="8"></line>
+                </svg>
+                See Details
+              </button>
             </div>
           </div>
         </div>
@@ -183,7 +483,7 @@
             <p class="contact-copy">
               Well-suited for distribution stock, retail overflow, archival records, or equipment storage—with zero brokerage and straightforward monthly terms.
             </p>
-            <a href="tour.html?floor=godown" class="btn btn-primary">Explore Godown in 360°</a>
+            <a href="tour.html?scene=godown" class="btn btn-primary">Explore Godown in 360°</a>
           </div>
 
           <ul class="amenity-list reveal" style="--delay: 100ms">
@@ -200,7 +500,7 @@
     <div class="container">
       <div class="floor-nav-bar">
         <a href="index.html" class="btn btn-ghost">&larr; Back to Home</a>
-        <a href="tour.html?floor=godown" class="btn btn-primary">View Godown in 360°</a>
+        <a href="tour.html?scene=godown" class="btn btn-primary">View Godown in 360°</a>
         <a href="index.html#work" class="btn btn-ghost">Residential Floors &rarr;</a>
       </div>
     </div>
@@ -212,7 +512,7 @@
       <div class="footer-links">
         <a href="index.html">Home</a>
         <a href="index.html#work">Spaces</a>
-        <a href="tour.html?floor=godown">360° Tour</a>
+        <a href="tour.html?scene=godown">360° Tour</a>
         <a
           href="https://wa.me/919835160611?text=Hi%20Kunal%20Prasad%2C%20I%27d%20like%20to%20enquire%20about%20renting%20the%20Godown."
           target="_blank"
@@ -235,7 +535,221 @@
     Enquiry
   </a>
 
+  <!-- Godown Details Modal -->
+  <div class="modal-backdrop" id="unitModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="unitModalTitle">
+    <div class="modal-card">
+      <button class="modal-close" id="unitModalClose" type="button" aria-label="Close details">&times;</button>
+      <div class="modal-banner" id="unitModalBanner" aria-hidden="true">
+        <div class="media-shape" id="unitModalShape"></div>
+      </div>
+      <div class="modal-body">
+        <p class="eyebrow" id="unitModalTag"></p>
+        <h3 class="modal-title" id="unitModalTitle"></h3>
+        <p class="modal-desc" id="unitModalDesc"></p>
+        <div class="modal-meta">
+          <div>
+            <span class="meta-label">Access &amp; Metering</span>
+            <span class="meta-value" id="unitModalAccess"></span>
+          </div>
+          <div>
+            <span class="meta-label">Ideal Use</span>
+            <span class="meta-value" id="unitModalUse"></span>
+          </div>
+        </div>
+        <div class="modal-actions" style="display: flex; gap: 12px; flex-wrap: wrap;">
+          <a href="#" class="btn btn-primary" id="unitModalTourBtn">Open 360° View</a>
+          <a href="#" class="btn btn-ghost" id="unitModalWaBtn" target="_blank" rel="noopener noreferrer">Enquire on WhatsApp &rarr;</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="seasonal-effects.js"></script>s
   <script src="availability.js"></script>
   <script src="script.js"></script>
+  <script>
+    (() => {
+      const panoContainer = document.getElementById("godownCardPano");
+      const blurContainer = document.getElementById("godownBlurPano");
+      const fsBtn = document.getElementById("godownFsBtn");
+      const PRIMARY_PANO = "images/tour/godown.jpg";
+      const FALLBACK_PANO = encodeURI("images/tour/to be updated.jpg");
+
+      if (panoContainer && typeof pannellum !== "undefined") {
+        const probe = new Image();
+        probe.onload = () => mountPano(PRIMARY_PANO);
+        probe.onerror = () => mountPano(FALLBACK_PANO);
+        probe.src = PRIMARY_PANO;
+
+        function mountPano(src) {
+          const baseOpts = {
+            type: "equirectangular",
+            panorama: src,
+            autoLoad: true,
+            showControls: false,
+            compass: false,
+            mouseZoom: false,
+            yaw: 180,
+            pitch: 0,
+            hfov: 100
+          };
+
+          const mainViewer = pannellum.viewer("godownCardPano", {
+            ...baseOpts,
+            draggable: true
+          });
+
+          const blurViewer = blurContainer
+            ? pannellum.viewer("godownBlurPano", {
+                ...baseOpts,
+                draggable: false,
+                hfov: 112
+              })
+            : null;
+
+          if (blurViewer) {
+            let lastYaw = null;
+            let lastPitch = null;
+            const syncBlurView = () => {
+              const yaw = mainViewer.getYaw();
+              const pitch = mainViewer.getPitch();
+              if (yaw !== lastYaw || pitch !== lastPitch) {
+                lastYaw = yaw;
+                lastPitch = pitch;
+                blurViewer.setYaw(yaw, false);
+                blurViewer.setPitch(pitch, false);
+              }
+              requestAnimationFrame(syncBlurView);
+            };
+            requestAnimationFrame(syncBlurView);
+          }
+        }
+
+        let startX = 0;
+        let startY = 0;
+        let wasDragged = false;
+
+        panoContainer.addEventListener("pointerdown", (e) => {
+          startX = e.clientX;
+          startY = e.clientY;
+          wasDragged = false;
+        });
+
+        panoContainer.addEventListener("pointermove", (e) => {
+          if (Math.hypot(e.clientX - startX, e.clientY - startY) > 6) {
+            wasDragged = true;
+          }
+        });
+
+        panoContainer.addEventListener(
+          "click",
+          (e) => {
+            if (wasDragged) {
+              e.preventDefault();
+              e.stopPropagation();
+            }
+          },
+          true
+        );
+      }
+
+      if (fsBtn) {
+        fsBtn.addEventListener("click", (e) => {
+          e.preventDefault();
+          e.stopPropagation();
+          window.location.href = "tour.html?scene=godown";
+        });
+      }
+
+      const units = {
+        godown: {
+          availKey: "godown",
+          tag: "Garden Level · Commercial & Dry Storage",
+          title: "Godown / Garden Storage",
+          desc: "A dry, ventilated ground-level storage hall located beside the garden courtyard outside the main residential building. Features step-free loading access, independent electrical sub-metering, and gated security with zero brokerage.",
+          access: "Ground-Level Entry · Independent Sub-Meter",
+          use: "Commercial Stock, E-Commerce & Warehousing",
+          bgClass: "media-garden",
+          shapeClass: "shape-orb",
+          tourUrl: "tour.html?scene=godown",
+          waText: "Hi Kunal Prasad, I'd like to enquire about renting the Godown / Garden Storage at Bari Pahari."
+        }
+      };
+
+      const modal = document.getElementById("unitModal");
+      const closeBtn = document.getElementById("unitModalClose");
+      const banner = document.getElementById("unitModalBanner");
+      const shape = document.getElementById("unitModalShape");
+      const tourBtn = document.getElementById("unitModalTourBtn");
+      const waBtn = document.getElementById("unitModalWaBtn");
+      let lastTrigger = null;
+
+      const openUnitDetails = (key, trigger) => {
+        const data = units[key];
+        if (!data || !modal) return;
+
+        const availInfo = window.PROPERTY_AVAILABILITY && window.PROPERTY_AVAILABILITY[data.availKey];
+        const statusSuffix = availInfo ? ` · ${availInfo.label}` : "";
+
+        lastTrigger = trigger || document.activeElement;
+        document.getElementById("unitModalTag").textContent = data.tag + statusSuffix;
+        document.getElementById("unitModalTitle").textContent = data.title;
+        document.getElementById("unitModalDesc").textContent = data.desc;
+        document.getElementById("unitModalAccess").textContent = data.access;
+        document.getElementById("unitModalUse").textContent = data.use;
+
+        banner.className = `modal-banner ${data.bgClass}`;
+        shape.className = `media-shape ${data.shapeClass}`;
+        tourBtn.href = data.tourUrl;
+        waBtn.href = `https://wa.me/919835160611?text=${encodeURIComponent(data.waText)}`;
+
+        modal.classList.add("is-open");
+        modal.setAttribute("aria-hidden", "false");
+        document.body.classList.add("is-locked");
+        closeBtn.focus();
+      };
+
+      const closeUnitDetails = () => {
+        if (!modal || !modal.classList.contains("is-open")) return;
+        modal.classList.remove("is-open");
+        modal.setAttribute("aria-hidden", "true");
+        document.body.classList.remove("is-locked");
+        if (lastTrigger && typeof lastTrigger.focus === "function") lastTrigger.focus();
+      };
+
+      document.querySelectorAll("[data-details]").forEach((btn) => {
+        btn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          openUnitDetails(btn.dataset.details, btn);
+        });
+        btn.addEventListener("keydown", (e) => {
+          if (e.key === "Enter" || e.key === " ") {
+            e.stopPropagation();
+          }
+        });
+      });
+
+      document.querySelectorAll(".unit-card[data-tour-url]").forEach((card) => {
+        card.addEventListener("click", () => {
+          window.location.href = card.dataset.tourUrl;
+        });
+        card.addEventListener("keydown", (e) => {
+          if (e.target.closest("[data-details]") || e.target.closest("#godownFsBtn")) return;
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            window.location.href = card.dataset.tourUrl;
+          }
+        });
+      });
+
+      closeBtn.addEventListener("click", closeUnitDetails);
+      modal.addEventListener("click", (e) => {
+        if (e.target === modal) closeUnitDetails();
+      });
+      window.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") closeUnitDetails();
+      });
+    })();
+  </script>
 </body>
 </html>

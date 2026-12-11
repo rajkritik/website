@@ -1842,3 +1842,123 @@ body {
     height: 30px;
   }
 }
+
+/* ==========================================================================
+   Schedule a Visit — Live Form Progress Animation
+   ========================================================================== */
+.form-progress {
+  margin-top: 8px;
+  padding: 13px 16px;
+  border-radius: 12px;
+  background: var(--surface);
+  border: 1px solid var(--hairline);
+  transition: border-color 0.3s ease, background-color 0.3s ease;
+}
+
+.form-progress__track {
+  position: relative;
+  height: 5px;
+  border-radius: 999px;
+  background: var(--hairline);
+  overflow: hidden;
+  margin-bottom: 10px;
+}
+
+.form-progress__fill {
+  height: 100%;
+  width: 0%;
+  border-radius: 999px;
+  background: var(--accent);
+  transition: width 0.45s var(--ease-out), background-color 0.3s ease;
+}
+
+/* Shimmering wave animation while user is actively filling */
+.form-progress[data-state="filling"] {
+  border-color: var(--accent);
+}
+
+.form-progress[data-state="filling"] .form-progress__fill::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.45) 50%,
+    transparent 100%
+  );
+  animation: formShimmer 1.4s ease-in-out infinite;
+}
+
+/* Completed state */
+.form-progress[data-state="complete"] {
+  border-color: #1ea853;
+  background: rgba(30, 168, 83, 0.08);
+}
+
+.form-progress[data-state="complete"] .form-progress__fill {
+  background: #1ea853;
+}
+
+.form-progress__row {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 0.84rem;
+  color: var(--ink-muted);
+}
+
+.form-progress__dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--ink-muted);
+  flex-shrink: 0;
+  transition: background-color 0.3s ease, transform 0.3s var(--ease-out);
+}
+
+.form-progress[data-state="filling"] .form-progress__dot {
+  background: var(--accent);
+  animation: formPulseDot 1.2s ease-in-out infinite;
+}
+
+.form-progress[data-state="complete"] .form-progress__dot {
+  background: #1ea853;
+  transform: scale(1.2);
+}
+
+.form-progress[data-state="complete"] .form-progress__text {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.form-progress__text {
+  flex: 1;
+}
+
+.form-progress__count {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--ink-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+@keyframes formShimmer {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+@keyframes formPulseDot {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.45);
+    opacity: 0.55;
+  }
+}

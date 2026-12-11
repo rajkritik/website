@@ -9,10 +9,9 @@
     document.getElementById("themeToggleMobile")
   ].filter(Boolean);
 
-  // 1. Theme Persistence & Toggle
+  // 1. Theme Persistence & Toggle (Default to Dark Mode on First Visit)
   const savedTheme = localStorage.getItem("theme");
-  const prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
-  const initialTheme = savedTheme || (prefersDark ? "dark" : "light");
+  const initialTheme = savedTheme || "dark";
   root.setAttribute("data-theme", initialTheme);
 
   const toggleTheme = () => {
@@ -20,6 +19,8 @@
     root.setAttribute("data-theme", nextTheme);
     localStorage.setItem("theme", nextTheme);
   };
+
+  themeToggles.forEach((btn) => btn.addEventListener("click", toggleTheme));
 
   themeToggles.forEach((btn) => btn.addEventListener("click", toggleTheme));
 
@@ -197,34 +198,82 @@
     counters.forEach((el) => countObserver.observe(el));
   }
 
-  // 8. Rental Inquiry Form -> Formats Details & Opens WhatsApp
+ // 8. Rental Inquiry Form -> Live Progress Animation & Opens WhatsApp
   const contactForm = document.getElementById("contactForm");
   const formStatus = document.getElementById("formStatus");
+  const formProgress = document.getElementById("formProgress");
+  const formProgressFill = document.getElementById("formProgressFill");
+  const formProgressText = document.getElementById("formProgressText");
+  const formProgressCount = document.getElementById("formProgressCount");
 
-  if (contactForm && formStatus) {
-    contactForm.addEventListener("submit", (e) => {
-      e.preventDefault();
-      const formData = new FormData(contactForm);
-      const name = (formData.get("name") || "").toString().trim();
-      const phone = (formData.get("phone") || "").toString().trim();
-      const space = (formData.get("space") || "").toString().trim();
-      const tenantType = (formData.get("tenantType") || "").toString().trim();
-      const notes = (formData.get("message") || "").toString().trim();
+  if (contactForm) {
+    const requiredFields = [
+      contactForm.querySelector('[name="name"]'),
+      contactForm.querySelector('[name="phone"]'),
+      contactForm.querySelector('[name="space"]'),
+      contactForm.querySelector('[name="tenantType"]')
+    ].filter(Boolean);
+    const notesField = contactForm.querySelector('[name="message"]');
 
-      const lines = [
-        `Hi Kunal Prasad, I'd like to enquire about a rental space:`,
-        `• Name: ${name}`,
-        `• Phone: ${phone}`,
-        `• Space: ${space}`,
-        `• Looking for: ${tenantType}`
-      ];
-      if (notes) lines.push(`• Notes: ${notes}`);
+    const updateFormProgress = () => {
+      if (!formProgress || !formProgressFill || !formProgressText) return;
 
-      const waUrl = `https://wa.me/919835160611?text=${encodeURIComponent(lines.join("\n"))}`;
-      formStatus.textContent = "Opening WhatsApp with your inquiry...";
-      window.open(waUrl, "_blank", "noopener,noreferrer");
-      contactForm.reset();
+      const filledCount = requiredFields.filter((el) => el.value.trim() !== "").length;
+      const hasNotes = notesField && notesField.value.trim() !== "";
+      const total = requiredFields.length;
+      const pct = Math.round((filledCount / total) * 100);
+
+      formProgressFill.style.width = `${pct}%`;
+      if (formProgressCount) {
+        formProgressCount.textContent = `${filledCount}/${total}`;
+      }
+
+      if (filledCount === 0 && !hasNotes) {
+        formProgress.dataset.state = "idle";
+        formProgressText.textContent = "Fill out the details above to schedule your visit.";
+      } else if (filledCount < total) {
+        formProgress.dataset.state = "filling";
+        const remaining = total - filledCount;
+        formProgressText.textContent = `Filling in progress — ${remaining} required ${remaining === 1 ? "field" : "fields"} left...`;
+      } else {
+        formProgress.dataset.state = "complete";
+        formProgressText.textContent = "Complete! Ready to send your visit request on WhatsApp.";
+      }
+    };
+
+    [...requiredFields, notesField].filter(Boolean).forEach((field) => {
+      field.addEventListener("input", updateFormProgress);
+      field.addEventListener("change", updateFormProgress);
     });
+
+    updateFormProgress();
+
+    if (formStatus) {
+      contactForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const formData = new FormData(contactForm);
+        const name = (formData.get("name") || "").toString().trim();
+        const phone = (formData.get("phone") || "").toString().trim();
+        const space = (formData.get("space") || "").toString().trim();
+        const tenantType = (formData.get("tenantType") || "").toString().trim();
+        const notes = (formData.get("message") || "").toString().trim();
+
+        const lines = [
+          `Hi Kunal Prasad, I'd like to enquire about a rental space:`,
+          `• Name: ${name}`,
+          `• Phone: ${phone}`,
+          `• Space: ${space}`,
+          `• Looking for: ${tenantType}`
+        ];
+        if (notes) lines.push(`• Notes: ${notes}`);
+
+        const waUrl = `https://wa.me/919835160611?text=${encodeURIComponent(lines.join("\n"))}`;
+        formStatus.textContent = "Opening WhatsApp with your inquiry...";
+        window.open(waUrl, "_blank", "noopener,noreferrer");
+        contactForm.reset();
+        updateFormProgress();
+      });
+    }
   }
 
   // 9. Sync Live Availability Badges & Populate Available-Only Dropdown from availability.js
