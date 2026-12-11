@@ -1,0 +1,106 @@
+/* ==========================================================================
+   Standalone Lazy 360° Frosted-Glass "Tap to Preview" Overlay
+   - Loads only the 1st 360° card on page load (zero panorama download for rest)
+   - Enforces max 2 active 360° cards at once (tapping a 3rd deactivates oldest)
+   ========================================================================== */
+
+.lazy360-cover {
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 20px;
+  border-radius: inherit;
+  background: rgba(247, 246, 242, 0.34);
+  backdrop-filter: blur(12px) saturate(115%);
+  -webkit-backdrop-filter: blur(12px) saturate(115%);
+  cursor: pointer;
+  user-select: none;
+  text-align: center;
+  transition: background-color 0.25s ease, backdrop-filter 0.25s ease, opacity 0.25s ease;
+}
+
+html[data-theme="dark"] .lazy360-cover {
+  background: rgba(18, 18, 16, 0.38);
+}
+
+.lazy360-cover:hover {
+  background: rgba(247, 246, 242, 0.48);
+}
+
+html[data-theme="dark"] .lazy360-cover:hover {
+  background: rgba(18, 18, 16, 0.52);
+}
+
+.lazy360-cover:focus-visible {
+  outline: 2px solid var(--accent, #1e3f35);
+  outline-offset: -3px;
+}
+
+.lazy360-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 18px;
+  border-radius: 999px;
+  background: var(--surface, rgba(255, 255, 255, 0.94));
+  color: var(--ink, #151513);
+  border: 1px solid var(--hairline, rgba(21, 21, 19, 0.14));
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.18);
+  font-family: var(--font-sans, "Plus Jakarta Sans", sans-serif);
+  font-size: 0.84rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.lazy360-cover:hover .lazy360-pill {
+  transform: translateY(-2px) scale(1.03);
+  border-color: var(--accent, #1e3f35);
+}
+
+.lazy360-cover:active .lazy360-pill {
+  transform: translateY(0) scale(0.98);
+}
+
+.lazy360-pill__icon {
+  width: 16px;
+  height: 16px;
+  color: var(--accent, #1e3f35);
+  flex-shrink: 0;
+}
+
+.lazy360-hint {
+  font-size: 0.72rem;
+  font-weight: 500;
+  color: var(--ink, #151513);
+  opacity: 0.78;
+  text-shadow: 0 1px 8px rgba(255, 255, 255, 0.45);
+}
+
+html[data-theme="dark"] .lazy360-hint {
+  color: #f2f1ec;
+  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.65);
+}
+
+/* Hide corner fullscreen button while card is resting under frosted cover */
+.is-lazy360-resting .card-pano-fs-btn,
+.is-lazy360-resting .unit-360-fs-btn {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Loading pulse state during the brief moment WebGL initializes on tap */
+.lazy360-cover.is-loading .lazy360-pill__icon {
+  animation: lazy360Spin 1s linear infinite;
+}
+
+@keyframes lazy360Spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
