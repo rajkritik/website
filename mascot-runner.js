@@ -268,13 +268,11 @@
 
         if (!isPaused) {
           progress = (progress + direction * ((speedPxPerSec * dt) / perimeter)) % 1;
-          const pt = getPillPoint(w, h, progress);
-          anchor.style.transform = `translate3d(${pt.x.toFixed(2)}px, ${pt.y.toFixed(2)}px, 0)`;
-          anchor.dataset.facing = pt.facing;
-        } else {
-          // Perch cleanly on the top-center border while speaking so button text is unobstructed
-          anchor.style.transform = `translate3d(${(w * 0.5).toFixed(2)}px, 0px, 0)`;
         }
+
+        const pt = getPillPoint(w, h, progress);
+        anchor.style.transform = `translate3d(${pt.x.toFixed(2)}px, ${pt.y.toFixed(2)}px, 0)`;
+        anchor.dataset.facing = pt.facing;
       }
 
       requestAnimationFrame(tick);
