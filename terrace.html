@@ -7,6 +7,9 @@
   <meta name="description" content="Open-air rooftop terrace with panoramic neighborhood views, morning sunlight, and utility drying space." />
 
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23f7f6f2'/%3E%3Ccircle cx='16' cy='16' r='7' fill='%231e3f35'/%3E%3C/svg%3E" />
+  <!-- Pannellum 360° Interactive Viewer -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pannellum@2.5.6/build/pannellum.css" />
+  <script src="https://cdn.jsdelivr.net/npm/pannellum@2.5.6/build/pannellum.js"></script>
 
   <link rel="stylesheet" href="enquiry-menu.css" />
   <link href="https://fonts.googleapis.com/css2?family=Hind:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=Noto+Sans+Devanagari:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600&family=Rozha+One&family=Tiro+Devanagari+Hindi:ital@0;1&display=swap" rel="stylesheet" />
@@ -20,11 +23,12 @@
   <link rel="stylesheet" href="styles.css" />
 
   <style>
+
     .floor-hero { padding: 136px 0 72px; }
     .breadcrumb { display: inline-flex; align-items: center; gap: 8px; font-size: 0.85rem; color: var(--ink-muted); margin-bottom: 24px; transition: color 0.2s ease; }
     .breadcrumb:hover { color: var(--ink); }
     .floor-hero__grid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 56px; align-items: center; }
-    .floor-hero__media { aspect-ratio: 4 / 3; border-radius: var(--radius); border: 1px solid var(--hairline); background: #e3e7e4; display: flex; align-items: center; justify-content: center; position: relative; overflow: hidden; }
+
     .floor-hero__badge { position: absolute; bottom: 16px; left: 18px; right: 18px; display: flex; justify-content: space-between; font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.08em; color: #48544d; }
     .specs-strip { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--hairline); border-bottom: 1px solid var(--hairline); margin-top: 56px; }
     .spec-item { padding: 26px 20px 26px 0; }
@@ -46,6 +50,186 @@
       .specs-strip { grid-template-columns: repeat(2, 1fr); }
       .spec-item:nth-child(3) { padding-left: 0; border-left: 0; }
       .spec-item:nth-child(n + 3) { border-top: 1px solid var(--hairline); }
+    }
+  
+
+/* Hero Interactive 360° Card (Replaces Static Split Shape Box) */
+    .unit-card {
+      background: var(--surface);
+      border: 1px solid var(--hairline);
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      cursor: pointer;
+      transition: transform 0.35s var(--ease-out), border-color 0.25s ease, box-shadow 0.35s var(--ease-out);
+    }
+
+    .unit-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--accent);
+      box-shadow: 0 16px 36px rgba(21, 21, 19, 0.14);
+    }
+
+    .unit-card:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 4px;
+    }
+
+    /* Unstretched 360° Box with Live-Synced Frosted Blur Backdrop */
+    .unit-card__visual {
+      height: 240px;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-bottom: 1px solid var(--hairline);
+      overflow: hidden;
+      background: #141715;
+    }
+
+    .unit-pano-blur-live {
+      position: absolute;
+      inset: -24px;
+      width: calc(100% + 48px);
+      height: calc(100% + 48px);
+      filter: blur(22px) brightness(0.72) saturate(1.15);
+      transform: scale(1.06);
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .unit-pano-stage {
+      position: relative;
+      z-index: 1;
+      height: 100%;
+      width: min(100%, 426px);
+      aspect-ratio: 16 / 9;
+      overflow: hidden;
+      box-shadow: 0 0 28px rgba(0, 0, 0, 0.38);
+      cursor: grab;
+    }
+
+    .unit-pano-stage:active {
+      cursor: grabbing;
+    }
+
+    .unit-card__visual .status-pill {
+      position: absolute;
+      top: 14px;
+      left: 14px;
+      z-index: 4;
+    }
+
+    .pill-360 {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      z-index: 4;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(21, 21, 19, 0.78);
+      color: #f7f6f2;
+      font-size: 0.74rem;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      backdrop-filter: blur(6px);
+      transition: background-color 0.2s ease;
+    }
+
+    .unit-card:hover .pill-360 {
+      background: var(--accent);
+    }
+
+    .unit-pano-fs-btn {
+      position: absolute;
+      bottom: 12px;
+      right: 12px;
+      z-index: 4;
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      background: rgba(21, 21, 19, 0.76);
+      color: #f7f6f2;
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: transform 0.2s var(--ease-out), background-color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .unit-pano-fs-btn:hover {
+      background: var(--accent);
+      border-color: rgba(255, 255, 255, 0.45);
+      transform: scale(1.06);
+    }
+
+    .unit-pano-fs-btn svg {
+      width: 16px;
+      height: 16px;
+    }
+
+    .unit-pano-stage .pnlm-load-box,
+    .unit-pano-stage .pnlm-about-msg,
+    .unit-pano-stage .pnlm-controls-container,
+    .unit-pano-blur-live .pnlm-load-box,
+    .unit-pano-blur-live .pnlm-about-msg,
+    .unit-pano-blur-live .pnlm-controls-container {
+      display: none !important;
+    }
+
+    .unit-card__body {
+      padding: 22px 24px 24px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .unit-card__tag {
+      display: inline-block;
+      font-size: 0.74rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+
+    .unit-card h3 {
+      margin: 0 0 8px;
+      font-family: var(--font-serif);
+      font-size: 1.55rem;
+      font-weight: 400;
+    }
+
+    .unit-card p {
+      margin: 0 0 18px;
+      font-size: 0.9rem;
+      color: var(--ink-muted);
+    }
+
+    .unit-card__footer {
+      padding-top: 14px;
+      border-top: 1px solid var(--hairline);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .unit-card__hint {
+      font-size: 0.82rem;
+      font-weight: 500;
+      color: var(--ink-muted);
+      transition: color 0.2s ease;
+    }
+
+    .unit-card:hover .unit-card__hint {
+      color: var(--ink);
     }
   </style>
 </head>
@@ -117,13 +301,47 @@
             </div>
           </div>
 
-          <div class="floor-hero__media reveal" style="--delay: 160ms">
-            <div class="media-shape shape-capsule"></div>
-            <div class="floor-hero__badge">
-              <span>Rooftop / Terrace</span>
-              <span>360° Views</span>
+          <article
+            class="unit-card reveal"
+            style="--delay: 160ms"
+            data-tour-url="tour.html?scene=terrace"
+            tabindex="0"
+          >
+            <div class="unit-card__visual">
+              <div class="unit-pano-blur-live" id="terraceBlurPano" aria-hidden="true"></div>
+              <div class="unit-pano-stage" id="terraceCardPano"></div>
+
+              <span class="status-pill" data-status="available">
+                <span class="status-pill__dot" aria-hidden="true"></span>
+                <span class="status-pill__text">Rooftop Access</span>
+              </span>
+              <span class="pill-360" aria-hidden="true">&#9673; 360° View</span>
+
+              <button
+                type="button"
+                class="unit-pano-fs-btn"
+                id="terraceFsBtn"
+                aria-label="Open Terrace in 360° fullscreen tour"
+                title="Open 360° Fullscreen Tour"
+              >
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M4 9V5a1 1 0 0 1 1-1h4" />
+                  <path d="M20 9V5a1 1 0 0 0-1-1h-4" />
+                  <path d="M4 15v4a1 1 0 0 0 1 1h4" />
+                  <path d="M20 15v4a1 1 0 0 1-1 1h-4" />
+                </svg>
+              </button>
             </div>
-          </div>
+
+            <div class="unit-card__body">
+              <span class="unit-card__tag">Rooftop Level &middot; Open-Air Deck</span>
+              <h3>Terrace — Open Rooftop</h3>
+              <p>A clean, expansive rooftop level crowning the building—ideal for morning walks, evening relaxation, container gardening, and sunlit utility drying.</p>
+              <div class="unit-card__footer">
+                <span class="unit-card__hint">Drag to look around · Click for 360° &rarr;</span>
+              </div>
+            </div>
+          </article>
         </div>
 
         <div class="specs-strip reveal" style="--delay: 240ms">
@@ -240,5 +458,121 @@
   <script src="enquiry-menu.js"></script>
   <script src="seasonal-effects.js"></script>
   <script src="script.js"></script>
-</body>
+
+    <script>
+      (function () {
+        function initTerraceCard() {
+          const panoEl = document.getElementById("terraceCardPano");
+          const blurEl = document.getElementById("terraceBlurPano");
+          const fsBtn = document.getElementById("terraceFsBtn");
+          const card = panoEl ? panoEl.closest(".unit-card") : null;
+          if (!panoEl || typeof pannellum === "undefined") return;
+
+          const primarySrc = encodeURI("images/tour/terrace.jpg");
+          const fallbackSrc = encodeURI("images/tour/to be updated.jpg");
+          const tourUrl = (card && card.dataset.tourUrl) || "tour.html?scene=terrace";
+
+          const mountViewers = (src) => {
+            const mainViewer = pannellum.viewer("terraceCardPano", {
+              type: "equirectangular",
+              panorama: src,
+              autoLoad: true,
+              autoRotate: -2,
+              showControls: false,
+              compass: false,
+              draggable: true,
+              hfov: 105
+            });
+
+            mainViewer.on("error", () => {
+              if (src !== fallbackSrc) {
+                mainViewer.destroy();
+                mountViewers(fallbackSrc);
+              }
+            });
+
+            if (blurEl) {
+              const blurViewer = pannellum.viewer("terraceBlurPano", {
+                type: "equirectangular",
+                panorama: src,
+                autoLoad: true,
+                showControls: false,
+                compass: false,
+                draggable: false,
+                hfov: 112
+              });
+
+              let lastYaw = null;
+              let lastPitch = null;
+              const syncBlur = () => {
+                const yaw = mainViewer.getYaw();
+                const pitch = mainViewer.getPitch();
+                if (yaw !== lastYaw || pitch !== lastPitch) {
+                  lastYaw = yaw;
+                  lastPitch = pitch;
+                  blurViewer.setYaw(yaw, false);
+                  blurViewer.setPitch(pitch, false);
+                }
+                requestAnimationFrame(syncBlur);
+              };
+              requestAnimationFrame(syncBlur);
+            }
+          };
+
+          const probe = new Image();
+          probe.onload = () => mountViewers(primarySrc);
+          probe.onerror = () => mountViewers(fallbackSrc);
+          probe.src = primarySrc;
+
+          // Open full 360° tour when clicking card (unless dragging panorama)
+          let startX = 0;
+          let startY = 0;
+          let dragged = false;
+
+          panoEl.addEventListener("pointerdown", (e) => {
+            startX = e.clientX;
+            startY = e.clientY;
+            dragged = false;
+          });
+
+          panoEl.addEventListener("pointermove", (e) => {
+            if (Math.hypot(e.clientX - startX, e.clientY - startY) > 6) {
+              dragged = true;
+            }
+          });
+
+          if (card) {
+            card.addEventListener("click", (e) => {
+              if (e.target.closest("#terraceFsBtn")) return;
+              if (dragged) {
+                dragged = false;
+                return;
+              }
+              window.location.href = tourUrl;
+            });
+
+            card.addEventListener("keydown", (e) => {
+              if (e.key === "Enter" || e.key === " ") {
+                e.preventDefault();
+                window.location.href = tourUrl;
+              }
+            });
+          }
+
+          if (fsBtn) {
+            fsBtn.addEventListener("click", (e) => {
+              e.stopPropagation();
+              window.location.href = tourUrl;
+            });
+          }
+        }
+
+        if (document.readyState === "loading") {
+          document.addEventListener("DOMContentLoaded", initTerraceCard);
+        } else {
+          initTerraceCard();
+        }
+      })();
+    </script>
+  </body>
 </html>
