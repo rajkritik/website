@@ -1307,47 +1307,7 @@ function initCardPanorama(containerEl, panoramaPath, extraConfig = {}) {
           scrollLeft = bar.scrollLeft;
         });
 
-      /* Portal .enquiry-options out of .tour-topbar so horizontal scroll never clips the dropdown */
-      (function () {
-        const widget = document.querySelector(".enquiry-widget--topbar");
-        if (!widget) return;
-        const btn = widget.querySelector("button, .enquiry-trigger");
-        const menu = widget.querySelector(".enquiry-options");
-        if (!btn || !menu) return;
-
-        document.body.appendChild(menu);
-        menu.classList.add("enquiry-options--portal");
-
-        const syncMenu = () => {
-          const open = widget.classList.contains("is-open");
-          menu.classList.toggle("is-open", open);
-          if (!open) return;
-          const rect = btn.getBoundingClientRect();
-          menu.style.position = "fixed";
-          menu.style.top = `${Math.round(rect.bottom + 8)}px`;
-          menu.style.right = `${Math.max(14, Math.round(window.innerWidth - rect.right))}px`;
-          menu.style.left = "auto";
-          menu.style.bottom = "auto";
-          menu.style.zIndex = "99999";
-          menu.style.display = "flex";
-          menu.style.flexDirection = "column";
-          menu.style.gap = "8px";
-          menu.style.opacity = "1";
-          menu.style.visibility = "visible";
-          menu.style.pointerEvents = "auto";
-          menu.style.transform = "none";
-        };
-
-        const observer = new MutationObserver(syncMenu);
-        observer.observe(widget, { attributes: true, attributeFilter: ["class"] });
-
-        const topbar = document.querySelector(".tour-topbar");
-        if (topbar) topbar.addEventListener("scroll", syncMenu, { passive: true });
-        window.addEventListener("resize", syncMenu, { passive: true });
-
-        // Keep clicks inside the portaled menu from closing it prematurely
-        menu.addEventListener("click", (e) => e.stopPropagation());
-      })();
+      
 
         bar.addEventListener("pointermove", (e) => {
           if (!isDown) return;
@@ -1382,5 +1342,82 @@ function initCardPanorama(containerEl, panoramaPath, extraConfig = {}) {
   <script src="enquiry-menu.js"></script>
   <script src="seasonal-effects.js"></script>
   <script src="script.js"></script>
-</body>
+    <script>
+      (function () {
+        function setupTourEnquirePortal() {
+          const widget = document.querySelector(".enquiry-widget--topbar");
+          if (!widget) return;
+          const btn = widget.querySelector("button, .enquiry-trigger");
+          const menu = widget.querySelector(".enquiry-options");
+          if (!btn || !menu) return;
+
+          // Move dropdown directly under <body> so .tour-topbar overflow-x:auto cannot clip it
+          if (menu.parentElement !== document.body) {
+            document.body.appendChild(menu);
+          }
+          menu.classList.add("enquiry-options--portal");
+
+          const positionMenu = () => {
+            const isOpen = widget.classList.contains("is-open");
+            menu.classList.toggle("is-open", isOpen);
+            if (!isOpen) {
+              menu.style.display = "none";
+              return;
+            }
+            const rect = btn.getBoundingClientRect();
+            menu.style.setProperty("position", "fixed", "important");
+            menu.style.setProperty("top", `${Math.round(rect.bottom + 8)}px`, "important");
+            menu.style.setProperty("right", `${Math.max(14, Math.round(window.innerWidth - rect.right))}px`, "important");
+            menu.style.setProperty("left", "auto", "important");
+            menu.style.setProperty("bottom", "auto", "important");
+            menu.style.setProperty("z-index", "2147483647", "important");
+            menu.style.setProperty("display", "flex", "important");
+            menu.style.setProperty("flex-direction", "column", "important");
+            menu.style.setProperty("gap", "8px", "important");
+            menu.style.setProperty("opacity", "1", "important");
+            menu.style.setProperty("visibility", "visible", "important");
+            menu.style.setProperty("pointer-events", "auto", "important");
+            menu.style.setProperty("transform", "none", "important");
+          };
+
+          // Ensure mobile tap toggles .is-open reliably even if pointer/drag handlers interfere
+          btn.addEventListener("click", (e) => {
+            e.stopPropagation();
+            // Let enquiry-menu.js run first, then verify & sync portal visibility
+            requestAnimationFrame(() => {
+              positionMenu();
+            });
+          });
+
+          // Prevent taps inside the portaled menu from bubbling to document closer
+          menu.addEventListener("pointerdown", (e) => e.stopPropagation());
+          menu.addEventListener("touchstart", (e) => e.stopPropagation(), { passive: true });
+          menu.addEventListener("click", (e) => e.stopPropagation());
+
+          // Close when tapping anywhere outside both the button and the portaled menu
+          document.addEventListener("click", (e) => {
+            if (!widget.contains(e.target) && !menu.contains(e.target)) {
+              widget.classList.remove("is-open");
+              btn.setAttribute("aria-expanded", "false");
+              positionMenu();
+            }
+          });
+
+          const observer = new MutationObserver(positionMenu);
+          observer.observe(widget, { attributes: true, attributeFilter: ["class"] });
+
+          const topbar = document.querySelector(".tour-topbar");
+          if (topbar) topbar.addEventListener("scroll", positionMenu, { passive: true });
+          window.addEventListener("resize", positionMenu, { passive: true });
+          positionMenu();
+        }
+
+        if (document.readyState === "loading") {
+          document.addEventListener("DOMContentLoaded", setupTourEnquirePortal);
+        } else {
+          setupTourEnquirePortal();
+        }
+      })();
+    </script>
+  </body>
 </html>
