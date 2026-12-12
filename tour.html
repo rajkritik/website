@@ -1307,6 +1307,48 @@ function initCardPanorama(containerEl, panoramaPath, extraConfig = {}) {
           scrollLeft = bar.scrollLeft;
         });
 
+      /* Portal .enquiry-options out of .tour-topbar so horizontal scroll never clips the dropdown */
+      (function () {
+        const widget = document.querySelector(".enquiry-widget--topbar");
+        if (!widget) return;
+        const btn = widget.querySelector("button, .enquiry-trigger");
+        const menu = widget.querySelector(".enquiry-options");
+        if (!btn || !menu) return;
+
+        document.body.appendChild(menu);
+        menu.classList.add("enquiry-options--portal");
+
+        const syncMenu = () => {
+          const open = widget.classList.contains("is-open");
+          menu.classList.toggle("is-open", open);
+          if (!open) return;
+          const rect = btn.getBoundingClientRect();
+          menu.style.position = "fixed";
+          menu.style.top = `${Math.round(rect.bottom + 8)}px`;
+          menu.style.right = `${Math.max(14, Math.round(window.innerWidth - rect.right))}px`;
+          menu.style.left = "auto";
+          menu.style.bottom = "auto";
+          menu.style.zIndex = "99999";
+          menu.style.display = "flex";
+          menu.style.flexDirection = "column";
+          menu.style.gap = "8px";
+          menu.style.opacity = "1";
+          menu.style.visibility = "visible";
+          menu.style.pointerEvents = "auto";
+          menu.style.transform = "none";
+        };
+
+        const observer = new MutationObserver(syncMenu);
+        observer.observe(widget, { attributes: true, attributeFilter: ["class"] });
+
+        const topbar = document.querySelector(".tour-topbar");
+        if (topbar) topbar.addEventListener("scroll", syncMenu, { passive: true });
+        window.addEventListener("resize", syncMenu, { passive: true });
+
+        // Keep clicks inside the portaled menu from closing it prematurely
+        menu.addEventListener("click", (e) => e.stopPropagation());
+      })();
+
         bar.addEventListener("pointermove", (e) => {
           if (!isDown) return;
           e.stopPropagation();

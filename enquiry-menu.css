@@ -199,3 +199,17 @@ html[data-theme="dark"] .enquiry-widget:not(.enquiry-widget--topbar) .enquiry-op
     font-size: 0.8rem;
   }
 }
+
+/* Portaled topbar enquiry menu on tour.html */
+.enquiry-options--portal {
+  display: none !important;
+}
+.enquiry-options--portal.is-open {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 8px !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+  pointer-events: auto !important;
+  transform: translateY(0) scale(1) !important;
+}
