@@ -520,11 +520,43 @@
         top: 14px;
         left: 14px;
         right: 14px;
+        gap: 8px;
       }
 
-      .tour-topbar__left,
-      .tour-topbar__actions {
+      /* Keep Overview / View Page pinned on the left like the brand on index.html */
+      .tour-topbar__left {
+        flex-shrink: 0;
         gap: 6px;
+      }
+
+      /* Make the right-side controls horizontally draggable to reveal the rest */
+      .tour-topbar__actions {
+        flex: 1 1 auto;
+        min-width: 0;
+        justify-content: flex-start;
+        gap: 6px;
+        overflow-x: auto;
+        overflow-y: hidden;
+        touch-action: pan-x;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+        padding-block: 4px;
+        padding-right: 10px;
+        cursor: grab;
+        -webkit-mask-image: linear-gradient(to right, #000 0%, #000 88%, transparent 100%);
+        mask-image: linear-gradient(to right, #000 0%, #000 88%, transparent 100%);
+      }
+
+      .tour-topbar__actions:active {
+        cursor: grabbing;
+      }
+
+      .tour-topbar__actions::-webkit-scrollbar {
+        display: none;
+      }
+
+      .tour-topbar__actions > * {
+        flex-shrink: 0;
       }
 
       .pill-btn {
@@ -1211,6 +1243,50 @@
 
         document.addEventListener("fullscreenchange", syncFullscreenIcon);
         document.addEventListener("webkitfullscreenchange", syncFullscreenIcon);
+      });
+
+      /* Enable touch & mouse drag scrolling on .tour-topbar__actions without rotating the 360° viewer */
+      document.querySelectorAll(".tour-topbar__actions").forEach((bar) => {
+        let isDown = false;
+        let startX = 0;
+        let scrollLeft = 0;
+        let dragged = false;
+
+        bar.addEventListener("pointerdown", (e) => {
+          e.stopPropagation();
+          if (e.pointerType === "touch") return;
+          isDown = true;
+          dragged = false;
+          startX = e.pageX - bar.offsetLeft;
+          scrollLeft = bar.scrollLeft;
+        });
+
+        bar.addEventListener("pointermove", (e) => {
+          if (!isDown) return;
+          e.stopPropagation();
+          const x = e.pageX - bar.offsetLeft;
+          const walk = x - startX;
+          if (Math.abs(walk) > 4) dragged = true;
+          bar.scrollLeft = scrollLeft - walk;
+        });
+
+        const stopDrag = () => {
+          isDown = false;
+        };
+        bar.addEventListener("pointerup", stopDrag);
+        bar.addEventListener("pointerleave", stopDrag);
+
+        bar.addEventListener(
+          "click",
+          (e) => {
+            if (dragged) {
+              e.preventDefault();
+              e.stopPropagation();
+              dragged = false;
+            }
+          },
+          true
+        );
       });
     })();
   </script>

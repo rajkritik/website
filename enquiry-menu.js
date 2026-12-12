@@ -1,6 +1,56 @@
 (() => {
   const FALLBACK_PHONE_E164 = "+919835000000";
 
+  const ENQUIRY_I18N = {
+    en: {
+      trigger: "Enquiry",
+      triggerTour: "Enquire",
+      waTitle: "WhatsApp Chat",
+      waSub: "Instant message",
+      callTitle: "Local Phone Call"
+    },
+    hi: {
+      trigger: "संपर्क करें",
+      triggerTour: "संपर्क करें",
+      waTitle: "व्हाट्सएप चैट",
+      waSub: "तुरंत संदेश भेजें",
+      callTitle: "सीधी फोन कॉल"
+    },
+    bho: {
+      trigger: "संपर्क करीं",
+      triggerTour: "संपर्क करीं",
+      waTitle: "व्हाट्सएप चैट",
+      waSub: "तुरंत मैसेज भेजीं",
+      callTitle: "सीधा फोन कॉल"
+    }
+  };
+
+  function getActiveLang() {
+    const htmlLang = (document.documentElement.lang || "").toLowerCase();
+    if (htmlLang.startsWith("bho") || htmlLang.startsWith("bh")) return "bho";
+    if (htmlLang.startsWith("hi")) return "hi";
+
+    try {
+      const saved = (
+        localStorage.getItem("site_lang") ||
+        localStorage.getItem("preferredLang") ||
+        localStorage.getItem("language") ||
+        ""
+      ).toLowerCase();
+      if (saved.startsWith("bho") || saved.startsWith("bh")) return "bho";
+      if (saved.startsWith("hi")) return "hi";
+    } catch (_) {}
+
+    const gtMatch = document.cookie.match(/(?:^|;\s*)googtrans=\/[^/]+\/([^;]+)/);
+    if (gtMatch && gtMatch[1]) {
+      const gtLang = gtMatch[1].toLowerCase();
+      if (gtLang.startsWith("bho") || gtLang.startsWith("bh")) return "bho";
+      if (gtLang.startsWith("hi")) return "hi";
+    }
+
+    return "en";
+  }
+
   function extractContactFromWaLink(href) {
     let digits = "";
     let waUrl = href || "";
@@ -63,7 +113,10 @@
     const { waUrl, telHref, displayNumber } = extractContactFromWaLink(originalHref);
 
     const widget = document.createElement("div");
-    widget.className = isTopbar ? "enquiry-widget enquiry-widget--topbar" : "enquiry-widget";
+    widget.className = isTopbar
+      ? "enquiry-widget enquiry-widget--topbar notranslate"
+      : "enquiry-widget notranslate";
+    widget.setAttribute("translate", "no");
     enquiryBtn.parentNode.insertBefore(widget, enquiryBtn);
 
     const menuId = isTopbar ? "tourEnquiryOptionsMenu" : "enquiryOptionsMenu";
@@ -79,8 +132,8 @@
           </svg>
         </span>
         <span class="enquiry-option__text">
-          <span class="enquiry-option__title">WhatsApp Chat</span>
-          <span class="enquiry-option__sub">Instant message</span>
+          <span class="enquiry-option__title" data-enquiry-wa-title>WhatsApp Chat</span>
+          <span class="enquiry-option__sub" data-enquiry-wa-sub>Instant message</span>
         </span>
       </a>
       <a class="enquiry-option enquiry-option--call" href="${telHref}" role="menuitem">
@@ -90,11 +143,34 @@
           </svg>
         </span>
         <span class="enquiry-option__text">
-          <span class="enquiry-option__title">Local Phone Call</span>
-          <span class="enquiry-option__sub">${displayNumber}</span>
+          <span class="enquiry-option__title" data-enquiry-call-title>Local Phone Call</span>
+          <span class="enquiry-option__sub notranslate" translate="no">${displayNumber}</span>
         </span>
       </a>
     `;
+
+    // Wrap the trigger's text in a clean span without disturbing any attached mascot node
+    const labelSpan = document.createElement("span");
+    labelSpan.className = "enquiry-trigger__label";
+
+    Array.from(enquiryBtn.childNodes).forEach((node) => {
+      if (node.nodeType === Node.TEXT_NODE) {
+        const cleaned = node.textContent.trim();
+        if (cleaned) labelSpan.textContent = cleaned;
+        node.remove();
+      } else if (
+        node.nodeType === Node.ELEMENT_NODE &&
+        !node.classList.contains("mascot-runner-anchor") &&
+        !node.classList.contains("enquiry-chevron")
+      ) {
+        // Unwrap any Google Translate <font> wrapper around the original text
+        const cleaned = node.textContent.trim();
+        if (cleaned) labelSpan.textContent = cleaned;
+        node.remove();
+      }
+    });
+
+    enquiryBtn.insertBefore(labelSpan, enquiryBtn.firstChild);
 
     // Chevron points up for bottom-right button, down for top-right tour.html button
     const chevron = document.createElementNS("http://www.w3.org/2000/svg", "svg");
@@ -110,7 +186,8 @@
       ? `<polyline points="6 9 12 15 18 9"></polyline>`
       : `<polyline points="18 15 12 9 6 15"></polyline>`;
 
-    enquiryBtn.classList.add("enquiry-trigger");
+    enquiryBtn.classList.add("enquiry-trigger", "notranslate");
+    enquiryBtn.setAttribute("translate", "no");
     enquiryBtn.appendChild(chevron);
     enquiryBtn.setAttribute("role", "button");
     enquiryBtn.setAttribute("aria-expanded", "false");
@@ -124,6 +201,30 @@
       widget.appendChild(optionsMenu);
       widget.appendChild(enquiryBtn);
     }
+
+    const waTitleEl = optionsMenu.querySelector("[data-enquiry-wa-title]");
+    const waSubEl = optionsMenu.querySelector("[data-enquiry-wa-sub]");
+    const callTitleEl = optionsMenu.querySelector("[data-enquiry-call-title]");
+
+    const syncLanguage = () => {
+      const lang = getActiveLang();
+      const dict = ENQUIRY_I18N[lang] || ENQUIRY_I18N.en;
+      widget.lang = lang;
+      labelSpan.textContent = isTopbar ? dict.triggerTour : dict.trigger;
+      if (waTitleEl) waTitleEl.textContent = dict.waTitle;
+      if (waSubEl) waSubEl.textContent = dict.waSub;
+      if (callTitleEl) callTitleEl.textContent = dict.callTitle;
+    };
+
+    syncLanguage();
+
+    const langObserver = new MutationObserver(() => {
+      syncLanguage();
+    });
+    langObserver.observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ["lang"]
+    });
 
     const setOpen = (open) => {
       widget.classList.toggle("is-open", open);

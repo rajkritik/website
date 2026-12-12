@@ -1962,3 +1962,39 @@ body {
     opacity: 0.55;
   }
 }
+/* ==========================================================================
+   Mobile Navbar: Keep Brand Fixed Left & Make Controls Horizontally Draggable
+   ========================================================================== */
+@media (max-width: 760px) {
+  .header-inner {
+    gap: 12px;
+  }
+
+  .brand {
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  .header-mobile-actions {
+    flex: 1 1 auto;
+    min-width: 0; /* Allows flex item to shrink below content width without overflowing page */
+    overflow-x: auto;
+    overflow-y: hidden;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none; /* Firefox */
+    justify-content: flex-start;
+    padding-block: 4px; /* Prevents box-shadow / glow from clipping vertically */
+    padding-right: 4px;
+    /* Subtle fade mask on the right edge hinting that the bar is draggable */
+    -webkit-mask-image: linear-gradient(to right, #000 0%, #000 90%, transparent 100%);
+    mask-image: linear-gradient(to right, #000 0%, #000 90%, transparent 100%);
+  }
+
+  .header-mobile-actions::-webkit-scrollbar {
+    display: none; /* Chrome, Safari, Edge */
+  }
+
+  .header-mobile-actions > * {
+    flex-shrink: 0;
+  }
+}
