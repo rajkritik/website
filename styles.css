@@ -2022,122 +2022,126 @@ button:focus:not(:focus-visible),
   outline: none !important;
 }
 
-
 /* ==========================================================================
-   3D Spatial Sphere & 360° Gyroscope Ring Animation (.visual-orb)
+   True 1:1 Circle 3D Sphere Animation (.visual-orb)
    ========================================================================== */
-@keyframes visualOrbLevitate {
+@keyframes visualOrbFloatCircle {
   0%, 100% {
-    transform: translate(-50%, -50%) translateY(0px) scale(1);
+    transform: translate(-50%, -50%) translateY(5px) scale(0.96);
   }
   50% {
-    transform: translate(-50%, -50%) translateY(-10px) scale(1.035);
+    transform: translate(-50%, -50%) translateY(-12px) scale(1.05);
   }
 }
 
-@keyframes visualOrbGlowShift {
+@keyframes visualOrbLightGlide {
   0% {
-    background-position: 22% 24%;
-    filter: brightness(1);
+    background-position: 18% 22%;
   }
   50% {
-    background-position: 76% 68%;
-    filter: brightness(1.1);
+    background-position: 82% 74%;
   }
   100% {
-    background-position: 22% 24%;
-    filter: brightness(1);
+    background-position: 18% 22%;
   }
 }
 
-@keyframes visualOrbRingPrimary {
+@keyframes visualOrbShimmerSweep {
   0% {
-    transform: translate(-50%, -50%) rotateX(68deg) rotateY(-22deg) rotateZ(0deg);
+    transform: rotate(0deg);
   }
   100% {
-    transform: translate(-50%, -50%) rotateX(68deg) rotateY(-22deg) rotateZ(360deg);
+    transform: rotate(360deg);
   }
 }
 
-@keyframes visualOrbRingSecondary {
+@keyframes visualOrbRippleCircle {
   0% {
-    transform: translate(-50%, -50%) rotateX(64deg) rotateY(28deg) rotateZ(360deg);
+    transform: translate(-50%, -50%) scale(0.98);
+    opacity: 0.65;
+  }
+  75% {
+    transform: translate(-50%, -50%) scale(1.32);
+    opacity: 0;
   }
   100% {
-    transform: translate(-50%, -50%) rotateX(64deg) rotateY(28deg) rotateZ(0deg);
+    transform: translate(-50%, -50%) scale(1.32);
+    opacity: 0;
   }
 }
 
 .visual-frame {
-  perspective: 900px;
+  position: relative !important;
+  overflow: hidden !important;
 }
 
 .visual-orb {
+  position: absolute !important;
+  top: 45% !important;
+  left: 50% !important;
+  right: auto !important;
+  bottom: auto !important;
+  margin: 0 !important;
+  width: 156px !important;
+  height: 156px !important;
+  min-width: 156px !important;
+  min-height: 156px !important;
+  max-width: 156px !important;
+  max-height: 156px !important;
+  padding: 0 !important;
+  box-sizing: border-box !important;
   border-radius: 50% !important;
+  overflow: visible !important;
   background:
-    radial-gradient(circle at 30% 26%, rgba(226, 253, 242, 0.85) 0%, rgba(129, 195, 169, 0.62) 24%, rgba(46, 98, 82, 0.88) 64%, rgba(13, 29, 24, 0.98) 100%) !important;
-  background-size: 165% 165% !important;
+    radial-gradient(circle at 30% 26%, rgba(235, 255, 247, 0.9) 0%, rgba(132, 202, 175, 0.7) 25%, rgba(42, 95, 78, 0.94) 64%, rgba(10, 24, 19, 0.99) 100%) !important;
+  background-size: 185% 185% !important;
   box-shadow:
-    inset -18px -22px 38px rgba(5, 14, 11, 0.86),
-    inset 10px 12px 24px rgba(226, 253, 242, 0.42),
-    0 20px 50px rgba(105, 179, 151, 0.28),
-    0 0 0 1px rgba(164, 222, 199, 0.26) !important;
-  transform-style: preserve-3d;
+    inset -18px -22px 36px rgba(4, 12, 10, 0.9),
+    inset 10px 12px 24px rgba(236, 255, 248, 0.5),
+    0 20px 50px rgba(105, 179, 151, 0.34),
+    0 0 0 1px rgba(174, 232, 209, 0.3) !important;
   animation:
-    visualOrbLevitate 5.8s ease-in-out infinite,
-    visualOrbGlowShift 8.5s ease-in-out infinite !important;
-  transition: box-shadow 0.4s ease, filter 0.4s ease !important;
+    visualOrbFloatCircle 3.8s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite,
+    visualOrbLightGlide 5.5s ease-in-out infinite !important;
+  will-change: transform, background-position;
+  z-index: 1;
 }
 
-/* Primary 360° orbital gyroscope ring */
+/* Rotating inner specular highlight & caustic gradient */
 .visual-orb::before {
   content: "";
   position: absolute;
-  top: 50%;
-  left: 50%;
-  width: 138%;
-  height: 138%;
+  inset: 0;
   border-radius: 50%;
-  border: 1.5px solid rgba(164, 222, 199, 0.36);
-  border-top-color: rgba(235, 255, 247, 0.92);
-  border-right-color: rgba(164, 222, 199, 0.65);
-  border-bottom-color: rgba(164, 222, 199, 0.08);
+  background:
+    radial-gradient(circle at 28% 24%, rgba(255, 255, 255, 0.52) 0%, rgba(182, 242, 218, 0.16) 32%, transparent 65%),
+    conic-gradient(from 0deg, transparent 0%, rgba(214, 255, 238, 0.22) 25%, transparent 50%, rgba(129, 195, 169, 0.18) 75%, transparent 100%);
   pointer-events: none;
-  animation: visualOrbRingPrimary 11s linear infinite;
+  animation: visualOrbShimmerSweep 6.5s linear infinite;
 }
 
-/* Secondary counter-rotating meridian ring + soft ambient aura */
+/* Centered outward-expanding sonar glow ripple */
 .visual-orb::after {
   content: "";
   position: absolute;
   top: 50%;
   left: 50%;
-  width: 122%;
-  height: 122%;
+  width: 100%;
+  height: 100%;
   border-radius: 50%;
-  border: 1px dashed rgba(164, 222, 199, 0.34);
-  box-shadow: 0 0 46px rgba(114, 186, 159, 0.24);
+  border: 1.5px solid rgba(157, 214, 191, 0.55);
+  box-shadow: 0 0 26px rgba(125, 202, 173, 0.3);
   pointer-events: none;
-  animation: visualOrbRingSecondary 15s linear infinite;
+  animation: visualOrbRippleCircle 3.8s cubic-bezier(0.22, 1, 0.36, 1) infinite;
 }
 
-/* Hover / active boost when interacting with the Full House Tour card */
+/* Energize slightly on hover or tap */
 .hero-visual:hover .visual-orb,
 .hero-visual:active .visual-orb {
   box-shadow:
-    inset -14px -18px 32px rgba(5, 14, 11, 0.8),
-    inset 12px 14px 28px rgba(238, 255, 248, 0.58),
-    0 24px 60px rgba(125, 202, 173, 0.45),
-    0 0 0 1px rgba(196, 242, 224, 0.48) !important;
-}
-
-.hero-visual:hover .visual-orb::before,
-.hero-visual:active .visual-orb::before {
-  animation-duration: 5.5s;
-  border-top-color: #ffffff;
-}
-
-.hero-visual:hover .visual-orb::after,
-.hero-visual:active .visual-orb::after {
-  animation-duration: 7.5s;
+    inset -14px -18px 32px rgba(4, 12, 10, 0.82),
+    inset 12px 14px 28px rgba(244, 255, 250, 0.65),
+    0 24px 60px rgba(125, 202, 173, 0.5),
+    0 0 0 1.5px rgba(204, 248, 230, 0.52) !important;
+  filter: brightness(1.12);
 }
