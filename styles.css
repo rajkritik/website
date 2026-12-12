@@ -2145,3 +2145,73 @@ button:focus:not(:focus-visible),
     0 0 0 1.5px rgba(204, 248, 230, 0.52) !important;
   filter: brightness(1.12);
 }
+
+/* ==========================================================================
+   Unified Bottom Floor Navigation Bar (.floor-nav-bar) Across All Subpages
+   ========================================================================== */
+.floor-nav-bar {
+  display: grid !important;
+  grid-template-columns: 1fr auto 1fr !important;
+  align-items: center !important;
+  gap: 16px !important;
+  padding: 28px 0 36px !important;
+  margin-top: 24px !important;
+  border-top: 1px solid var(--hairline) !important;
+}
+
+.floor-nav-bar > a:first-child {
+  justify-self: start !important;
+}
+
+.floor-nav-bar > .btn-primary {
+  justify-self: center !important;
+  text-align: center !important;
+}
+
+.floor-nav-bar > a:last-child:not(.btn-primary) {
+  justify-self: end !important;
+}
+
+@media (max-width: 680px) {
+  .floor-nav-bar {
+    grid-template-columns: 1fr 1fr !important;
+    gap: 14px 12px !important;
+    padding: 24px 0 32px !important;
+  }
+
+  /* Full-width primary action pill on top row */
+  .floor-nav-bar > .btn-primary {
+    grid-column: 1 / -1 !important;
+    grid-row: 1 !important;
+    width: 100% !important;
+    justify-content: center !important;
+  }
+
+  /* Previous & Next links neatly aligned left & right on second row */
+  .floor-nav-bar > a:first-child:not(.btn-primary) {
+    grid-column: 1 !important;
+    grid-row: 2 !important;
+    justify-self: start !important;
+  }
+
+  .floor-nav-bar > a:last-child:not(.btn-primary) {
+    grid-column: 2 !important;
+    grid-row: 2 !important;
+    justify-self: end !important;
+  }
+}
+
+/* floor-nav-bar-click-fix */
+.floor-nav-bar {
+  position: relative !important;
+  z-index: 20 !important;
+  padding-bottom: 84px !important;
+}
+.floor-nav-bar a {
+  position: relative !important;
+  z-index: 21 !important;
+  pointer-events: auto !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  min-height: 44px !important;
+}
