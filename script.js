@@ -594,7 +594,7 @@
         pitch: -2
       },
       {
-        match: ["first floor", "first-floor.html"],
+        match: ["1st floor", "first-floor.html"],
         panorama: "images/tour/first-floor.jpg",
         sceneId: "first",
         yaw: 0,
@@ -654,18 +654,35 @@
       media.appendChild(panoDiv);
 
       // Disable Pannellum's built-in +/- and sprite buttons
-      pannellum.viewer(panoId, {
-        type: "equirectangular",
-        panorama: config.panorama,
-        autoLoad: true,
-        showControls: false,
-        compass: false,
-        mouseZoom: false,
-        draggable: true,
-        yaw: config.yaw,
-        pitch: config.pitch,
-        hfov: 100
-      });
+      const fallbackSrc = encodeURI("images/tour/to be updated.jpg");
+      const targetSrc = encodeURI(config.panorama);
+
+      const mountCardPano = (src) => {
+        const viewer = pannellum.viewer(panoId, {
+          type: "equirectangular",
+          panorama: src,
+          autoLoad: true,
+          showControls: false,
+          compass: false,
+          mouseZoom: false,
+          draggable: true,
+          yaw: config.yaw,
+          pitch: config.pitch,
+          hfov: 100
+        });
+
+        viewer.on("error", () => {
+          if (src !== fallbackSrc) {
+            viewer.destroy();
+            mountCardPano(fallbackSrc);
+          }
+        });
+      };
+
+      const probe = new Image();
+      probe.onload = () => mountCardPano(targetSrc);
+      probe.onerror = () => mountCardPano(fallbackSrc);
+      probe.src = targetSrc;
 
       // Add custom frosted fullscreen square-corner button
       const fsBtn = document.createElement("button");
@@ -884,7 +901,7 @@
         backdrop.setAttribute("aria-labelledby", "langModalTitle");
         backdrop.innerHTML = `
           <div class="lang-modal-card">
-            <p class="lang-modal-eyebrow">Kunal Prasad · Patna</p>
+            <p class="lang-modal-eyebrow">Kunal Prasad</p>
             <h2 class="lang-modal-title" id="langModalTitle">Choose your language</h2>
             <p class="lang-modal-sub">अपनी भाषा चुनें · अपन भाषा चुनीं</p>
             <div class="lang-options">

@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>360° Full House Tour — Kunal Prasad</title>
+  <title>Tour</title>
   <meta name="description" content="Interactive 360-degree walkthrough starting from the Garden and Godown up through the Ground Floor to the Terrace." />
 
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23f7f6f2'/%3E%3Ccircle cx='16' cy='16' r='7' fill='%231e3f35'/%3E%3C/svg%3E" />
@@ -520,42 +520,33 @@
         top: 14px;
         left: 14px;
         right: 14px;
-        gap: 8px;
-      }
-
-      /* Keep Overview / View Page pinned on the left like the brand on index.html */
-      .tour-topbar__left {
-        flex-shrink: 0;
         gap: 6px;
-      }
-
-      /* Make the right-side controls horizontally draggable to reveal the rest */
-      .tour-topbar__actions {
-        flex: 1 1 auto;
-        min-width: 0;
         justify-content: flex-start;
-        gap: 6px;
         overflow-x: auto;
-        overflow-y: hidden;
+        overflow-y: visible;
         touch-action: pan-x;
         -webkit-overflow-scrolling: touch;
         scrollbar-width: none;
-        padding-block: 4px;
-        padding-right: 10px;
+        pointer-events: auto;
         cursor: grab;
-        -webkit-mask-image: linear-gradient(to right, #000 0%, #000 88%, transparent 100%);
-        mask-image: linear-gradient(to right, #000 0%, #000 88%, transparent 100%);
+        padding-right: 12px;
       }
 
-      .tour-topbar__actions:active {
+      .tour-topbar:active {
         cursor: grabbing;
       }
 
-      .tour-topbar__actions::-webkit-scrollbar {
+      .tour-topbar::-webkit-scrollbar {
         display: none;
       }
 
-      .tour-topbar__actions > * {
+      .tour-topbar__left,
+      .tour-topbar__actions {
+        display: contents;
+      }
+
+      .tour-topbar .pill-btn,
+      .tour-topbar .enquiry-widget--topbar {
         flex-shrink: 0;
       }
 
@@ -585,6 +576,29 @@
         font-size: 0.78rem;
       }
     }
+  
+/* Disable mobile tap-highlight translucent blue box & mouse focus outline */
+*,
+*::before,
+*::after {
+  -webkit-tap-highlight-color: transparent !important;
+}
+
+a,
+button,
+[role="button"],
+input,
+select,
+textarea,
+summary {
+  -webkit-tap-highlight-color: transparent !important;
+}
+
+a:focus:not(:focus-visible),
+button:focus:not(:focus-visible),
+[role="button"]:focus:not(:focus-visible) {
+  outline: none !important;
+}
   </style>
 </head>
 <body>
@@ -668,7 +682,7 @@
   <nav class="floor-dock" aria-label="Select area">
     <button type="button" class="floor-btn is-active" data-floor-group="garden" data-scene="garden">Garden</button>
     <button type="button" class="floor-btn" data-floor-group="ground" data-scene="ground">Ground Floor</button>
-    <button type="button" class="floor-btn" data-floor-group="first" data-scene="first-floor">First Floor</button>
+    <button type="button" class="floor-btn" data-floor-group="first" data-scene="first-floor">1st Floor</button>
     <button type="button" class="floor-btn" data-floor-group="second" data-scene="second-floor">2nd Floor</button>
     <button type="button" class="floor-btn" data-floor-group="third" data-scene="third">3rd Floor</button>
     <button type="button" class="floor-btn" data-floor-group="terrace" data-scene="terrace">Terrace</button>
@@ -698,12 +712,12 @@
         "garden":        { title: "Garden Exterior",                     level: "Exterior", group: "garden" },
         "godown":        { title: "Godown (Garden Storage)",             level: "Storage",  group: "garden",  pageUrl: "godown.html",       pageLabel: "Godown Page"       },
         "ground":        { title: "Ground Floor — Bike & Cycle Parking", level: "Level 00", group: "ground",  pageUrl: "ground-floor.html", pageLabel: "Ground Floor Page" },
-        "first":         { title: "First Floor — Overview Lobby",        level: "Level 01", group: "first",   pageUrl: "first-floor.html",  pageLabel: "First Floor Page"  },
-        "first-floor":   { title: "First Floor — Overview Lobby",        level: "Level 01", group: "first",   pageUrl: "first-floor.html",  pageLabel: "First Floor Page"  },
-        "first-room-a":  { title: "First Floor — Single Room A",         level: "Level 01", group: "first",   pageUrl: "first-floor.html",  pageLabel: "First Floor Page"  },
-        "first-bath":    { title: "First Floor — Shared Bathroom",       level: "Level 01", group: "first",   pageUrl: "first-floor.html",  pageLabel: "First Floor Page"  },
-        "first-room-b":  { title: "First Floor — Single Room B",         level: "Level 01", group: "first",   pageUrl: "first-floor.html",  pageLabel: "First Floor Page"  },
-        "first-1bhk":    { title: "First Floor — 1BHK Flat",             level: "Level 01", group: "first",   pageUrl: "first-floor.html",  pageLabel: "First Floor Page"  },
+        "first":         { title: "1st Floor — Overview Lobby",        level: "Level 01", group: "first",   pageUrl: "first-floor.html",  pageLabel: "1st Floor Page"  },
+        "first-floor":   { title: "1st Floor — Overview Lobby",        level: "Level 01", group: "first",   pageUrl: "first-floor.html",  pageLabel: "1st Floor Page"  },
+        "first-room-a":  { title: "1st Floor — Single Room A",         level: "Level 01", group: "first",   pageUrl: "first-floor.html",  pageLabel: "1st Floor Page"  },
+        "first-bath":    { title: "1st Floor — Shared Bathroom",       level: "Level 01", group: "first",   pageUrl: "first-floor.html",  pageLabel: "1st Floor Page"  },
+        "first-room-b":  { title: "1st Floor — Single Room B",         level: "Level 01", group: "first",   pageUrl: "first-floor.html",  pageLabel: "1st Floor Page"  },
+        "first-1bhk":    { title: "1st Floor — 1BHK Flat",             level: "Level 01", group: "first",   pageUrl: "first-floor.html",  pageLabel: "1st Floor Page"  },
         "second":        { title: "2nd Floor — Overview Lobby",          level: "Level 02", group: "second",  pageUrl: "second-floor.html", pageLabel: "2nd Floor Page"    },
         "second-floor":  { title: "2nd Floor — Overview Lobby",          level: "Level 02", group: "second",  pageUrl: "second-floor.html", pageLabel: "2nd Floor Page"    },
         "second-room-a": { title: "2nd Floor — Single Room A",           level: "Level 02", group: "second",  pageUrl: "second-floor.html", pageLabel: "2nd Floor Page"    },
@@ -788,14 +802,14 @@
                 type: "scene",
                 sceneId: "first-floor",
                 createTooltipFunc: createArrowHotspot,
-                createTooltipArgs: { label: "Go up to First Floor", rotate: 0 }
+                createTooltipArgs: { label: "Go up to 1st Floor", rotate: 0 }
               }
             ]
           },
 
           /* ================= FIRST FLOOR (HUB + 4 UNITS) ================= */
           "first-floor": {
-            title: "First Floor — Overview Lobby",
+            title: "1st Floor — Overview Lobby",
             type: "equirectangular",
             panorama: "images/tour/first-floor.jpg",
             pitch: 0,
@@ -852,7 +866,7 @@
             ]
           },
           "first-room-a": {
-            title: "First Floor — Single Room A",
+            title: "1st Floor — Single Room A",
             type: "equirectangular",
             panorama: "images/tour/first-room-a.jpg",
             pitch: 0,
@@ -864,12 +878,12 @@
                 type: "scene",
                 sceneId: "first-floor",
                 createTooltipFunc: createArrowHotspot,
-                createTooltipArgs: { label: "Back to First Floor Lobby", rotate: 90 }
+                createTooltipArgs: { label: "Back to 1st Floor Lobby", rotate: 90 }
               }
             ]
           },
           "first-bath": {
-            title: "First Floor — Shared Bathroom",
+            title: "1st Floor — Shared Bathroom",
             type: "equirectangular",
             panorama: "images/tour/first-bath.jpg",
             pitch: 0,
@@ -881,12 +895,12 @@
                 type: "scene",
                 sceneId: "first-floor",
                 createTooltipFunc: createArrowHotspot,
-                createTooltipArgs: { label: "Back to First Floor Lobby", rotate: 180 }
+                createTooltipArgs: { label: "Back to 1st Floor Lobby", rotate: 180 }
               }
             ]
           },
           "first-room-b": {
-            title: "First Floor — Single Room B",
+            title: "1st Floor — Single Room B",
             type: "equirectangular",
             panorama: "images/tour/first-room-b.jpg",
             pitch: 0,
@@ -898,12 +912,12 @@
                 type: "scene",
                 sceneId: "first-floor",
                 createTooltipFunc: createArrowHotspot,
-                createTooltipArgs: { label: "Back to First Floor Lobby", rotate: 180 }
+                createTooltipArgs: { label: "Back to 1st Floor Lobby", rotate: 180 }
               }
             ]
           },
           "first-1bhk": {
-            title: "First Floor — 1BHK Flat",
+            title: "1st Floor — 1BHK Flat",
             type: "equirectangular",
             panorama: "images/tour/first-1bhk.jpg",
             pitch: 0,
@@ -915,7 +929,7 @@
                 type: "scene",
                 sceneId: "first-floor",
                 createTooltipFunc: createArrowHotspot,
-                createTooltipArgs: { label: "Back to First Floor Lobby", rotate: 180 }
+                createTooltipArgs: { label: "Back to 1st Floor Lobby", rotate: 180 }
               }
             ]
           },
@@ -934,7 +948,7 @@
                 type: "scene",
                 sceneId: "first-floor",
                 createTooltipFunc: createArrowHotspot,
-                createTooltipArgs: { label: "Down to First Floor", rotate: 180 }
+                createTooltipArgs: { label: "Down to 1st Floor", rotate: 180 }
               },
               {
                 pitch: -4.369976099225525,
@@ -1159,6 +1173,38 @@
           }
         }
 
+        const FALLBACK_PANORAMA = "images/tour/to be updated.jpg";
+
+function initCardPanorama(containerEl, panoramaPath, extraConfig = {}) {
+  const probe = new Image();
+  const resolvedSrc = encodeURI(panoramaPath);
+  const fallbackSrc = encodeURI(FALLBACK_PANORAMA);
+
+  const mountViewer = (src) => {
+    const viewer = pannellum.viewer(containerEl, {
+      type: "equirectangular",
+      panorama: src,
+      autoLoad: true,
+      showControls: false,
+      compass: false,
+      hfov: 105,
+      ...extraConfig
+    });
+
+    // Backup fallback if Pannellum still fails to decode or load the file
+    viewer.on("error", () => {
+      if (src !== fallbackSrc) {
+        viewer.destroy();
+        mountViewer(fallbackSrc);
+      }
+    });
+  };
+
+  probe.onload = () => mountViewer(resolvedSrc);
+  probe.onerror = () => mountViewer(fallbackSrc);
+  probe.src = resolvedSrc;
+}
+
         const viewer = pannellum.viewer("panorama", tourConfig);
 
         const syncUI = (sceneId) => {
@@ -1246,7 +1292,7 @@
       });
 
       /* Enable touch & mouse drag scrolling on .tour-topbar__actions without rotating the 360° viewer */
-      document.querySelectorAll(".tour-topbar__actions").forEach((bar) => {
+      document.querySelectorAll(".tour-topbar").forEach((bar) => {
         let isDown = false;
         let startX = 0;
         let scrollLeft = 0;

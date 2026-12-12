@@ -5,15 +5,15 @@
 //   Set  available: true   --> Shows green dot ("Available Now") & appears in the inquiry dropdown
 //   Set  available: false  --> Shows red dot ("Occupied") & hides from the inquiry dropdown
 //
-// First Floor & 2nd Floor main cards on the homepage automatically calculate
+// 1st Floor & 2nd Floor main cards on the homepage automatically calculate
 // how many units are left (e.g., "2 Units Left" or "Occupied")!
 // =========================================================================
 
 const UNITS = {
-  // First Floor Units
-  "first-room-a":  { available: true, label: "First Floor — Single Room A" },
-  "first-room-b":  { available: false, label: "First Floor — Single Room B" },
-  "first-1bhk":    { available: false, label: "First Floor — Independent 1BHK Flat" },
+  // 1st Floor Units
+  "first-room-a":  { available: true, label: "1st Floor — Single Room A" },
+  "first-room-b":  { available: false, label: "1st Floor — Single Room B" },
+  "first-1bhk":    { available: false, label: "1st Floor — Independent 1BHK Flat" },
 
   // 2nd Floor Units
   "second-room-a": { available: true, label: "2nd Floor — Single Room A" },

@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>First Floor (Level 01) — Kunal Prasad Property Rentals</title>
-  <meta name="description" content="First Floor residential rentals: two independent single rooms with a shared bathroom, plus a separate 1BHK flat with its own private bathroom." />
+  <title>1st Floor</title>
+  <meta name="description" content="1st Floor residential rentals: two independent single rooms with a shared bathroom, plus a separate 1BHK flat with its own private bathroom." />
 
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23f7f6f2'/%3E%3Ccircle cx='16' cy='16' r='7' fill='%231e3f35'/%3E%3C/svg%3E" />
 
@@ -421,7 +421,7 @@
           <div>
             <p class="eyebrow reveal" style="--delay: 40ms">Level 01 &middot; Flexible Unit Rentals</p>
             <h1 class="hero-title reveal" style="--delay: 90ms">
-              First Floor — two <em>single rooms</em> &amp; a private 1BHK.
+              1st Floor — two <em>single rooms</em> &amp; a private 1BHK.
             </h1>
             <p class="hero-subtitle reveal" style="--delay: 150ms">
               Thoughtfully divided into two independent single rooms sharing a common bathroom between them, alongside a self-contained 1BHK flat with its own separate bathroom.
@@ -439,14 +439,14 @@
             </div>
           </div>
 
-          <!-- Interactive 360° First Floor Overview Card Replacing Hero Shape Box (No Details Button) -->
+          <!-- Interactive 360° 1st Floor Overview Card Replacing Hero Shape Box (No Details Button) -->
           <article
             class="unit-card hero-floor-card reveal"
             style="--delay: 160ms"
             data-tour-url="tour.html?scene=first-floor"
             tabindex="0"
             role="button"
-            aria-label="Open 360 degree view of First Floor Overview Lobby"
+            aria-label="Open 360 degree view of 1st Floor Overview Lobby"
           >
             <div class="unit-card__visual">
               <div class="unit-pano-blur-live" id="panoBlur-firstFloor" aria-hidden="true"></div>
@@ -462,7 +462,7 @@
                 type="button"
                 class="unit-pano-fs-btn"
                 data-fs-url="tour.html?scene=first-floor"
-                aria-label="Open First Floor in 360° fullscreen tour"
+                aria-label="Open 1st Floor in 360° fullscreen tour"
                 title="Open 360° Fullscreen Tour"
               >
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -475,8 +475,8 @@
             </div>
 
             <div class="unit-card__body">
-              <span class="unit-card__tag">Level 01 &middot; First Floor Lobby</span>
-              <h3>First Floor — Overview &amp; Corridor</h3>
+              <span class="unit-card__tag">Level 01 &middot; 1st Floor Lobby</span>
+              <h3>1st Floor — Overview &amp; Corridor</h3>
               <p>Central landing connecting Single Room A, Shared Bathroom, Single Room B, and the independent 1BHK flat.</p>
               <div class="unit-card__footer">
                 <span class="unit-card__hint">Drag to look around · Click for 360° &rarr;</span>
@@ -515,7 +515,7 @@
         </div>
 
         <!-- Visual Sequence Diagram -->
-        <div class="layout-diagram reveal" aria-label="First floor room arrangement">
+        <div class="layout-diagram reveal" aria-label="1st floor room arrangement">
           <span class="layout-node">01. Single Room A</span>
           <span class="layout-arrow">&harr;</span>
           <span class="layout-node layout-node--shared">Shared Bathroom</span>
@@ -752,7 +752,7 @@
     <div class="container">
       <div class="floor-nav-bar">
         <a href="ground-floor.html" class="btn btn-ghost">&larr; Ground Floor</a>
-        <a href="tour.html?scene=first-floor" class="btn btn-primary">Explore First Floor in 360°</a>
+        <a href="tour.html?scene=first-floor" class="btn btn-primary">Explore 1st Floor in 360°</a>
         <a href="second-floor.html" class="btn btn-ghost">2nd Floor &rarr;</a>
       </div>
     </div>
@@ -782,7 +782,7 @@
     class="wa-float"
     target="_blank"
     rel="noopener noreferrer"
-    aria-label="Enquire about First Floor on WhatsApp"
+    aria-label="Enquire about 1st Floor on WhatsApp"
   >
     Enquiry
   </a>
@@ -824,7 +824,7 @@
     (() => {
       const FALLBACK_PANO = encodeURI("images/tour/to be updated.jpg");
 
-      // Mount interactive 360° viewer + live-synced blurred backdrop for Hero First Floor & 3 Unit Cards
+      // Mount interactive 360° viewer + live-synced blurred backdrop for Hero 1st Floor & 3 Unit Cards
       const cardPanos = [
         {
           stageId: "panoStage-firstFloor",
@@ -879,6 +879,38 @@
               pitch: cfg.pitch,
               hfov: 100
             };
+
+            const FALLBACK_PANORAMA = "images/tour/to be updated.jpg";
+
+function initCardPanorama(containerEl, panoramaPath, extraConfig = {}) {
+  const probe = new Image();
+  const resolvedSrc = encodeURI(panoramaPath);
+  const fallbackSrc = encodeURI(FALLBACK_PANORAMA);
+
+  const mountViewer = (src) => {
+    const viewer = pannellum.viewer(containerEl, {
+      type: "equirectangular",
+      panorama: src,
+      autoLoad: true,
+      showControls: false,
+      compass: false,
+      hfov: 105,
+      ...extraConfig
+    });
+
+    // Backup fallback if Pannellum still fails to decode or load the file
+    viewer.on("error", () => {
+      if (src !== fallbackSrc) {
+        viewer.destroy();
+        mountViewer(fallbackSrc);
+      }
+    });
+  };
+
+  probe.onload = () => mountViewer(resolvedSrc);
+  probe.onerror = () => mountViewer(fallbackSrc);
+  probe.src = resolvedSrc;
+}
 
             const mainViewer = pannellum.viewer(cfg.stageId, {
               ...baseOpts,
@@ -954,7 +986,7 @@
       const units = {
         roomA: {
           availKey: "first-room-a",
-          tag: "First Floor · Unit 01",
+          tag: "1st Floor · Unit 01",
           title: "Single Room A",
           desc: "A bright, private single room situated directly beside the shared bathroom. Can be rented individually by one tenant without needing to lease the entire floor.",
           bath: "Shared Bathroom (with Room B)",
@@ -962,11 +994,11 @@
           bgClass: "unit-bg-a",
           shapeClass: "shape-arch",
           tourUrl: "tour.html?scene=first-room-a",
-          waText: "Hi Kunal Prasad, I'd like to enquire about renting Single Room A on the First Floor."
+          waText: "Hi Kunal Prasad, I'd like to enquire about renting Single Room A on the 1st Floor."
         },
         roomB: {
           availKey: "first-room-b",
-          tag: "First Floor · Unit 02",
+          tag: "1st Floor · Unit 02",
           title: "Single Room B",
           desc: "A second independent single room located on the other side of the shared bathroom, offering privacy and natural ventilation for a second individual tenant.",
           bath: "Shared Bathroom (with Room A)",
@@ -974,11 +1006,11 @@
           bgClass: "unit-bg-b",
           shapeClass: "shape-monolith",
           tourUrl: "tour.html?scene=first-room-b",
-          waText: "Hi Kunal Prasad, I'd like to enquire about renting Single Room B on the First Floor."
+          waText: "Hi Kunal Prasad, I'd like to enquire about renting Single Room B on the 1st Floor."
         },
         flat1bhk: {
           availKey: "first-1bhk",
-          tag: "First Floor · Unit 03",
+          tag: "1st Floor · Unit 03",
           title: "Independent 1BHK Flat",
           desc: "A self-contained 1-bedroom apartment featuring a living room, dedicated kitchen, and its own separate private bathroom—completely independent from the two single rooms.",
           bath: "Private Separate Bathroom",
@@ -986,7 +1018,7 @@
           bgClass: "unit-bg-flat",
           shapeClass: "shape-rings",
           tourUrl: "tour.html?scene=first-1bhk",
-          waText: "Hi Kunal Prasad, I'd like to enquire about renting the Independent 1BHK Flat on the First Floor."
+          waText: "Hi Kunal Prasad, I'd like to enquire about renting the Independent 1BHK Flat on the 1st Floor."
         }
       };
 
