@@ -2215,3 +2215,24 @@ button:focus:not(:focus-visible),
   align-items: center !important;
   min-height: 44px !important;
 }
+
+/* ==========================================================================
+   Center Unit Card Grid Columns on Mobile (No Changes to 360° Viewer Box)
+   ========================================================================== */
+@media (max-width: 768px) {
+  .floor-hero__grid,
+  .rooms-grid {
+    grid-template-columns: minmax(0, 1fr) !important;
+    justify-items: stretch !important;
+    width: 100% !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+  }
+
+  .unit-column {
+    min-width: 0 !important;
+    width: 100% !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+  }
+}
